@@ -89,6 +89,22 @@ object DockMagnify {
     /** The room above (or beside) the icons for the grown ones, in dp. */
     fun headDp(s: MagnifyStrength): Float = (s.factor - 1f) * ICON_DP + RISE_DP
 
+    /**
+     * W62 (owner screenshot: the capsule's own rounded corners clip the first/last icon slots): a percent-radius capsule's corner radius
+     * is half the dock's own short-axis size ([crossSize], the slot's own cross extent plus its margin on each side) - for the Standard
+     * style that can be well past the margin a square icon slot's own sharp corner needs to clear it. [nearOffset] is how far the slot's
+     * own corner already sits from the capsule's flat long side on the near (binding, i.e. smaller) cross-axis margin; returns how much
+     * extra has to be added to the margin ALONG the row so the slot's whole square bounding box stays inside the capsule - derived from
+     * the corner circle's own equation (a point [nearOffset] from the flat side must stay within [crossSize] / 2 of the corner's centre),
+     * 0 if [nearOffset] already reaches or passes the capsule's own half-height (no corner left to clip into).
+     */
+    fun capsuleEdgeClearance(crossSize: Float, nearOffset: Float): Float {
+        val r = crossSize / 2f
+        if (nearOffset >= r) return 0f
+        val dy = r - nearOffset
+        return r - kotlin.math.sqrt((r * r - dy * dy).coerceAtLeast(0f))
+    }
+
     fun radius(pitch: Float): Float = RANGE_ICONS * pitch
 
     /** The raised-cosine bump: 1 at the pointer, 0 at and beyond [radius]. */

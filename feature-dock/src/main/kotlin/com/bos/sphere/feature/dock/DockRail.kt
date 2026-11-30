@@ -242,11 +242,18 @@ fun DockRail(
     val slackDp = if (padded) (minOf(DockMagnify.slackDp(magnify!!) * dens, maxOf(0f, (availMain - restMain) / 2f))) / dens else 0f
     val headDp = if (padded) DockMagnify.headDp(magnify!!) else 0f
     val base = 10f
+    // W62 (owner screenshot: the capsule's own rounded corners clip the first/last icon slots): Standard's capsule radius (half the
+    // dock's own short-axis size) is well past the plain 10 dp margin this was tuned for before the capsule shape - computed once at
+    // the dock's resting (unmagnified) cross-axis size, since the slack an engaged touch reserves (DockMagnify.slackDp, dozens of dp)
+    // always dwarfs the extra a slightly taller, engaged capsule would otherwise need here. Only Standard actually clips to this shape
+    // (Transparent draws no surface at all; ThreeD's shelf is its own bevelled trapezoid, not this rounded rect).
+    val cornerClearance = if (style == com.bos.sphere.core.data.DockStyle.Standard) DockMagnify.capsuleEdgeClearance(DockMagnify.SLOT_DP + 2f * base, base) else 0f
+    val baseMain = base + cornerClearance
     val shelfSide = if (threeD) DockStyleTokens.shelfSidePad(base) else base
-    val padL = when (edge) { DockEdge.Bottom -> base + slackDp; DockEdge.Left -> shelfSide; DockEdge.Right -> base + headDp }
-    val padR = when (edge) { DockEdge.Bottom -> base + slackDp; DockEdge.Left -> base + headDp; DockEdge.Right -> shelfSide }
-    val padT = when (edge) { DockEdge.Bottom -> base + headDp; else -> base + slackDp }
-    val padB = when (edge) { DockEdge.Bottom -> shelfSide; else -> base + slackDp }
+    val padL = when (edge) { DockEdge.Bottom -> baseMain + slackDp; DockEdge.Left -> shelfSide; DockEdge.Right -> base + headDp }
+    val padR = when (edge) { DockEdge.Bottom -> baseMain + slackDp; DockEdge.Left -> base + headDp; DockEdge.Right -> shelfSide }
+    val padT = when (edge) { DockEdge.Bottom -> base + headDp; else -> baseMain + slackDp }
+    val padB = when (edge) { DockEdge.Bottom -> shelfSide; else -> baseMain + slackDp }
     val pad = Modifier.absolutePadding(padL.dp, padT.dp, padR.dp, padB.dp)
     val seatAlign = when (edge) { DockEdge.Left -> Alignment.End; DockEdge.Right -> Alignment.Start; else -> Alignment.CenterHorizontally }
     @Composable fun Strip(body: @Composable () -> Unit) {
