@@ -48,8 +48,23 @@ fun desktopCategory(): SettingCategory = SettingCategory(
     L10n.tr("Desktop & dock"),
     Glyphs.Apps,
     listOf(
-        SettingItem.Pane(L10n.tr("Dock"), Glyphs.Apps, L10n.tr("Show, mode, position, apps"), bare = true) { DockSettingsPane(DockPaneKind.Dock) },
-        SettingItem.Pane(L10n.tr("App groups"), Glyphs.Apps, L10n.tr("Apps that open together"), bare = true) { DockSettingsPane(DockPaneKind.Groups) },
+        // Wave 63 (paneSearch, CFG-56): the last two of wave 56's "not done" panes. Dock's own switches and sliders (DockOptionsBody) are
+        // shared with the dock's bottom sheet and are that sheet's search, not this page's; only its two static action rows are declared here.
+        SettingItem.Pane(L10n.tr("Dock"), Glyphs.Apps, L10n.tr("Show, mode, position, apps"), bare = true) { DockSettingsPane(DockPaneKind.Dock) }
+            .paneEntries(
+                PaneEntry(SettingsRowMeta.PaneIds.DOCK_EDIT, L10n.tr("Edit dock"), listOf("reorder", "unpin", "remove from dock")),
+                PaneEntry(SettingsRowMeta.PaneIds.DOCK_ADD_APPS, L10n.tr("Add apps to the dock"), listOf("pin app", "dock apps")),
+            ),
+        // The groups and sessions themselves are the user's own data, not declared search content (like Profiles' own list); these are
+        // the pane's static rows, the same granularity as Profiles' "Your profiles" and "Suggested app groups".
+        SettingItem.Pane(L10n.tr("App groups"), Glyphs.Apps, L10n.tr("Apps that open together"), bare = true) { DockSettingsPane(DockPaneKind.Groups) }
+            .paneEntries(
+                PaneEntry(SettingsRowMeta.PaneIds.APPGROUPS_LIST, L10n.tr("Your groups"), listOf("app group", "launch together", "tiled apps")),
+                PaneEntry(SettingsRowMeta.PaneIds.APPGROUPS_NEW, L10n.tr("New group"), listOf("add group", "create group", "new app group")),
+                PaneEntry(SettingsRowMeta.PaneIds.APPGROUPS_SHELF, L10n.tr("Show groups on the home"), listOf("group shelf", "home screen groups")),
+                PaneEntry(SettingsRowMeta.PaneIds.APPGROUPS_SCHEDULE, L10n.tr("Schedule an app"), listOf("remind me", "scheduled launch", "notification")),
+                PaneEntry(SettingsRowMeta.PaneIds.APPGROUPS_SESSIONS, L10n.tr("Sessions"), listOf("saved session", "restore session")),
+            ),
         SettingItem.Pane(L10n.tr("Dock and external display"), Glyphs.Apps, L10n.tr("Offer, disconnect, per-display profiles"), bare = true) { DesktopPane() },
     ),
 )
