@@ -162,6 +162,15 @@ internal object SettingsRowMeta {
         const val PROFILES_SUGGESTIONS = com.bos.sphere.feature.dock.ProfilePaneIds.SUGGESTIONS
         const val PROFILES_CALM = com.bos.sphere.feature.dock.ProfilePaneIds.CALM
         const val PROFILES_RADAR_ACTIONS = com.bos.sphere.feature.dock.ProfilePaneIds.RADAR_ACTIONS
+        /** Wave 63 (paneSearch, CFG-56): the Dock and App groups panes, the last of wave 56's "not done" list; the switches and sliders
+         *  DockOptionsBody shares with the dock's own sheet are not declared again here (they are the sheet's own search, not this one). */
+        const val DOCK_EDIT = com.bos.sphere.feature.dock.DockPageTags.EDIT
+        const val DOCK_ADD_APPS = com.bos.sphere.feature.dock.DockPageTags.ADD_APPS
+        const val APPGROUPS_LIST = com.bos.sphere.feature.dock.DockPageTags.GROUP_LIST
+        const val APPGROUPS_NEW = com.bos.sphere.feature.dock.DockPageTags.GROUP_NEW
+        const val APPGROUPS_SHELF = com.bos.sphere.feature.dock.DockPageTags.GROUP_SHELF
+        const val APPGROUPS_SCHEDULE = com.bos.sphere.feature.dock.DockPageTags.SCHEDULE
+        const val APPGROUPS_SESSIONS = com.bos.sphere.feature.dock.DockPageTags.SESSION_LIST
         fun provider(pkg: String) = "providers.$pkg"
         const val FOLDERS_ADD = "folders.add"
         const val FOLDERS_REINDEX = "folders.reindex"

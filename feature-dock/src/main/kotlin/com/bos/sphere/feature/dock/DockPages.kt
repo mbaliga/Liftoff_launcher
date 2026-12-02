@@ -63,6 +63,7 @@ import com.bos.sphere.feature.grid.OneUiSwitchRow
 import com.bos.sphere.feature.grid.OneUiTextEntryDialog
 import com.bos.sphere.feature.grid.OneUiUnderlineField
 import com.bos.sphere.feature.grid.OneUiValueRow
+import com.bos.sphere.feature.grid.paneFlash
 
 /** Test tags of the dock pages. */
 object DockPageTags {
@@ -78,6 +79,10 @@ object DockPageTags {
     const val GROUP_NEW = "groups.new"
     const val GROUP_SHELF = "groups.shelf"
     const val SCHEDULE = "groups.schedule"
+    // Wave 63 (paneSearch, CFG-56): the Dock and App groups panes are searched into like Backup and Profiles are; these rows
+    // (static, not per-group: the groups and sessions themselves are the user's own data, not declared search content) carry the flash.
+    const val GROUP_LIST = "groups.list"
+    const val SESSION_LIST = "sessions.list"
     fun workspace(id: String) = "ws.row.$id"
     fun workspaceMore(id: String) = "ws.more.$id"
     fun workspaceBadge(id: String) = "ws.badge.$id"
@@ -122,10 +127,10 @@ fun DockSettingsContent(
     DockOptionsBody(manager, tier, DockOptionsScope(), landscape = landscape)
     OneUiGap()
     OneUiGroup(2) {
-        OneUiListRow(L10n.tr("Edit dock"), summary = L10n.tr("Reorder or remove the pinned apps"), tile = Glyphs.Sliders, tileColor = TileViolet, chevron = true, onClick = { editing = true }, modifier = Modifier.testTag(DockPageTags.EDIT))
+        OneUiListRow(L10n.tr("Edit dock"), summary = L10n.tr("Reorder or remove the pinned apps"), tile = Glyphs.Sliders, tileColor = TileViolet, chevron = true, onClick = { editing = true }, modifier = Modifier.paneFlash(DockPageTags.EDIT).testTag(DockPageTags.EDIT))
         OneUiRowDivider(72.dp)
         // W26: an empty dock is hidden, so this is also the way to the first pin from Ground Control.
-        OneUiListRow(L10n.tr("Add apps to the dock"), tile = Glyphs.Apps, tileColor = TileBlue, chevron = true, onClick = { addingPins = true }, modifier = Modifier.testTag(DockPageTags.ADD_APPS))
+        OneUiListRow(L10n.tr("Add apps to the dock"), tile = Glyphs.Apps, tileColor = TileBlue, chevron = true, onClick = { addingPins = true }, modifier = Modifier.paneFlash(DockPageTags.ADD_APPS).testTag(DockPageTags.ADD_APPS))
     }
     if (extra != null) { OneUiGap(); OneUiGroup(1) { extra() } }
     if (onOpenWorkspaces != null || onOpenGroups != null) {
@@ -182,7 +187,7 @@ fun AppGroupsContent(
 
     OneUiGroupTitle(L10n.tr("Your groups"))
     if (state.groups.isEmpty()) OneUiInfoCard(L10n.tr("A group opens several apps together, tiled or full size. Make one to start."), "groups.empty")
-    else OneUiGroup(state.groups.size) {
+    else OneUiGroup(state.groups.size, Modifier.paneFlash(DockPageTags.GROUP_LIST)) {
         state.groups.forEachIndexed { i, g ->
             if (i > 0) OneUiRowDivider(72.dp)
             val pinned = DockItemRef.group(g.id) in active.dockPins
@@ -203,18 +208,18 @@ fun AppGroupsContent(
         }
     }
     OneUiGap()
-    OneUiPrimaryButton(L10n.tr("New group"), { editingGroup = true }, Modifier.testTag(DockPageTags.GROUP_NEW))
+    OneUiPrimaryButton(L10n.tr("New group"), { editingGroup = true }, Modifier.paneFlash(DockPageTags.GROUP_NEW).testTag(DockPageTags.GROUP_NEW))
     OneUiGap()
     OneUiGroup(2) {
-        OneUiSwitchRow(L10n.tr("Show groups on the home"), groupShelfOn, onGroupShelf, modifier = Modifier.testTag(DockPageTags.GROUP_SHELF))
+        OneUiSwitchRow(L10n.tr("Show groups on the home"), groupShelfOn, onGroupShelf, modifier = Modifier.paneFlash(DockPageTags.GROUP_SHELF).testTag(DockPageTags.GROUP_SHELF))
         OneUiRowDivider()
-        OneUiListRow(L10n.tr("Schedule an app"), tile = Glyphs.Clock, tileColor = TileViolet, chevron = true, onClick = { pickingScheduleApp = true }, modifier = Modifier.testTag(DockPageTags.SCHEDULE))
+        OneUiListRow(L10n.tr("Schedule an app"), tile = Glyphs.Clock, tileColor = TileViolet, chevron = true, onClick = { pickingScheduleApp = true }, modifier = Modifier.paneFlash(DockPageTags.SCHEDULE).testTag(DockPageTags.SCHEDULE))
     }
     OneUiCaption(L10n.tr("A scheduled launch posts a notification with an Open action at the chosen time. Nothing opens on its own."))
 
     OneUiGroupTitle(L10n.tr("Sessions"))
     if (state.sessions.isEmpty()) OneUiCaption(L10n.tr("A session saves where a group's apps were placed."))
-    else OneUiGroup(state.sessions.size) {
+    else OneUiGroup(state.sessions.size, Modifier.paneFlash(DockPageTags.SESSION_LIST)) {
         state.sessions.forEachIndexed { i, s ->
             if (i > 0) OneUiRowDivider()
             val entries = listOf(
