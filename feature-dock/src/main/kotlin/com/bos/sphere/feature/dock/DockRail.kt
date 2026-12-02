@@ -142,6 +142,12 @@ fun DockRail(
     val collapsedBand = content.collapsed && !expanded && !editing
     // W25: an icon's long-press menu: null or the icon's index; [menuPress] is where it opens, in window pixels.
     var menuFor by remember { mutableIntStateOf(MENU_NONE) }
+    // W63 (code review): a reorder drag or the Home chip's own workspace-switch drag runs its own independent gesture detector
+    // alongside the rail-level press-drag-release magnify gesture (trackMagnify sees the same raw events at the Initial pass,
+    // non-consuming, regardless of what a child detector later does with them) - without this, finishing either of those drags
+    // ALSO launched whatever icon ended up under the finger at release. Set true the moment either drag claims the gesture, read
+    // and cleared by field.onGestureRelease below (the same physical lift both the claiming gesture and trackMagnify observe).
+    var externalDragClaimed by remember { mutableStateOf(false) }
     var menuPress by remember { mutableStateOf(androidx.compose.ui.unit.IntOffset.Zero) }
     var railOrigin by remember { mutableStateOf(Offset.Zero) }
     var railSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
@@ -208,11 +214,15 @@ fun DockRail(
                 p.x >= -gestureMarginPx && p.x <= railSize.width + gestureMarginPx && p.y >= -gestureMarginPx && p.y <= railSize.height + gestureMarginPx
             }
             field.onGestureRelease = { cancelled, at ->
-                if (!cancelled && menuFor < 0) {
+                val claimed = externalDragClaimed
+                externalDragClaimed = false
+                if (!cancelled && !claimed && menuFor < 0) {
                     val main = if (horizontal) at.x else at.y
                     val r = field.result.value
                     val i = r.indexAt(main)
-                    val idx = if (i >= 0) r.ids[i] - 1 else -1
+                    // The sentinel members (the Home chip, the section divider, the enable button) are not items: excluded by id,
+                    // not just by their ids' numeric gap from items.indices, which is not a guarantee a future change couldn't close.
+                    val idx = if (i >= 0 && r.ids[i] !in SENTINEL_IDS) r.ids[i] - 1 else -1
                     if (idx in items.indices) actions.onLaunch(items[idx], idx)
                 }
             }
@@ -316,18 +326,18 @@ fun DockRail(
                 .then(surface),
         )
         Strip {
-            WorkspaceChip(workspaceName, actions, graphBridge, style, edge, field)
+            WorkspaceChip(workspaceName, actions, graphBridge, style, edge, field, onDragBegin = { externalDragClaimed = true })
             if (editing) DockAddTile(actions.onAddApps, graphBridge, style) // W55: the plus tile (first, so a long row never scrolls it out of reach) opens the app picker
             content.pinned.forEachIndexed { i, item ->
                 DockSlot(item, i, items.size, horizontal, showNumbers, icon, actions, requesters[i], items, onFocusMove = { requesters.getOrNull(it)?.runCatching { requestFocus() } }, onMoved = { pendingFocus = it }, bridge = graphBridge, widget = widget, style = style, dark = dark, editing = editing,
-                    onBounds = { slotBounds[i] = it }, onMenu = { openItemMenu(i) }, onDragBegin = { menuFor = MENU_NONE }, edge = edge, field = field, magnifyOn = magnifyOn)
+                    onBounds = { slotBounds[i] = it }, onMenu = { openItemMenu(i) }, onDragBegin = { menuFor = MENU_NONE; externalDragClaimed = true }, edge = edge, field = field, magnifyOn = magnifyOn)
             }
             if (!editing && content.showRecentSection && content.recent.isNotEmpty()) {
                 SectionDivider(horizontal, style, edge, field)
                 content.recent.forEachIndexed { j, item ->
                     val i = content.pinned.size + j
                     DockSlot(item, i, items.size, horizontal, showNumbers, icon, actions, requesters[i], items, onFocusMove = { requesters.getOrNull(it)?.runCatching { requestFocus() } }, onMoved = {}, reorderable = false, bridge = graphBridge, style = style, dark = dark,
-                        onBounds = { slotBounds[i] = it }, onMenu = { openItemMenu(i) }, onDragBegin = { menuFor = MENU_NONE }, edge = edge, field = field, magnifyOn = magnifyOn)
+                        onBounds = { slotBounds[i] = it }, onMenu = { openItemMenu(i) }, onDragBegin = { menuFor = MENU_NONE; externalDragClaimed = true }, edge = edge, field = field, magnifyOn = magnifyOn)
                 }
             }
             if (!editing && content.showEnableRow) EnableButton(actions.onEnableUsage, graphBridge, style, edge, field)
@@ -344,6 +354,7 @@ private const val MENU_NONE = Int.MIN_VALUE
 private const val CHIP_ID = 0
 private const val DIVIDER_ID = 500
 private const val ENABLE_ID = 1000
+private val SENTINEL_IDS = setOf(CHIP_ID, DIVIDER_ID, ENABLE_ID)
 
 /** W56: in the 3D look every member of the row stands on the shelf: its seat is the slot's icon margin, measured from the side away from the shelf ([extra] lowers it further). */
 private fun Modifier.seat(style: com.bos.sphere.core.data.DockStyle, edge: DockEdge, extra: Dp = 0.dp): Modifier {
@@ -388,13 +399,15 @@ private fun SectionDivider(horizontal: Boolean, style: com.bos.sphere.core.data.
  * reach that. TalkBack gets the same two switches as actions. The name is only its description.
  */
 @Composable
-private fun WorkspaceChip(name: String, actions: DockActions, bridge: DockInput.FocusBridge?, style: com.bos.sphere.core.data.DockStyle, edge: DockEdge, field: MagnifyField?) {
+private fun WorkspaceChip(name: String, actions: DockActions, bridge: DockInput.FocusBridge?, style: com.bos.sphere.core.data.DockStyle, edge: DockEdge, field: MagnifyField?, onDragBegin: () -> Unit = {}) {
     val tint = glyphColor(style, HyleColors.InkBright)
     Box(
         Modifier.seat(style, edge).size(40.dp).magnifyMember(field, CHIP_ID, L10n.tr("Home"), outerFrac = 1f).clip(CircleShape).glyphHalo(style).background(HyleColors.Violet.copy(alpha = 0.22f))
             .pointerInput(Unit) {
                 var total = 0f
-                detectHorizontalDragGestures(onDragStart = { total = 0f }, onDragEnd = { if (total > 40f) actions.onSwitchWorkspace(-1) else if (total < -40f) actions.onSwitchWorkspace(1) }) { _, d -> total += d }
+                // W63 (code review): claims the gesture for the rail's own press-drag-release magnify launcher, the same way a reorder
+                // drag does - without this, swiping to switch workspace also launched whatever icon the finger ended up over.
+                detectHorizontalDragGestures(onDragStart = { total = 0f; onDragBegin() }, onDragEnd = { if (total > 40f) actions.onSwitchWorkspace(-1) else if (total < -40f) actions.onSwitchWorkspace(1) }) { _, d -> total += d }
             }
             .graphNode("dock.workspaces", bridge)
             .clickable(onClickLabel = L10n.tr("Home"), onClick = actions.onGoHome)

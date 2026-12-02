@@ -380,7 +380,10 @@ internal suspend fun PointerInputScope.trackMagnify(field: MagnifyField) {
                     ev.type == PointerEventType.Press -> { down = c.position; field.pointer = clampedMain; field.pointerDown = true; field.magnifyTouch = true; cancelled = field.gestureActive && !field.insideBounds(c.position) }
                     ev.type == PointerEventType.Release -> {
                         if (field.gestureActive && !cancelled && !field.insideBounds(c.position)) cancelled = true
-                        field.onGestureRelease(cancelled && field.gestureActive, c.position)
+                        // W63 (code review): gated the same way the touch Release branch below already is - without this, a mouse/
+                        // stylus click still called onGestureRelease(false, ...) while the gesture was off (magnify off but field
+                        // exists for the 3D tooltip), double-launching alongside the per-item clickable that handles that case.
+                        if (field.gestureActive) field.onGestureRelease(cancelled, c.position)
                         field.pointerDown = true; field.magnifyTouch = true // still hovering after the click
                         cancelled = false
                     }

@@ -194,4 +194,64 @@ class DockGestureW60Test {
         rule.onNodeWithContentDescription("App A").performTouchInput { up() }
         assertEquals(emptyList<String>(), ran)
     }
+
+    // --- W63 (code review): a reorder drag or the Home chip's workspace-switch drag must not ALSO launch whatever icon the finger
+    // ends up over on release - both run their own independent gesture detector alongside this same rail-level press-drag-release
+    // launcher, which otherwise sees the identical raw events (Initial pass, non-consuming) regardless of what the other claims it for.
+
+    @Test fun DCK_04_gest_09_reorderingAnIconByDragDoesNotAlsoLaunchWhicheverIconEndsUpUnderTheFinger() {
+        rule.setContent {
+            Box(Modifier.fillMaxSize().background(Color(0xFF1B2A55)).padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+                DockRail(
+                    content(4), DockEdge.Bottom, "Home", expanded = true, focusRequest = 0, showNumbers = false, graphBridge = null,
+                    style = DockStyle.Standard, dark = true, magnify = MagnifyStrength.Medium, editing = false,
+                    actions = DockActions(onLaunch = { i, _ -> ran += "launch ${i.label}" }, onReorder = { from, to -> ran += "reorder $from->$to" }),
+                ) { item, s -> Box(Modifier.size(s).background(colors[item.ref.id.removePrefix("app").toInt() % colors.size])) }
+            }
+        }
+        // Long-press App A (opens its menu, per the W25 reorder gesture), then drag onto App C - a reorder, not a tap.
+        rule.onNodeWithContentDescription("App A").performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(600); rule.waitForIdle() // past the long-press timeout: the item menu opens
+        rule.onNodeWithContentDescription("App A").performTouchInput { moveTo(Offset(width * 2f, height / 2f)) }
+        settle(300)
+        rule.onNodeWithContentDescription("App A").performTouchInput { up() }
+        settle(400)
+        assertTrue("the reorder itself still happens", ran.any { it.startsWith("reorder") })
+        assertTrue("nothing was also launched by the same release (ran=$ran)", ran.none { it.startsWith("launch") })
+    }
+
+    @Test fun DCK_04_gest_10_swipingTheHomeChipToSwitchWorkspaceDoesNotAlsoLaunchANeighbouringIcon() {
+        rule.setContent {
+            Box(Modifier.fillMaxSize().background(Color(0xFF1B2A55)).padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+                DockRail(
+                    content(4), DockEdge.Bottom, "Home", expanded = true, focusRequest = 0, showNumbers = false, graphBridge = null,
+                    style = DockStyle.Standard, dark = true, magnify = MagnifyStrength.Medium, editing = false,
+                    actions = DockActions(onLaunch = { i, _ -> ran += "launch ${i.label}" }, onSwitchWorkspace = { d -> ran += "switch $d" }),
+                ) { item, s -> Box(Modifier.size(s).background(colors[item.ref.id.removePrefix("app").toInt() % colors.size])) }
+            }
+        }
+        rule.onNodeWithContentDescription("Profile Home").performTouchInput { down(center); moveBy(Offset(80f, 0f)) }
+        settle(300)
+        rule.onNodeWithContentDescription("Profile Home").performTouchInput { up() }
+        settle(400)
+        assertTrue("the workspace switch itself still happens (ran=$ran)", ran.any { it.startsWith("switch") })
+        assertTrue("nothing was also launched by the same release (ran=$ran)", ran.none { it.startsWith("launch") })
+    }
+
+    @Test fun DCK_04_gest_11_aMouseClickWithMagnifyOffDoesNotDoubleLaunch() {
+        // The 3D look creates a MagnifyField for its tooltip even with the separate "Magnify icons" setting off - gestureActive is
+        // then false, and only the per-item clickable should launch; the rail's own press-drag-release path must stay silent.
+        rule.setContent {
+            Box(Modifier.fillMaxSize().background(Color(0xFF1B2A55)).padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+                DockRail(
+                    content(4), DockEdge.Bottom, "Home", expanded = true, focusRequest = 0, showNumbers = false, graphBridge = null,
+                    style = DockStyle.ThreeD, dark = true, magnify = null, editing = false,
+                    actions = DockActions(onLaunch = { i, _ -> ran += "launch ${i.label}" }),
+                ) { item, s -> Box(Modifier.size(s).background(colors[item.ref.id.removePrefix("app").toInt() % colors.size])) }
+            }
+        }
+        rule.onNodeWithContentDescription("App B").performMouseInput { moveTo(center); press(); release() }
+        settle(300)
+        assertEquals("exactly one launch, not two", listOf("launch App B"), ran)
+    }
 }
