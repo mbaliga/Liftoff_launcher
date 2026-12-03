@@ -195,6 +195,15 @@ fun DockRail(
     val dens = LocalDensity.current.density
     var availMain by remember { mutableIntStateOf(0) }
     var restMain by remember { mutableIntStateOf(0) }
+    // W65: hoisted (not created fresh inside Strip) so a magnify touch can put the scroll position back where it found it. Reserving
+    // the spread's slack can - even with `scrollEnabled` below - make the row's measured content momentarily wider than the rail's
+    // own availMain if `restMain` is itself stale for a frame (e.g. right as the rail first settles); on a tightly-fitting dock that
+    // is enough to make the strip genuinely, if briefly, scrollable, and Compose does not retroactively re-centre a scroll position
+    // once the content shrinks back to fitting - so without this, the owner's screen recording showed the Home glyph left scrolled
+    // out of view (and the dock's own capsule corners then clipping whichever two icons an arbitrary scroll position left at its ends)
+    // even after the touch had fully ended and the dock was back to resting size.
+    val scrollState = rememberScrollState()
+    var preGestureScroll by remember { mutableIntStateOf(0) }
     val reduced = com.bos.sphere.core.design.rememberMotionPrefs().reduced
     // W60 (dockMagnifyFix): how far outside the rail's own measured bounds a finger may drift before the press-drag-release gesture cancels — a
     // small forgiving margin (roughly a third of a slot), so a finger that is still clearly "on" the strip (just a few px past its hit-tested edge,
@@ -266,9 +275,24 @@ fun DockRail(
     val padB = when (edge) { DockEdge.Bottom -> shelfSide; else -> baseMain + slackDp }
     val pad = Modifier.absolutePadding(padL.dp, padT.dp, padR.dp, padB.dp)
     val seatAlign = when (edge) { DockEdge.Left -> Alignment.End; DockEdge.Right -> Alignment.Start; else -> Alignment.CenterHorizontally }
+    // W65 (owner's screen recording: a drag on a dock that fits with no room to spare left it stuck scrolled, the Home glyph gone):
+    // `horizontalScroll`/`verticalScroll` run their own real drag-to-scroll gesture detector on this same Row, independent of
+    // `trackMagnify` (which never consumes anything, so it can never stop them). A dock with no spare room has maxScroll = 0 and
+    // cannot normally scroll at all - but once `padded` reserves the magnify spread's slack on both ends, the Row's own content can
+    // exceed the viewport for the duration of the touch, making it briefly, genuinely scrollable, and the SAME drag already moving
+    // the magnify pointer can also scroll the strip. The first fix tried here - disabling the scroll gesture via
+    // `horizontalScroll(..., enabled = !padded)` for exactly that window - regressed an existing, working drag (toggling `enabled`
+    // mid-gesture made the row briefly mis-measure, overlapping icons that `DockMagnifyDragRepro61Test` already proved apart), so it
+    // was dropped; the scroll gesture stays on throughout. Instead: whatever moves the scroll position while padded, put it back the
+    // moment the touch's own slack reservation lets go - the one thing that matters for the owner's own report (the Home glyph
+    // staying reachable), without touching the gesture itself.
+    LaunchedEffect(padded) {
+        if (padded) preGestureScroll = scrollState.value
+        else if (scrollState.value != preGestureScroll) scrollState.scrollTo(preGestureScroll.coerceIn(0, scrollState.maxValue))
+    }
     @Composable fun Strip(body: @Composable () -> Unit) {
-        if (horizontal) Row(Modifier.horizontalScroll(rememberScrollState()).then(pad), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = if (threeD) Alignment.Top else Alignment.CenterVertically) { body() }
-        else Column(Modifier.verticalScroll(rememberScrollState()).then(pad), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = seatAlign) { body() }
+        if (horizontal) Row(Modifier.horizontalScroll(scrollState).then(pad), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = if (threeD) Alignment.Top else Alignment.CenterVertically) { body() }
+        else Column(Modifier.verticalScroll(scrollState).then(pad), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = seatAlign) { body() }
     }
 
     Box(

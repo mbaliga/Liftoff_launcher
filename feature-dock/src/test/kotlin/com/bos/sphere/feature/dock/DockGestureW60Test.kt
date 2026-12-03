@@ -22,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.up
 import androidx.compose.ui.unit.dp
@@ -253,5 +254,53 @@ class DockGestureW60Test {
         rule.onNodeWithContentDescription("App B").performMouseInput { moveTo(center); press(); release() }
         settle(300)
         assertEquals("exactly one launch, not two", listOf("launch App B"), ran)
+    }
+
+    // --- W65 (owner's screen recording: a drag on a dock with little spare room left it permanently scrolled, the Home glyph gone) ---
+
+    @Composable private fun TightScene(n: Int) {
+        Box(Modifier.fillMaxSize().background(Color(0xFF1B2A55)).padding(16.dp), contentAlignment = Alignment.BottomCenter) {
+            DockRail(
+                content(n), DockEdge.Bottom, "Home", expanded = true, focusRequest = 0, showNumbers = false, graphBridge = null, style = DockStyle.Standard, dark = true,
+                magnify = MagnifyStrength.Medium, editing = false, actions = DockActions(onLaunch = { i, _ -> ran += "launch ${i.label}" }),
+            ) { item, s -> Box(Modifier.size(s).background(colors[item.ref.id.removePrefix("app").toInt() % colors.size])) }
+        }
+    }
+
+    @Test fun DCK_04_gest_12_aDragAcrossATightlyFittingDockNeverLeavesTheHomeGlyphScrolledOutOfView() {
+        // The class's own w411dp screen, 16dp Box padding: 6 icons plus the Home chip fit at rest with no spare room, the exact case
+        // where reserving the magnify spread's slack on both ends can momentarily make the row's own content wider than the viewport.
+        rule.setContent { TightScene(6) }
+        val homeRestLeft = rule.onNodeWithContentDescription("Profile Home").getBoundsInRoot().left.value
+
+        rule.onNodeWithContentDescription("App C").performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(300); rule.waitForIdle()
+        for (dx in listOf(20f, 60f, 110f, 160f, 250f, 320f)) {
+            rule.onNodeWithContentDescription("App C").performTouchInput { moveTo(Offset(dx, center.y)) }
+            rule.mainClock.advanceTimeBy(80); rule.waitForIdle()
+        }
+        rule.onNodeWithContentDescription("App C").performTouchInput { up() }
+        settle(500)
+
+        val homeNowLeft = rule.onNodeWithContentDescription("Profile Home").getBoundsInRoot().left.value
+        assertEquals("the Home glyph is still exactly where it was at rest, not scrolled away by the same drag that moved the magnify pointer", homeRestLeft, homeNowLeft, 2f)
+    }
+
+    @Test fun DCK_04_gest_13_aMagnifyTouchNeverClobbersAScrollPositionTheUserSetOnAnOverflowingDock() {
+        // An intentionally-overflowing dock (10 icons, no slack reservation can ever make this NOT scroll): the owner's own, real
+        // scroll position from before a magnify touch must survive that touch untouched - the W65 fixes guard the gesture conflict
+        // and restore after it, neither of which should ever reset or fight a scroll the owner set on purpose.
+        rule.setContent { TightScene(10) }
+        rule.onNodeWithContentDescription("App J").performScrollTo()
+        settle(300)
+        val scrolledLeft = rule.onNodeWithContentDescription("App J").getBoundsInRoot().left.value
+
+        rule.onNodeWithContentDescription("App J").performTouchInput { down(center); moveBy(Offset(10f, 0f)) }
+        settle(300)
+        rule.onNodeWithContentDescription("App J").performTouchInput { up() }
+        settle(500)
+
+        val afterLeft = rule.onNodeWithContentDescription("App J").getBoundsInRoot().left.value
+        assertEquals("the owner's own scroll position survives a magnify touch that never meant to scroll anything", scrolledLeft, afterLeft, 2f)
     }
 }
