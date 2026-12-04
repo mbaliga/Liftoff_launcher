@@ -166,6 +166,39 @@ class CrashRecoveryIntegrationTest {
         assertNull("nothing was launched", shadowOf(screen).nextStartedActivity)
     }
 
+    /**
+     * [CrashRecoveryActivity.showToast]'s in-screen pill used one fixed 1600ms timer per call with no way to
+     * cancel an earlier one: tapping an action that shows a toast, then tapping a second one before the first's
+     * timer fired, let the FIRST call's stale dismiss hide the pill on the second message's behalf -- cutting
+     * the second toast's visible time far short of its own 1600ms.
+     */
+    @Test
+    fun NFR_17_aSecondToastIsNotHiddenEarlyByAnEarlierOnesTimer() {
+        seedCrash("toast timing")
+        val screen = Robolectric.buildActivity(CrashRecoveryActivity::class.java, CrashRecoveryActivity.intent(app, "Liftoff")).setup().get()
+        screen.click("View the full report")
+
+        // showToast is private and its only SDK-independent, dialog-free call sites either navigate away shortly
+        // after (Continue/Discard) or require real Copy/Save failures to trigger; drive it directly so the test
+        // exercises exactly the method responsible, regardless of call-site gating.
+        val showToast = CrashRecoveryActivity::class.java.getDeclaredMethod("showToast", String::class.java)
+            .apply { isAccessible = true }
+        val toastField = CrashRecoveryActivity::class.java.getDeclaredField("toast")
+            .apply { isAccessible = true }
+        val toast = toastField.get(screen) as TextView
+
+        showToast.invoke(screen, "first") // this call's dismiss would fire at ~1800ms from here if left unchecked
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+        assertEquals("the first toast is up", 1f, toast.alpha, 0.01f)
+
+        showToast.invoke(screen, "second") // a second toast at t=300ms: this should own the next ~1800ms, not the first's
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1600, java.util.concurrent.TimeUnit.MILLISECONDS) // now at t=1900: past the first call's stale deadline, well before the second's own
+        assertEquals(
+            "the second toast must still be showing at t=1900ms; the first call's timer must not hide it early",
+            1f, toast.alpha, 0.01f,
+        )
+    }
+
     // ---- the host's own few rules --------------------------------------------------------------------------------
 
     @Test fun CFG_09_theLibrarysPrivateFileNamesTheHostRelyOnStillMatch() {
