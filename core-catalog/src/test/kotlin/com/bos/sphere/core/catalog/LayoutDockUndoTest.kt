@@ -81,6 +81,17 @@ class LayoutDockUndoTest {
     }
 
     @Test
+    fun HOM_12_unpinPutBackNextToItsRealNeighboursNotItsRawOldIndex() {
+        // "b" was unpinned by the edit (before -> after); since then the rail gained "x" at the front, which the
+        // raw index from `before` does not know about. "b" must land next to "a" and "c" (its real neighbours in
+        // `current`), not get pushed in front of "a" just because its old index in `before` was 1.
+        assertEquals(
+            listOf("x", "a", "b", "c"),
+            DockPinMerge.revert(listOf("x", "a", "c"), listOf("a", "b", "c"), listOf("a", "c")),
+        )
+    }
+
+    @Test
     fun HOM_12_workspaceSwitchIsNotAnEditAndItsPinsAreNeverWrittenIntoAnother() {
         val s = session()
         s.observe(layout("a", "c")); s.observePins(pins("x", "b"))
