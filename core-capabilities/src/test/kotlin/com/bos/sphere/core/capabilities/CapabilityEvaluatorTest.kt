@@ -42,6 +42,33 @@ class CapabilityEvaluatorTest {
         val text = CapabilityEvaluator.asText(i)
         CapabilityEvaluator.evaluate(i).forEach { assertTrue(it.title, text.contains(it.title)) }
     }
+    @Test fun a_mirrored_only_display_does_not_count_as_an_external_surface() {
+        // Same mirror shape as MirroredTierTest: non-default, cannot host tasks, same pixels as the default display.
+        val mirror = main.copy(id = 3, name = "HDMI", isDefault = false, canHostTasks = false)
+        val i = phone.copy(displays = listOf(main, mirror))
+        val rows = CapabilityEvaluator.evaluate(i)
+        assertEquals(CapState.Off, rows.first { it.id == "launch_display" }.state)
+        assertTrue(rows.first { it.id == "launch_display" }.reason != null)
+    }
+
+    @Test fun a_mirrored_display_cannot_turn_on_external_desktop_even_with_desktop_windowing() {
+        // apiLevel high enough and desktopWindowing on, so tier is T3, but the only other display is a mirror,
+        // not a real external surface - the report must not claim a desktop surface is live on it.
+        val mirror = main.copy(id = 3, name = "HDMI", isDefault = false, canHostTasks = false)
+        val i = phone.copy(apiLevel = 36, desktopWindowing = true, displays = listOf(main, mirror))
+        assertEquals(Tier.T3, CapabilityEvaluator.tier(i))
+        val row = CapabilityEvaluator.evaluate(i).first { it.id == "external_desktop" }
+        assertEquals(CapState.Off, row.state)
+        assertTrue(row.reason != null)
+    }
+
+    @Test fun private_space_has_no_leftover_reason_or_fix_once_it_is_on() {
+        val row = CapabilityEvaluator.evaluate(phone.copy(apiLevel = 35, isHomeRole = true)).first { it.id == "private_space" }
+        assertEquals(CapState.On, row.state)
+        assertEquals(null, row.reason)
+        assertEquals(null, row.fix)
+    }
+
     @Test fun CFG_08_everyRowOfTheSection3TableHasAReportRow() {
         val ids = CapabilityEvaluator.evaluate(phone).map { it.id }.toSet()
         // One id per row of the spec's platform table (section 3), in table order.

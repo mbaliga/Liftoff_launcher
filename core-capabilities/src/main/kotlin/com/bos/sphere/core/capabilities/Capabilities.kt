@@ -72,7 +72,7 @@ object CapabilityEvaluator {
         return i.displays.any { d -> !d.isDefault && d.canHostTasks != true && d.widthPx == primary.widthPx && d.heightPx == primary.heightPx }
     }
 
-    fun externalDisplays(i: CapabilityInputs): List<DisplayInfo> = i.displays.filter { !it.isDefault }
+    fun externalDisplays(i: CapabilityInputs): List<DisplayInfo> = i.displays.filter { !it.isDefault && it.canHostTasks == true }
 
     fun evaluate(i: CapabilityInputs): List<Capability> {
         fun grant(id: String, title: String, granted: Boolean, fix: String) =
@@ -90,7 +90,8 @@ object CapabilityEvaluator {
             Capability(
                 "private_space", "Private space", Access.Partial,
                 if (i.apiLevel >= 35 && i.isHomeRole) CapState.On else CapState.Off,
-                if (i.apiLevel < 35) "Needs Android 15 or later" else "Needs the home role", if (i.apiLevel < 35) null else "Set Liftoff as the home app",
+                if (i.apiLevel >= 35 && i.isHomeRole) null else if (i.apiLevel < 35) "Needs Android 15 or later" else "Needs the home role",
+                if (i.apiLevel >= 35 && i.isHomeRole) null else if (i.apiLevel < 35) null else "Set Liftoff as the home app",
             ),
             Capability(
                 "pin_shortcuts", "App shortcuts and pinning", Access.Yes,
