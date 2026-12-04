@@ -468,10 +468,10 @@ internal fun ControlsNotch(
             // Wave 23: the box, the drawn shape and the 48 dp targets are the same height, so a tap outside the black falls through to the home card.
             .width(GlanceNotch.widthDp(areaWidthDp).dp).height(cutoutTop + GlanceNotch.TARGET_DP.dp)
             .drawBehind {
-                // W60 (owner: trace the reference shape exactly): hs is left at its path() default (h - corner), not GlanceNotch.SHOULDER_DP,
-                // so the shoulder curve always lands exactly where the bottom corner's straight run starts, whatever the cutout height is on
-                // this device. A fixed shoulder shorter than that left a straight vertical seam in the middle of the shape - a kink the
-                // reference image's single smooth bulge does not have.
+                // W60 (owner: trace the reference shape exactly): NotchShape.path has no separate "shoulder" parameter or concept any more
+                // - the curve is one continuous spline traced from the reference design file, reaching exactly h for whatever the cutout
+                // height is on this device, by construction. A fixed shoulder shorter than h left a straight vertical seam in the middle of
+                // the shape - a kink the reference image's single smooth bulge does not have.
                 val path = NotchShape.path(size.width, height.toPx(), GlanceNotch.FLARE_DP.dp.toPx(), GlanceNotch.CORNER_DP.dp.toPx())
                 drawPath(path, Color.Black)
                 // The one allowed extra: a hairline lighter edge so the black tab still reads on a black surface. W25: it fades out toward the top

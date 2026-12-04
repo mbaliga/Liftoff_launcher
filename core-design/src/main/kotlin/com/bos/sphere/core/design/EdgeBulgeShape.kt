@@ -58,7 +58,10 @@ class NotchShape(
         private fun Path.flareSpline(
             ox: Float, oy: Float, reachX: Float, reachY: Float, depthX: Float, depthY: Float, reverse: Boolean,
         ) {
-            fun point(r: Float, d: Float) = (ox + r * reachX + d * depthX) to (oy + r * reachY + d * depthY)
+            // Float locals rather than boxed Pair/Triple: this runs every frame of the notch's pop-in/out spring
+            // animation (GlanceHome.kt's drawBehind), so per-call allocation here is avoidable GC churn on a hot path.
+            fun px(r: Float, d: Float) = ox + r * reachX + d * depthX
+            fun py(r: Float, d: Float) = oy + r * reachY + d * depthY
             val segs = FLARE_SPLINE.size / 6
             val order = if (reverse) (segs - 1) downTo 0 else 0 until segs
             for (i in order) {
@@ -66,9 +69,14 @@ class NotchShape(
                 val c1r = FLARE_SPLINE[b]; val c1d = FLARE_SPLINE[b + 1]
                 val c2r = FLARE_SPLINE[b + 2]; val c2d = FLARE_SPLINE[b + 3]
                 val er = FLARE_SPLINE[b + 4]; val ed = FLARE_SPLINE[b + 5]
-                val (c1, c2, end) = if (!reverse) Triple(point(c1r, c1d), point(c2r, c2d), point(er, ed))
-                else Triple(point(c2r, c2d), point(c1r, c1d), point(FLARE_SPLINE.getOrElse(b - 6 + 4) { 0f }, FLARE_SPLINE.getOrElse(b - 6 + 5) { 0f }))
-                cubicTo(c1.first, c1.second, c2.first, c2.second, end.first, end.second)
+                val c1x: Float; val c1y: Float; val c2x: Float; val c2y: Float; val endR: Float; val endD: Float
+                if (!reverse) {
+                    c1x = px(c1r, c1d); c1y = py(c1r, c1d); c2x = px(c2r, c2d); c2y = py(c2r, c2d); endR = er; endD = ed
+                } else {
+                    c1x = px(c2r, c2d); c1y = py(c2r, c2d); c2x = px(c1r, c1d); c2y = py(c1r, c1d)
+                    endR = FLARE_SPLINE.getOrElse(b - 6 + 4) { 0f }; endD = FLARE_SPLINE.getOrElse(b - 6 + 5) { 0f }
+                }
+                cubicTo(c1x, c1y, c2x, c2y, px(endR, endD), py(endR, endD))
             }
         }
 
@@ -97,8 +105,8 @@ class NotchShape(
         fun edgePath(l: Float, d: Float, f: Float, c: Float, over: Float = 3f): Path = Path().apply {
             val reach = minOf(f + c, l / 2f)
             moveTo(-over, -over); lineTo(-over, l + over); lineTo(0f, l + over); lineTo(0f, l)
-            // Top half: reach grows upward from the bottom... no - this traces the END of the length (the "bottom" of the vertical bar)
-            // back toward the flush edge, mirroring path()'s right-half-then-left-half order exactly (transposed: y plays reach's role).
+            // Bottom half: traces from the far end of the length back toward the flush edge, mirroring path()'s
+            // right-half-then-left-half order exactly (transposed: y plays reach's role).
             flareSpline(ox = 0f, oy = l, reachX = 0f, reachY = -reach, depthX = d, depthY = 0f, reverse = false)
             lineTo(d, reach) // the flat run between where each half's curve meets the body's own corner
             flareSpline(ox = 0f, oy = 0f, reachX = 0f, reachY = reach, depthX = d, depthY = 0f, reverse = true)

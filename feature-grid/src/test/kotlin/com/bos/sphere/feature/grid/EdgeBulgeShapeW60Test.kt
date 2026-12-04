@@ -1,6 +1,7 @@
 package com.bos.sphere.feature.grid
 
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.bos.sphere.core.design.EdgeBulgeShape
@@ -20,6 +21,9 @@ import org.junit.Test
  */
 @org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [35])
+// Wave 66: NATIVE graphics mode, so the one test below that uses PathMeasure samples the real curve geometry rather than
+// Robolectric's default legacy Path shadow (which tracks only a bounding box, not actual segment geometry).
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
 class EdgeBulgeShapeW60Test {
     @Test fun W60_theCurveAlwaysReachesExactlyHAndWForAnyNotchSize() {
         // The W60 bug this guards against: a fixed-dp shoulder that landed short of h on a tall cutout, leaving a visible seam. The
@@ -59,6 +63,27 @@ class EdgeBulgeShapeW60Test {
         val b = NotchShape.path(w, h = 80f, f = f, c = c).getBounds()
         assertEquals("left edge of the drawn box is past the true edge (the 'over' bleed), not clipped to the body", true, b.left < 0f)
         assertEquals("right edge reaches past w the same way", true, b.right > w)
+    }
+
+    /**
+     * Wave 66 (code-review): the test above only checked the "over" bleed past the outer edges, never the flat run's own
+     * span - so a change to the `reach = f + c` formula could regress it with every existing test still green. This samples
+     * the actual drawn curve (not just its bounding box) to pin the flat run's x-span directly.
+     */
+    @Test fun W66_theFlatRunItselfSpansExactlyFromReachToWMinusReach() {
+        val w = 300f; val h = 80f; val f = 28f; val c = 14f; val reach = f + c
+        val measure = android.graphics.PathMeasure(NotchShape.path(w, h, f, c).asAndroidPath(), false)
+        val total = measure.length
+        var minXAtH = Float.MAX_VALUE; var maxXAtH = -Float.MAX_VALUE
+        val pos = FloatArray(2); val tan = FloatArray(2)
+        var d = 0f
+        while (d <= total) {
+            measure.getPosTan(d, pos, tan)
+            if (kotlin.math.abs(pos[1] - h) < 0.01f) { minXAtH = minOf(minXAtH, pos[0]); maxXAtH = maxOf(maxXAtH, pos[0]) }
+            d += total / 2000f
+        }
+        assertEquals("the flat run starts at reach", reach, minXAtH, 0.5f)
+        assertEquals("the flat run ends at w - reach", w - reach, maxXAtH, 0.5f)
     }
 
     @Test fun W60_theCurvesReachClampsSoTheyCanNeverCrossOnAShortBadge() {

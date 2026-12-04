@@ -11,14 +11,6 @@ object GlanceNotch {
     const val BODY_HEIGHT_DP = 48f
     /** How far the notch's curve eats into the flat body from each side (together with [CORNER_DP]); see [NotchShape]. */
     const val FLARE_DP = 28f
-    /**
-     * Legacy fixed shoulder height, kept only for the geometry tests that exercise [NotchShape.shoulderAt] in isolation (a 4-point
-     * single-cubic approximation of the curve's start). The live notch (GlanceHome.kt) no longer uses a "shoulder" and "corner" as two
-     * separate pieces at all: `NotchShape.path`'s curve is one continuous spline, traced directly from the owner's own design file
-     * ("Music Controls.svg"), that leaves the flush edge and arrives at the flat body both with a horizontal tangent, with no join and
-     * no straight run anywhere in between - for any notch height, by construction, not by a runtime rule that could be gotten wrong.
-     */
-    const val SHOULDER_DP = 26f
     const val CORNER_DP = 14f
     const val TARGET_DP = 48f
     const val ICON_DP = 22f
