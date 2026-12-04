@@ -13,9 +13,11 @@ class SurfaceFocus {
         if (v) { visible.remove(token); visible.add(token) } else { visible.remove(token); if (windowFocused === token) windowFocused = null }
     }
 
-    /** Called from the activity's `onWindowFocusChanged`. */
+    /** Called from the activity's `onWindowFocusChanged`. A gain-focus event for a token that is not currently
+     * visible is ignored (not just masked at read time): otherwise the stale flag would silently reactivate once
+     * that token becomes visible again later, with no fresh focus event. */
     fun setWindowFocus(token: Any, hasFocus: Boolean) {
-        if (hasFocus) windowFocused = token else if (windowFocused === token) windowFocused = null
+        if (hasFocus) { if (token in visible) windowFocused = token } else if (windowFocused === token) windowFocused = null
     }
 
     fun forget(token: Any) { visible.remove(token); if (windowFocused === token) windowFocused = null }

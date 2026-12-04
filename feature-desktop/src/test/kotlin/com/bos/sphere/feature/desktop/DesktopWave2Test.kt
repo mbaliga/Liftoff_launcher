@@ -30,6 +30,17 @@ class DesktopWave2Test {
         assertNull(f.focused())
     }
 
+    @Test fun EXT_03_aStaleFocusEventWhileHiddenDoesNotReviveOnceVisibleAgain() {
+        val f = SurfaceFocus(); val a = Any(); val b = Any(); val c = Any()
+        f.setVisible(a, true); f.setVisible(b, true)
+        f.setVisible(b, false)
+        f.setWindowFocus(b, true)             // stale: b is not visible, so this must not stick
+        f.setVisible(b, true)                 // b becomes visible again later, with no fresh focus event
+        f.setVisible(c, true)                 // c is shown after b, so c is the one "shown last"
+        assertTrue(f.isFocused(c))            // b must not silently inherit the stale window focus and beat the shown-last rule
+        assertFalse(f.isFocused(b))
+    }
+
     @Test fun EXT_03_theSharedRegistryFiltersByTokenAndOnlyDrivesTheFocusedSurface() {
         val a = Any(); val b = Any()
         DesktopSurfaces.register(a, SurfaceInfo(2, 2, "res:1920x1080:a")); DesktopSurfaces.register(b, SurfaceInfo(3, 3, "res:2560x1440:b"))
