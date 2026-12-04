@@ -290,9 +290,16 @@ fun DockRail(
         if (padded) preGestureScroll = scrollState.value
         else if (scrollState.value != preGestureScroll) scrollState.scrollTo(preGestureScroll.coerceIn(0, scrollState.maxValue))
     }
+    // W69 (owner screenshot: icons scrolling off the ends disappear behind a straight edge, not the capsule's own curve):
+    // `horizontalScroll`/`verticalScroll` clip overflow content to the Row/Column's own rectangular layout bounds - a plain
+    // straight-edged viewport, independent of the rounded pill `surface` draws as a sibling behind it. Only Standard actually
+    // has a rounded shape to match (Transparent draws no surface at all; ThreeD's shelf is its own bevelled trapezoid, not
+    // this capsule), so only Standard clips its content to the same `shape` the background uses, masking scrolled-off icons
+    // with the dock's own curve instead of a straight line.
+    val stripClip = if (style == com.bos.sphere.core.data.DockStyle.Standard) Modifier.clip(shape) else Modifier
     @Composable fun Strip(body: @Composable () -> Unit) {
-        if (horizontal) Row(Modifier.horizontalScroll(scrollState).then(pad), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = if (threeD) Alignment.Top else Alignment.CenterVertically) { body() }
-        else Column(Modifier.verticalScroll(scrollState).then(pad), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = seatAlign) { body() }
+        if (horizontal) Row(stripClip.then(Modifier.horizontalScroll(scrollState)).then(pad), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = if (threeD) Alignment.Top else Alignment.CenterVertically) { body() }
+        else Column(stripClip.then(Modifier.verticalScroll(scrollState)).then(pad), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = seatAlign) { body() }
     }
 
     Box(

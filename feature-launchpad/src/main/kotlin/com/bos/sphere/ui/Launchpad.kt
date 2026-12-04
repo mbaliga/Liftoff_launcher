@@ -107,6 +107,7 @@ import com.bos.sphere.core.data.RowKeys
 import com.bos.sphere.core.data.SnoozeLogic
 import com.bos.sphere.core.data.SystemSnapshot
 import com.bos.sphere.core.data.SystemTileKind
+import com.bos.sphere.core.design.EdgeBulgeShape
 import com.bos.sphere.core.design.GrantColors
 import com.bos.sphere.core.design.GrantGate
 import com.bos.sphere.core.design.GrantKind
@@ -1125,7 +1126,11 @@ fun LaunchpadRail(
     Column(
         modifier
             .width(44.dp)
-            .clip(androidx.compose.foundation.shape.AbsoluteRoundedCornerShape(topRight = 22.dp, bottomRight = 22.dp))
+            // W69 (owner: "I like the shape of the notch at the top that houses the music controls. Use the same
+            // shape for the notifications panel on the left."): the rail used a plain circular corner on its free
+            // side; EdgeBulgeShape is the same melts-into-the-edge spline the top notch and the Launchpad waiting
+            // indicator already use, flush to the left screen edge here instead of a flat rounded rect.
+            .clip(EdgeBulgeShape(flare = 14f, corner = 8f))
             .background(Color(0xB30B0D14))
             .semantics(mergeDescendants = true) { contentDescription = L10n.tr("%d unread. Comms", total) }
             .clickable(onClick = onOpen, onClickLabel = L10n.tr("Open"))
