@@ -108,12 +108,12 @@ object PuckLayout {
 
     /**
      * Wave 38 (drawerRing): the Back hub now reaches the screen edge (about 59 dp) and the shortcut ring wraps it, so the labels and the band
-     * need room for a hub of 59 dp plus a ring [MIN_RING_DEPTH] deep, plus the label clearance: below [MIN_HUB] (on windows of 300 dp and more) a small window would let the
-     * ring touch the labels, so the radius never goes under it.
+     * need room for a hub of 59 dp plus a ring [MIN_RING_DEPTH] deep, plus the label clearance: below [MIN_HUB] a small window would let the
+     * ring touch the labels, so the radius never goes under it, on any window (the problem only gets worse as the window shrinks).
      */
     const val MIN_HUB = 59f + 40f + LABEL_BAND + 7f
 
-    fun hubRadius(minSideDp: Float): Float = min(minSideDp * 0.34f, 190f).let { if (minSideDp >= 300f) it.coerceAtLeast(MIN_HUB) else it }
+    fun hubRadius(minSideDp: Float): Float = min(minSideDp * 0.34f, 190f).coerceAtLeast(MIN_HUB)
 
     fun compute(minSideDp: Float): PuckLayoutResult {
         val hub = hubRadius(minSideDp)
