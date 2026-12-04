@@ -15,11 +15,18 @@ data class DockPinsView(val workspaceId: String, val pins: List<String>)
 object DockPinMerge {
     fun revert(current: List<String>, before: List<String>, after: List<String>): List<String> {
         if (current == after) return before
-        val added = after.toSet() - before.toSet()
+        val afterSet = after.toSet()
+        val added = afterSet - before.toSet()
         val result = current.filter { it !in added }.toMutableList()
+        // Walk [before] in order, tracking where we are in [result] so a ref put back lands next to its real
+        // neighbours there, not at its raw index in [before] (which drifts once the rail holds items [before] never had).
+        var insertAt = 0
         for (r in before) {
-            if (r in after.toSet() || r in result) continue
-            result.add(before.indexOf(r).coerceAtMost(result.size), r)
+            val at = result.indexOf(r)
+            if (r in afterSet || at >= 0) { insertAt = (if (at >= 0) at else insertAt) + 1; continue }
+            val pos = insertAt.coerceAtMost(result.size)
+            result.add(pos, r)
+            insertAt = pos + 1
         }
         return result
     }
