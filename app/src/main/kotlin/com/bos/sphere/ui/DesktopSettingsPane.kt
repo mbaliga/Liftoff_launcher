@@ -43,14 +43,19 @@ import kotlinx.coroutines.launch
 /**
  * Ground Control's page for the dock and the external display desktop (EXT-02, EXT-06, EXT-09, DCK-04). Wave 41: the dock, the workspaces
  * and the app groups are each their own One UI page here (they were one floating card, "Workspaces, groups and sessions").
+ *
+ * [forcedReason] (CFG-31): when a setting forces the dock's configuration (Right side = Dock rail), this page's own "Show the dock" switch
+ * stayed fully active and clickable although it could never take effect there — the last of wave 56's "not done" dimmed rows. Passed down to
+ * [DockSettingsPane] so it reaches [com.bos.sphere.feature.dock.DockSettingsContent] the same way the dock's own bottom sheet already gets it
+ * (DockHost.kt, CFG-66).
  */
-fun desktopCategory(): SettingCategory = SettingCategory(
+fun desktopCategory(forcedReason: String? = null): SettingCategory = SettingCategory(
     L10n.tr("Desktop & dock"),
     Glyphs.Apps,
     listOf(
         // Wave 63 (paneSearch, CFG-56): the last two of wave 56's "not done" panes. Dock's own switches and sliders (DockOptionsBody) are
         // shared with the dock's bottom sheet and are that sheet's search, not this page's; only its two static action rows are declared here.
-        SettingItem.Pane(L10n.tr("Dock"), Glyphs.Apps, L10n.tr("Show, mode, position, apps"), bare = true) { DockSettingsPane(DockPaneKind.Dock) }
+        SettingItem.Pane(L10n.tr("Dock"), Glyphs.Apps, L10n.tr("Show, mode, position, apps"), bare = true) { DockSettingsPane(DockPaneKind.Dock, forcedReason) }
             .paneEntries(
                 PaneEntry(SettingsRowMeta.PaneIds.DOCK_EDIT, L10n.tr("Edit dock"), listOf("reorder", "unpin", "remove from dock")),
                 PaneEntry(SettingsRowMeta.PaneIds.DOCK_ADD_APPS, L10n.tr("Add apps to the dock"), listOf("pin app", "dock apps")),
@@ -142,7 +147,7 @@ enum class DockPaneKind { Dock, Workspaces, Groups }
  * here must outlive Ground Control closing, so the scope is unbound, like the palette providers' scope; each run ends on its own.
  */
 @Composable
-internal fun ColumnScope.DockSettingsPane(kind: DockPaneKind) {
+internal fun ColumnScope.DockSettingsPane(kind: DockPaneKind, forcedReason: String? = null) {
     val context = LocalContext.current
     val view = androidx.compose.ui.platform.LocalView.current
     val scope = remember { kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate) }
@@ -156,7 +161,10 @@ internal fun ColumnScope.DockSettingsPane(kind: DockPaneKind) {
     val wsState by manager.state.collectAsState()
     DockPagesScope {
         when (kind) {
-            DockPaneKind.Dock -> DockSettingsContent(manager, tier, panelApps, extra = { DesktopPinRow(manager) })
+            DockPaneKind.Dock -> DockSettingsContent(
+                manager, tier, panelApps, extra = { DesktopPinRow(manager) },
+                scope = com.bos.sphere.feature.dock.DockOptionsScope(canHide = forcedReason == null, forcedReason = forcedReason),
+            )
             DockPaneKind.Workspaces -> ProfilesContent(manager, panelApps, rememberSuggestFacts(apps), PinnableActions.choices())
             DockPaneKind.Groups -> AppGroupsContent(
                 manager, panelApps, launcher.displays(), onRunGroup = { g -> scope.launch { launcher.runGroup(g) } }, onRestore = { s -> scope.launch { launcher.restore(s) } },

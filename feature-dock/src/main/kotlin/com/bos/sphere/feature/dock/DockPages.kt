@@ -116,6 +116,9 @@ fun DockSettingsContent(
     extra: (@Composable () -> Unit)? = null,
     onOpenWorkspaces: (() -> Unit)? = null,
     onOpenGroups: (() -> Unit)? = null,
+    // CFG-31: a caller that knows a surface forces the dock (Right side = Dock rail, or a connected desktop) passes that scope here,
+    // so this page's "Show the dock" switch stays dimmed with why too, not only the live sheet's (DockOptionsW58Test, CFG-66).
+    scope: DockOptionsScope = DockOptionsScope(),
 ) {
     val state by manager.state.collectAsState()
     var addingPins by remember { mutableStateOf(false) }
@@ -124,7 +127,7 @@ fun DockSettingsContent(
 
     DockLivePreview(manager, apps, landscape)
     OneUiGap()
-    DockOptionsBody(manager, tier, DockOptionsScope(), landscape = landscape)
+    DockOptionsBody(manager, tier, scope, landscape = landscape)
     OneUiGap()
     OneUiGroup(2) {
         OneUiListRow(L10n.tr("Edit dock"), summary = L10n.tr("Reorder or remove the pinned apps"), tile = Glyphs.Sliders, tileColor = TileViolet, chevron = true, onClick = { editing = true }, modifier = Modifier.paneFlash(DockPageTags.EDIT).testTag(DockPageTags.EDIT))

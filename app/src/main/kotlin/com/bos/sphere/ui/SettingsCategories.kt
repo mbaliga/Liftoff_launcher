@@ -839,7 +839,11 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
     m.hiddenApps?.let { out += hiddenAppsCategory(it) } // wave 38
     out += com.bos.sphere.ui.backupCategory { SettingsReset.resetAll(m.updatePrefs) }
     out += com.bos.sphere.ui.profilesCategory() // wave 57: Profiles replace Workspaces
-    out += com.bos.sphere.ui.desktopCategory()
+    // CFG-31: Right side = Dock rail forces the dock on the home surface itself (DockOptionRules.forcedReason, shared with the live
+    // sheet's DockHost.kt); the Dock page's own "Show the dock" switch now says so too, instead of staying clickable but moot.
+    out += com.bos.sphere.ui.desktopCategory(
+        forcedReason = com.bos.sphere.feature.dock.DockOptionRules.forcedReason(forceEnabled = false, alwaysShown = p.rightSide == com.bos.sphere.core.data.RightSide.DockRail)?.let { x(it) },
+    )
     // --- About -------------------------------------------------------------------------------
     out += SettingCategory(
         x("About"),
