@@ -70,11 +70,14 @@ class PaletteEngine(
         return ranked + listOfNotNull(web.row(plan.text))
     }
 
-    fun rank(results: List<PaletteResult>): List<PaletteResult> =
-        results.filter { !it.pinnedLast }
+    fun rank(results: List<PaletteResult>): List<PaletteResult> {
+        val (pinned, rest) = results.partition { it.pinnedLast }
+        val sorted = rest
             .map { it to ranker.blend(it.score, it.usageKey.takeIf { _ -> it.learn }) }
             .sortedWith(compareByDescending<Pair<PaletteResult, Double>> { it.second }.thenBy { it.first.title.lowercase() }.thenBy { it.first.id })
             .map { it.first }
+        return sorted + pinned
+    }
 
     /** The user picked [result]: learn from it (PAL-09). */
     fun onSelected(result: PaletteResult) = ranker.learn(result)

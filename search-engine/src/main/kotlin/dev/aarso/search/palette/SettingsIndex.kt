@@ -50,14 +50,19 @@ object SettingsIndex {
         e("about", "About phone", "DEVICE_INFO_SETTINGS", "System", "device info", "android version", "build number", "model"),
     )
 
+    // `all` is fixed bundled data, so its Targets (NFD normalize + regex split) are built once here
+    // rather than per keystroke, the same precompute-at-construction pattern AppMatcher uses.
+    private class Entry(val e: SettingsEntry, val title: TextMatch.Target, val keywords: List<TextMatch.Target>)
+    private val entries = all.map { Entry(it, TextMatch.Target(it.title), it.keywords.map { k -> TextMatch.Target(k) }) }
+
     /** Entries matching [query], best first, keeping only those for which [resolves] is true (no handler: hidden). */
     fun match(query: String, resolves: (SettingsEntry) -> Boolean = { true }, limit: Int = 8): List<Pair<SettingsEntry, Double>> {
         val q = TextMatch.norm(query)
         if (q.isEmpty()) return emptyList()
-        return all.mapNotNull { e ->
-            var s = TextMatch.score(q, TextMatch.Target(e.title))
-            for (k in e.keywords) s = maxOf(s, TextMatch.score(q, TextMatch.Target(k)) * 0.85)
-            if (s > 0 && resolves(e)) e to s else null
+        return entries.mapNotNull { entry ->
+            var s = TextMatch.score(q, entry.title)
+            for (k in entry.keywords) s = maxOf(s, TextMatch.score(q, k) * 0.85)
+            if (s > 0 && resolves(entry.e)) entry.e to s else null
         }.sortedWith(compareByDescending<Pair<SettingsEntry, Double>> { it.second }.thenBy { it.first.title }).take(limit)
     }
 }

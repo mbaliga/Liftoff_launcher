@@ -81,8 +81,16 @@ object FacetEvaluator {
         null -> true
         is QueryNode.And -> node.children.all { matches(subject, it, registry, ctx) }
         is QueryNode.Or -> node.children.any { matches(subject, it, registry, ctx) }
+        // The guard also backs off to neutral when the child is a lossy disjunction (a facet OR'd
+        // with lexical text, anywhere in the subtree): evaluating that subtree returns `true` for
+        // every subject (the lexical neutral dominates the OR), so negating it confidently would
+        // return `false` for every subject — not merely "too few" but flatly wrong. See
+        // [hasLossyDisjunction]; its "too-few, never wrong" guarantee is for the un-negated case
+        // only, so `Not` must not trust a subtree it flags as lossy.
         is QueryNode.Not ->
-            if (containsFacet(node.child)) !matches(subject, node.child, registry, ctx) else true
+            if (containsFacet(node.child) && !hasLossyDisjunction(node.child)) {
+                !matches(subject, node.child, registry, ctx)
+            } else true
         is QueryNode.Facet -> matchesFacet(subject, node, registry, ctx)
         // Neutral by design — see the KDoc above, not a missing branch.
         is QueryNode.Term, is QueryNode.Phrase, is QueryNode.Regex, is QueryNode.Semantic -> true
