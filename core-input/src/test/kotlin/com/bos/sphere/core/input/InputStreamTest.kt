@@ -256,6 +256,14 @@ class InputStreamTest {
         assertEquals(PuckLayout.hubRadius(411f) - PuckLayout.LABEL_BAND, PuckLayout.compute(411f).chipRadiusDp, 0.001f)
     }
 
+    @Test fun INP_19_the_min_hub_floor_also_protects_windows_just_under_300dp() {
+        // The floor exists so the ring never touches the group labels "on small windows" (the drawerRing decision).
+        // A window narrower than 300 dp is smaller still, so it needs the floor at least as much as one at 300 dp and up;
+        // without it (290 dp here) the raw 0.34 * minSide formula gives a hub well below MIN_HUB and the ring would overlap the labels.
+        assertEquals(PuckLayout.MIN_HUB, PuckLayout.hubRadius(290f), 0.001f)
+        assertEquals(PuckLayout.MIN_HUB, PuckLayout.hubRadius(299.9f), 0.001f)
+    }
+
     @Test fun INP_18_w38_shift_left_right_always_turn_the_shortcut_ring_and_plain_left_right_only_while_it_has_focus() {
         assertEquals(1, PuckKeys.ringStep(Keys.DPAD_RIGHT, shift = true, ringFocused = false))
         assertEquals(-1, PuckKeys.ringStep(Keys.DPAD_LEFT, shift = true, ringFocused = false))
