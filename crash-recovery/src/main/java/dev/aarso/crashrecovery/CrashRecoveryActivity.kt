@@ -72,6 +72,9 @@ class CrashRecoveryActivity : Activity() {
 
     private var pendingSaveText: String? = null
 
+    /** Bumped on every [showToast] call; a dismiss belonging to an older call checks this before acting. */
+    private var toastToken = 0
+
     @Suppress("DEPRECATION")
     private fun readStyle(): CrashRecoveryStyle =
         (intent.getSerializableExtra(EXTRA_STYLE) as? CrashRecoveryStyle) ?: CrashRecoveryStyle.Default
@@ -791,10 +794,17 @@ class CrashRecoveryActivity : Activity() {
     private fun showToast(message: String) {
         // Prefer the in-screen pill; fall back to a platform Toast if something's off.
         runCatching {
+            // Each call gets its own token: a dismiss scheduled by an EARLIER call must not fire
+            // once a later message has taken over the same pill, or the newer message gets cut
+            // short by a timer that was started for the one before it (e.g. tapping Copy, then
+            // Email, inside the first toast's ~1.8s lifetime hid "sent" after only a blink).
+            val myToast = ++toastToken
             toast.text = message
             toast.animate().alpha(1f).setDuration(200).setInterpolator(settle).withEndAction {
                 toast.postDelayed({
-                    toast.animate().alpha(0f).setDuration(250).setInterpolator(settle).start()
+                    if (toastToken == myToast) {
+                        toast.animate().alpha(0f).setDuration(250).setInterpolator(settle).start()
+                    }
                 }, 1600)
             }.start()
         }.onFailure { Toast.makeText(this, message, Toast.LENGTH_SHORT).show() }
