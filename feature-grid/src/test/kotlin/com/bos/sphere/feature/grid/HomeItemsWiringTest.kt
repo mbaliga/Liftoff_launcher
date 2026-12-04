@@ -21,6 +21,7 @@ import com.bos.sphere.core.data.AppEntry
 import com.bos.sphere.core.data.HomePage
 import com.bos.sphere.core.data.HomeStyle
 import com.bos.sphere.core.data.PageLayout
+import com.bos.sphere.core.data.PageShape
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -129,6 +130,31 @@ class HomeItemsWiringTest {
         assertEquals(rest.size, idx)
         // Top-left cell: before everything.
         assertEquals(0, dropIndex(g, rest, "x", e, 1f, 1f))
+    }
+
+    /**
+     * Wave 67 (code review): GridHome's live drag-reflow preview (`dropTarget()`) and its actual-commit
+     * computation (`dropTargetNow()`, inside the long-lived `pointerInput`) used to each build their own
+     * coverflow geometry, and disagreed at a page's last card: the preview clamped the scrub position
+     * against the already-filtered page (dragged item removed), the commit clamped it against the
+     * *unfiltered* page while still sizing the geometry at the filtered count. Fixed by extracting
+     * [restPageGeometry] as the one place both now build it, so they cannot drift apart again. This
+     * exercises that shared function directly (not via a Compose drag gesture, which the reviewing pass
+     * found hit-tests unreliably at this exact extreme scrub position, since neighbouring coverflow cards'
+     * touch targets overlap there).
+     */
+    @Test
+    fun W67_restPageGeometryClampsTheCoverflowFocusAgainstTheFilteredPageNotTheUnfilteredOne() {
+        val base = HomePage(listOf("a", "b", "c", "dragged"), id = 1, layout = PageLayout(shape = PageShape.Coverflow))
+        val rest = listOf("a", "b", "c")
+        // Scrubbed to the unfiltered page's own last index (3) - the one value where clamping against the
+        // filtered page (last = rest.size - 1 = 2) and clamping against the unfiltered one (last = 3) disagree.
+        val coverPos = mapOf(0 to 3f)
+        val geom = restPageGeometry(base, rest, 0, coverPos, androidx.compose.ui.unit.IntSize(400, 600), com.bos.sphere.core.data.LauncherPrefs(), false)
+        assertEquals(
+            "clamped to the filtered page's own last index, not the unfiltered page's",
+            (rest.size - 1).toFloat(), (geom as PageGeometry.Coverflow).c.position, 0f,
+        )
     }
 
     // ---- HOM-04: drag onto an item

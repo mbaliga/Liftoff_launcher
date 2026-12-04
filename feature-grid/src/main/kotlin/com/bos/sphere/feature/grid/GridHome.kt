@@ -332,9 +332,10 @@ fun GridHome(
         val key = dragKey ?: return 0 to 0
         val tp = pagerState.currentPage
         val base = dragBase.getOrNull(tp)
-        val remaining = base?.keys?.count { it != key } ?: 0
+        val rest = base?.keys?.filter { it != key }.orEmpty()
         val local = dragPos - contentOffset
-        val idx = dropIndex(geomFor(tp, base?.copy(keys = base.keys.filter { it != key })), base?.keys?.filter { it != key }.orEmpty(), key, extras, local.x, local.y).coerceAtMost(remaining)
+        val geom = restPageGeometry(base, rest, tp, coverPos, areaSize, prefs, isLandscape)
+        val idx = dropIndex(geom, rest, key, extras, local.x, local.y).coerceAtMost(rest.size)
         return tp to idx
     }
 
@@ -421,7 +422,7 @@ fun GridHome(
                         val tp = pagerState.currentPage
                         val base = dragBase.getOrNull(tp)
                         val rest = base?.keys?.filter { it != key }.orEmpty()
-                        val geom = PageGeometry.of(base?.layout ?: PageLayout(), s.areaSize, s.prefs, s.landscape, rest.size, clampedCover(s.coverPos, tp, base))
+                        val geom = restPageGeometry(base, rest, tp, s.coverPos, s.areaSize, s.prefs, s.landscape)
                         val local = dragPos - s.contentOffset
                         return tp to dropIndex(geom, rest, key, ex, local.x, local.y).coerceAtMost(rest.size)
                     }
@@ -835,6 +836,21 @@ private fun clampedCover(map: Map<Int, Float>, page: Int, p: HomePage?): Float {
     val last = ((p?.keys?.size ?: 1) - 1).coerceAtLeast(0)
     // Until the user scrubs, a coverflow page rests on its middle app (neighbours on both sides).
     return (map[page] ?: (last / 2).toFloat()).coerceIn(0f, last.toFloat())
+}
+
+/**
+ * Wave 67 (code review): the geometry a reorder drag computes its drop index against - [base] with the
+ * dragged item already removed. Shared by the live reflow preview and the actual-commit computation so
+ * they build it exactly the same way and can never drift apart; they previously duplicated this (one
+ * clamping the coverflow scrub position against the filtered page, the other against the unfiltered
+ * [base] while still sizing the geometry at the filtered count), which could commit a coverflow reorder
+ * one card off from where its own ghost preview showed it going, at a page's last card specifically.
+ */
+internal fun restPageGeometry(
+    base: HomePage?, rest: List<String>, page: Int, coverPos: Map<Int, Float>, areaSize: IntSize, prefs: LauncherPrefs, landscape: Boolean,
+): PageGeometry {
+    val restPage = base?.copy(keys = rest)
+    return PageGeometry.of(restPage?.layout ?: PageLayout(), areaSize, prefs, landscape, rest.size, clampedCover(coverPos, page, restPage))
 }
 
 private data class GestureInputs(
