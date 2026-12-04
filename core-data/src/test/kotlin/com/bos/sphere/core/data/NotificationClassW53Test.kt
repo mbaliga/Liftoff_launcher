@@ -102,6 +102,16 @@ class NotificationClassW53Test {
         ).forEach { assertFalse(it, NotificationClass.looksLikeOtp(it)) }
     }
 
+    @Test fun W68_theAmountWordItselfNotOnlyASymbolOrAbbreviationGuardsAGenuineAmountFromLookingLikeAnOtp() {
+        // "amount" (6 letters) plus a separating space never fits the lookback window the amount guard used, so a bank
+        // amount introduced by the plain word "amount" (no Rs/₹/$ symbol) slipped past the guard whenever the rest of the
+        // text also carried an OTP-ish word, such as "verification code" used generically a sentence later.
+        assertFalse(
+            "a transaction amount, not a code",
+            NotificationClass.looksLikeOtp("Amount 123456 will be debited. Your verification code is required to complete this transaction."),
+        )
+    }
+
     @Test fun STR_17_securityAndBankHeuristic() {
         assertTrue(NotificationClass.looksLikeSecurityOrBank("Rs.500 debited from your account"))
         assertTrue(NotificationClass.looksLikeSecurityOrBank("Unauthorized login attempt"))

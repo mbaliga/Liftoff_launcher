@@ -90,12 +90,15 @@ object NotificationClass {
         if (OTP_WORDS.none { word -> if (word.length <= 3 && word.all { it.isLetter() && it.code < 128 }) Regex("(?<![a-z])$word(?![a-z])").containsMatchIn(t) else t.contains(word) }) return false
         // A run that follows a currency sign or a currency word is an amount, not a code.
         val onlyAmounts = CODE.findAll(t).all { m ->
-            val before = t.substring(maxOf(0, m.range.first - 6), m.range.first)
+            val before = t.substring(maxOf(0, m.range.first - AMOUNT_LOOKBACK), m.range.first)
             AMOUNT_BEFORE.containsMatchIn(before)
         }
         return !onlyAmounts
     }
     private val AMOUNT_BEFORE = Regex("(rs\\.?|inr|usd|eur|₹|\\$|€|£|amount|amt)\\s*$")
+    // Long enough for the longest word above ("amount", 6 chars) plus a separator before the digits (": ", ". ", etc.);
+    // the old 6-char window could only ever fit the short symbols and abbreviations, never "amount" itself with a space after it.
+    private const val AMOUNT_LOOKBACK = 10
 
     private val SECURITY = listOf(
         "security alert", "suspicious", "unauthorized", "unauthorised", "fraud", "new sign-in", "new login", "login attempt", "sign-in attempt",
