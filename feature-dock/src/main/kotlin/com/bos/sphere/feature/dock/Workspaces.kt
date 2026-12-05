@@ -250,6 +250,16 @@ class WorkspaceManager(
         return switchTo(list[(i + delta + list.size) % list.size].id)
     }
 
+    /**
+     * [arrangement] with its "dock" field forced to [pins] (encoded); left untouched when it is not the pages+dock JSON
+     * shape or carries no "dock" of its own (WSP-12, HOM-02).
+     */
+    private fun withDock(arrangement: String, pins: List<DockItemRef>): String = runCatching {
+        val o = org.json.JSONObject(arrangement)
+        if (!o.has("dock")) return arrangement
+        o.put("dock", org.json.JSONArray(HomeDockKeys.encodeAll(pins))).toString()
+    }.getOrDefault(arrangement)
+
     /** Re-applies the active workspace's hooks, for process start. */
     fun applyActive() {
         val a = current.active
@@ -258,7 +268,18 @@ class WorkspaceManager(
             // The live home still holds the workspace that was left without a capture: save it there first (WSP-12).
             val live = hooks().captureHome()
             val liveWidgets = hooks().captureWidgets()
-            update { s -> s.copy(captureDue = null, workspaces = s.workspaces.map { if (it.id == due) it.copy(homeArrangement = live ?: it.homeArrangement, widgets = liveWidgets ?: it.widgets) else it }) }
+            update { s -> s.copy(captureDue = null, workspaces = s.workspaces.map { w ->
+                if (w.id != due) w
+                else w.copy(
+                    // The shared dock pin store (HOM-02) is not gated by these hooks: a second live dock surface (the
+                    // desktop's) can pin/unpin/reorder independently of whether the phone's home is attached, so by the
+                    // time this deferred capture runs the store may already belong to a later workspace. [w]'s own
+                    // dockPins is the value mirrorPins kept correctly tied to it throughout, so it overrides whatever
+                    // "dock" the live capture carries.
+                    homeArrangement = live?.let { withDock(it, w.dockPins) } ?: w.homeArrangement,
+                    widgets = liveWidgets ?: w.widgets,
+                )
+            }) }
             // Read the active workspace again: when it is the one that was just saved (a switch away and back), the saved home is the current one.
             val now = current.active
             hooks().applyHome(now.homeArrangement)
