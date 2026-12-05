@@ -119,6 +119,22 @@ class DockExtUiTest {
         assertTrue(info.exported)
     }
 
+    @Test fun EXT_07_theDesktopDocksOwnActionListOffersTheOtherDisplayNotItself() {
+        val launcher = AppLauncher(context)
+        val manager = WorkspaceManager(InMemoryWorkspaceStore())
+        // Two displays neither of which is this Robolectric device's real default, so "Open on <display>" always
+        // falls back to "display <id>" text regardless of the host device - only the wiring under test matters.
+        val caps = com.bos.sphere.core.launch.LaunchCaps(setOf(5, 6), setOf(5, 6), boundsHonoured = false, adjacentSupported = null)
+        // Shown on display 5 (the desktop surface's own dock): offer the other display (6), never 5 itself.
+        val on5 = AppActionList.build(launcher, manager, app, caps = caps, current = 5).map { it.label }
+        assertTrue("expected the other display to be offered, got $on5", on5.any { it.contains("display 6") })
+        assertTrue("must not offer the display it is already on, got $on5", on5.none { it.contains("display 5") })
+        // Shown on display 6: the offer flips, proving `current` - not some fixed default - drives the choice.
+        val on6 = AppActionList.build(launcher, manager, app, caps = caps, current = 6).map { it.label }
+        assertTrue("expected the other display to be offered, got $on6", on6.any { it.contains("display 5") })
+        assertTrue("must not offer the display it is already on, got $on6", on6.none { it.contains("display 6") })
+    }
+
     private val app = AppEntry("a.p", ComponentName("a.p", "a.p.Main"), "Alpha", android.os.Process.myUserHandle()) { null }
 
     @Composable

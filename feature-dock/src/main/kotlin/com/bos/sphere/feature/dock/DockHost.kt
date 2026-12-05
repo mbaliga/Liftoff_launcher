@@ -257,7 +257,7 @@ fun DockHost(
         onDone = { picked -> manager.setPins(DockPinPicking.apply(state.active.dockPins, picked, panelApps)); adding = false },
         onDismiss = { adding = false })
     DockRail(
-        itemExtras = { item -> DockAppOptions.entries(context, launcher, manager, byKey[item.ref.id].takeIf { item.ref.kind == ItemKind.App }) },
+        itemExtras = { item -> DockAppOptions.entries(context, launcher, manager, byKey[item.ref.id].takeIf { item.ref.kind == ItemKind.App }, displayId) },
         style = state.dock.style, magnify = state.dock.magnifyStrength.takeIf { state.dock.magnify }, editing = editing, onCoordinates = sheet?.let { s -> { c -> s.dockCoords = c } },
         content = content, edge = edge, workspaceName = state.active.name, expanded = expanded || !content.collapsed,
         focusRequest = controller.focusRequest - focusBase, showNumbers = inputIsKeyboard, actions = actions, modifier = modifier(edge).railModifier(), widget = widgetOther,

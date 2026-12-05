@@ -14,8 +14,12 @@ object DockAppOptions {
     fun infoIntent(packageName: String): Intent =
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-    /** Off the main thread: the shortcut query is a binder call. Empty for a group, a shortcut item or when Liftoff is not the home app. */
-    suspend fun entries(context: Context, launcher: AppLauncher, manager: WorkspaceManager, app: AppEntry?): List<DockMenuEntry> {
+    /**
+     * Off the main thread: the shortcut query is a binder call. Empty for a group, a shortcut item or when Liftoff is
+     * not the home app. [displayId] is the display this dock instance is shown on (EXT-07), so "Open on <display>" /
+     * "Open on phone" offer the right set on a desktop surface's dock, not just the device's default display.
+     */
+    suspend fun entries(context: Context, launcher: AppLauncher, manager: WorkspaceManager, app: AppEntry?, displayId: Int = 0): List<DockMenuEntry> {
         if (app == null) return emptyList()
         val shortcuts = withContext(Dispatchers.IO) {
             runCatching {
@@ -31,7 +35,7 @@ object DockAppOptions {
         // The open choices (open on a display, beside); the pin entry is the menu's own, so it is dropped here.
         val pin = com.bos.sphere.core.design.L10n.tr("Remove from dock")
         val pinAdd = com.bos.sphere.core.design.L10n.tr("Add to dock")
-        val open = runCatching { AppActionList.build(launcher, manager, app).filter { it.label != pin && it.label != pinAdd }.map { DockMenuEntry(it.label, it.run) } }.getOrDefault(emptyList())
+        val open = runCatching { AppActionList.build(launcher, manager, app, current = displayId).filter { it.label != pin && it.label != pinAdd }.map { DockMenuEntry(it.label, it.run) } }.getOrDefault(emptyList())
         return shortcuts + open
     }
 }

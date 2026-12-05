@@ -5,6 +5,7 @@ import com.bos.sphere.core.data.AppEntry
 import com.bos.sphere.core.design.L10n
 import com.bos.sphere.core.input.MenuAction
 import com.bos.sphere.core.launch.Bounds
+import com.bos.sphere.core.launch.LaunchCaps
 
 class AppAction(val label: String, val run: () -> Unit)
 
@@ -13,9 +14,15 @@ class AppAction(val label: String, val run: () -> Unit)
  * (each only where the device and the Lab spikes allow it), and pinning to the dock (WSP-02 to WSP-04, DCK-01).
  */
 object AppActionList {
-    fun build(launcher: AppLauncher, manager: WorkspaceManager, app: AppEntry, source: Rect? = null, onDone: () -> Unit = {}): List<AppAction> {
-        val caps = launcher.caps()
-        val current = launcher.defaultDisplayId()
+    /**
+     * [current] is the display this action list is being shown on (EXT-07): a caller showing it on a non-default
+     * display (the desktop surface's dock) must pass that display's id, or "Open on <other display>" and "Open on
+     * phone" get offered backwards. Defaults to the device's default display for the common (phone) case.
+     */
+    fun build(
+        launcher: AppLauncher, manager: WorkspaceManager, app: AppEntry, source: Rect? = null, onDone: () -> Unit = {},
+        caps: LaunchCaps = launcher.caps(), current: Int = launcher.defaultDisplayId(),
+    ): List<AppAction> {
         val target = launcher.targetOf(app)
         val src = source?.let { Bounds(it.left, it.top, it.right, it.bottom) }
         val out = mutableListOf<AppAction>()
