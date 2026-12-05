@@ -104,6 +104,39 @@ class WorkspaceTest {
         assertEquals(listOf<String?>("LIVE-A"), h.applied)
     }
 
+    @Test fun WSP_12_aSecondLiveDockSurfaceCannotFoldItsEditsIntoTheWorkspaceLeftWithoutACapture() {
+        // Mirrors the real AppWorkspaceHooks.captureHome(): the "dock" field always comes from the one shared, global
+        // dock store (HOM-02), exactly as a second surface (the desktop) would also read and write it, independently of
+        // whether these hooks are attached.
+        var attached = false
+        val liveDock = mutableListOf<String>()
+        val hooks = object : WorkspaceHooks {
+            override val ready get() = attached
+            override fun captureHome() = org.json.JSONObject().put("pages", "P").put("dock", org.json.JSONArray(liveDock)).toString()
+            override fun applyHome(arrangement: String?) {}
+        }
+        val m = WorkspaceManager(InMemoryWorkspaceStore(), { hooks }, newId = { "id${n++}" })
+        // A second, always-live dock surface: it pins through `pinSink`, exactly as DockPinBinding wires the desktop's dock,
+        // with no check on `hooks.ready` at all.
+        m.pinSink = { pins -> liveDock.clear(); liveDock += HomeDockKeys.encodeAll(pins); m.mirrorPins(pins) }
+        val appA = DockItemRef.app("a")
+        val appB = DockItemRef.app("b")
+        m.setPins(listOf(appA)) // the default workspace's own, correct pin
+        val b = m.create("B")
+        assertTrue(m.switchTo(b)) // hooks not ready: activeId flips to B, captureDue = default, nothing captured
+        assertEquals(DockWorkspaceState.DEFAULT_ID, m.current.captureDue)
+        // The desktop surface's dock keeps working while the phone's home hooks stay detached, and edits the pins of
+        // whichever workspace is now "active" (B) through the same shared store.
+        m.setPins(listOf(appB))
+        assertEquals(listOf(appB), m.current.active.dockPins)
+        attached = true
+        m.applyActive()
+        val saved = m.current.workspaces.first { it.id == DockWorkspaceState.DEFAULT_ID }.homeArrangement
+        val dock = HomeDockKeys.decodeAll(HomeDockKeys.dockOf(saved) ?: emptyList())
+        // The default workspace's saved arrangement must keep its own pin (A), never the other workspace's edit (B).
+        assertEquals(listOf(appA), dock)
+    }
+
     @Test fun WSP_12_deletingTheWorkspaceThatOwnsTheLiveHomeClearsTheDebt() {
         val hooks = object : WorkspaceHooks { override val ready get() = false }
         val m = WorkspaceManager(InMemoryWorkspaceStore(), { hooks }, newId = { "id${n++}" })
