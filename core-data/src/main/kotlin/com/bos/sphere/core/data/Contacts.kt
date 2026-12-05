@@ -25,6 +25,19 @@ object ContactLogic {
 
     fun hasUsableNumber(number: String): Boolean = digits(number).length >= 5
 
+    /**
+     * Whether [a] and [b] are the same value for deduping a multi-value contact field. [byDigits] (phone numbers only)
+     * also matches different formats of the same number ("+1 (555) 123-4567" and "5551234567"); for anything else
+     * (email addresses) only an exact match counts, so two different emails that happen to share a digit run
+     * (e.g. "jane2020@gmail.com" and "jane2020@work.com") are never treated as duplicates of each other.
+     */
+    fun sameValue(a: String, b: String, byDigits: Boolean): Boolean {
+        if (a == b) return true
+        if (!byDigits) return false
+        val da = digits(a)
+        return da.isNotEmpty() && da == digits(b)
+    }
+
     fun channels(
         hasPhone: Boolean, hasEmail: Boolean,
         whatsApp: Boolean, telegram: Boolean, signal: Boolean,
@@ -149,10 +162,12 @@ class ContactSource(context: Context) {
             val phones = multi(
                 ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
                 ContactsContract.CommonDataKinds.Phone.CONTACT_ID, ContactsContract.CommonDataKinds.Phone.NUMBER, ids,
+                byDigits = true,
             )
             val emails = multi(
                 ContactsContract.CommonDataKinds.Email.CONTENT_URI,
                 ContactsContract.CommonDataKinds.Email.CONTACT_ID, ContactsContract.CommonDataKinds.Email.ADDRESS, ids,
+                byDigits = false,
             )
             base.map { (id, key, name) -> ContactHit(id, key, name, phones[id].orEmpty(), emails[id].orEmpty()) }
         } catch (_: SecurityException) {
@@ -162,7 +177,7 @@ class ContactSource(context: Context) {
         }
     }
 
-    private fun multi(uri: Uri, idCol: String, valueCol: String, ids: List<Long>): Map<Long, List<String>> {
+    private fun multi(uri: Uri, idCol: String, valueCol: String, ids: List<Long>, byDigits: Boolean): Map<Long, List<String>> {
         val out = LinkedHashMap<Long, MutableList<String>>()
         app.contentResolver.query(
             uri, arrayOf(idCol, valueCol),
@@ -172,8 +187,7 @@ class ContactSource(context: Context) {
                 val v = c.getString(1)?.trim().orEmpty()
                 if (v.isEmpty()) continue
                 val list = out.getOrPut(c.getLong(0)) { ArrayList() }
-                val d = ContactLogic.digits(v)
-                if (list.none { it == v || (d.isNotEmpty() && ContactLogic.digits(it) == d) }) list += v
+                if (list.none { ContactLogic.sameValue(it, v, byDigits) }) list += v
             }
         }
         return out
