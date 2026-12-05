@@ -28,4 +28,15 @@ class ContactActionsTest {
         assertEquals("B", ContactLogic.initials("bob"))
         assertEquals("?", ContactLogic.initials("  "))
     }
+
+    // W76: ContactSource.multi() dedupes a contact's multi-value fields with sameValue. Phone numbers are meant to
+    // merge across formats ("+1 (555) 123-4567" and "5551234567" are the same number), but two distinct email
+    // addresses that happen to share a digit run (a year, an employee id, ...) must not collapse into one.
+    @Test fun sameValueDigitDedupeIsPhoneOnly() {
+        // Two different formats of the same phone number: still one number.
+        assertTrue(ContactLogic.sameValue("(555) 123-4567", "555-123-4567", byDigits = true))
+        // Two distinct emails sharing only a digit run must stay distinct: only exact equality dedupes an email.
+        assertFalse(ContactLogic.sameValue("jane2020@gmail.com", "jane2020@work.com", byDigits = false))
+        assertTrue(ContactLogic.sameValue("jane2020@gmail.com", "jane2020@gmail.com", byDigits = false))
+    }
 }
