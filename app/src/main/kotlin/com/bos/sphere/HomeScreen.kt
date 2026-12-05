@@ -1705,7 +1705,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 onUninstall = { repository.requestUninstall(app); menuApp = null },
                 onToggleHidden = { hiddenStore.setHidden(app.key, app.key !in hidden); menuApp = null },
                 onIconColor = { colorApp = app; menuApp = null },
-                extraEntries = com.bos.sphere.feature.dock.AppActionList.build(appLauncher, com.bos.sphere.feature.dock.WorkspaceRepository.get(context), app, lastTouch.sourceRect()) { menuApp = null }
+                extraEntries = com.bos.sphere.feature.dock.AppActionList.build(appLauncher, com.bos.sphere.feature.dock.WorkspaceRepository.get(context), app, lastTouch.sourceRect(), onDone = { menuApp = null })
                     .map { it.label to it.run } + homeItems.appMenuEntries(app) { menuApp = null } +
                     // HOM-22: on the Recent apps landing the app menu also offers to take the app off the list, or to clear the list.
                     (if (menuRecents && rightOpen) listOf( // STR-14: the Recents panel offers the same two entries
