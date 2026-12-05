@@ -44,6 +44,15 @@ class AppSearchCoreTest {
         assertTrue("pubg" !in keys("used:>3d"))
     }
 
+    /** QueryParser hands a `used:>Nd` facet its value with the operator already stripped ("7d", not
+     *  "-7d" as [dev.aarso.search.RelativeDate]'s relative-offset form needs) - without normalising
+     *  it back, the comparison silently matched nothing at all, for every subject. */
+    @Test fun `an operator'd relative offset still resolves apps used within that window`() {
+        val recent = keys("used:>3d").toSet()
+        assertEquals(setOf("mail", "chess", "fb"), recent)
+        assertTrue("pubg" !in recent && "fit" !in recent)
+    }
+
     @Test fun `launch counts and is flags`() {
         assertEquals(setOf("fb", "mail", "chess", "pubg"), keys("launches:>5").toSet())
         assertEquals(setOf("mail"), keys("is:work").toSet())

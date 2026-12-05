@@ -73,7 +73,13 @@ class AppSearchCore(private val zone: ZoneId = ZoneId.systemDefault()) {
             facet("used", FacetValueKind.DATE, setOf("opened", "last", "modified")) { s, op, v, ctx ->
                 val t = s.e.lastUsedMillis
                 if (t <= 0L) return@facet false
-                val range = RelativeDate.resolveRange(v, ctx, zone) ?: return@facet false
+                // QueryParser strips the operator before handing us the value, so `used:>7d` arrives
+                // as op=GT, v="7d" - the bare digits-plus-unit shape, with no leading "-". RelativeDate
+                // only recognises the dashed relative-offset form ("-7d"), so without this fallback
+                // every operator'd relative-offset query (">7d", "<2w", ">=30d" ...) resolved to null
+                // and silently matched nothing. Values that already resolve on their own (`today`,
+                // an ISO date, a bare year, an already-dashed offset) are unaffected.
+                val range = RelativeDate.resolveRange(v, ctx, zone) ?: RelativeDate.resolveRange("-$v", ctx, zone) ?: return@facet false
                 when (op) {
                     Op.GTE, Op.GT -> t >= range.startInclusiveMillis
                     Op.LTE, Op.LT -> t < range.endExclusiveMillis
