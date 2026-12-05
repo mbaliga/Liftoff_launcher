@@ -153,8 +153,14 @@ class WorkspaceManager(
     /** Follows the shared dock list without writing it back. */
     fun mirrorPins(pins: List<DockItemRef>) = updateActive { if (it.dockPins == pins) it else it.copy(dockPins = pins) }
 
-    /** PAL-08: adds [ref] to the dock pins of workspace [id] (not necessarily the active one); no change when it is already there. */
-    fun addPinTo(id: String, ref: DockItemRef) = update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == id) it.copy(dockPins = DockPins.add(it.dockPins, ref)) else it }) }
+    /**
+     * PAL-08: adds [ref] to the dock pins of workspace [id] (not necessarily the active one); no change when it is already there.
+     * Also folds [ref] into that workspace's own saved arrangement ([ProfileArrangements.withPin], the same helper [linkGroup] already
+     * uses for this), so a saved arrangement that already carries a "dock" of its own does not go stale: `onSwitched`/`HomeDockKeys.forWorkspace`
+     * prefers that saved dock over the live `dockPins` field whenever the arrangement has one, so leaving it behind here would make this
+     * pin vanish the moment the workspace is entered (docs/decisions/dockCaptureDueCrossSurface.md's "Not done").
+     */
+    fun addPinTo(id: String, ref: DockItemRef) = update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == id) it.copy(dockPins = DockPins.add(it.dockPins, ref), homeArrangement = ProfileArrangements.withPin(it.homeArrangement, ref)) else it }) }
 
     private fun updateActive(f: (Workspace) -> Workspace) = update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == s.activeId) f(it) else it }) }
 

@@ -137,6 +137,30 @@ class WorkspaceTest {
         assertEquals(listOf(appA), dock)
     }
 
+    @Test fun PAL_08_addPinToAnInactiveWorkspaceUpdatesItsOwnSavedDockToo() {
+        // The flagged, separate question from dockCaptureDueCrossSurface.md's "Not done": onSwitched/HomeDockKeys.forWorkspace
+        // prefers a workspace's *saved arrangement's* "dock" over its live dockPins field whenever the arrangement already has
+        // one. addPinTo (PAL-08, "Add to workspace" from Radar's chooser) writes a workspace's dockPins directly, including for
+        // a workspace that is not active, so without also updating that workspace's saved arrangement the same way linkGroup
+        // already does (ProfileArrangements.withPin), the pin would be silently shadowed the next time the workspace is entered.
+        val hooks = Hooks(); val m = manager(hooks = hooks)
+        val work = m.create("Work")
+        m.switchTo(work) // default's "H0" is captured into default's own homeArrangement; work has none yet.
+        // Simulate work's arrangement already having its own captured dock snapshot (e.g. from an earlier visit elsewhere).
+        hooks.home = """{"pages":"P","dock":[]}"""
+        m.switchTo(DockWorkspaceState.DEFAULT_ID) // leaving work bakes hooks.home into work's own homeArrangement.
+        val saved = m.current.workspaces.first { it.id == work }.homeArrangement
+        assertEquals(listOf<DockItemRef>(), HomeDockKeys.decodeAll(HomeDockKeys.dockOf(saved) ?: emptyList()))
+        // work is now inactive; pin an app to it directly, as Radar's "Add to workspace" chooser does.
+        val appA = DockItemRef.app("a")
+        m.addPinTo(work, appA)
+        val w = m.current.workspaces.first { it.id == work }
+        assertEquals(listOf(appA), w.dockPins)
+        // The pin must also land in work's own saved arrangement, since forWorkspace would otherwise prefer that
+        // (now-stale) saved dock over dockPins the next time work is entered.
+        assertEquals(listOf(appA), HomeDockKeys.decodeAll(HomeDockKeys.dockOf(w.homeArrangement) ?: emptyList()))
+    }
+
     @Test fun WSP_12_deletingTheWorkspaceThatOwnsTheLiveHomeClearsTheDebt() {
         val hooks = object : WorkspaceHooks { override val ready get() = false }
         val m = WorkspaceManager(InMemoryWorkspaceStore(), { hooks }, newId = { "id${n++}" })
