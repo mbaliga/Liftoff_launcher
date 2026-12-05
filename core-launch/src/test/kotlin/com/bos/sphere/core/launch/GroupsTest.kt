@@ -76,6 +76,14 @@ class GroupsTest {
         assertTrue(SessionRestorer.plan(s, displays).notice.contains("not restored"))
     }
 
+    @Test fun WSP_09_entryCapturedAsCurrentDisplayFollowsTheRestoringSurfaceNotTheSystemDefault() {
+        // Both entries were on "the current display" when captured (displayFor returns null for both).
+        val s = SessionRestorer.capture("s1", "Desk", group(2), { null }, 0L)
+        // Restoring on the desktop surface (display 2), whose own default-display id (as the device reports it) is 0.
+        val r = SessionRestorer.plan(s, displays, defaultDisplayId = 0, targetDisplay = 2)
+        assertTrue(r.plan.steps.all { it.displayId == 2 })
+    }
+
     @Test fun WSP_10_missingDisplayFallsBackToCurrentAndReports() {
         val s = SessionRestorer.capture("s1", "Desk", group(2), { displays[1] }, 0L)
         val r = SessionRestorer.plan(s, listOf(displays[0]))

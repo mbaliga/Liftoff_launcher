@@ -84,8 +84,8 @@ class AppLauncher(
         return runPlan(group.name, plan)
     }
 
-    suspend fun restore(session: Session): List<String> {
-        val rp = SessionRestorer.plan(session, displays(), defaultDisplayId())
+    suspend fun restore(session: Session, targetDisplay: Int? = null): List<String> {
+        val rp = SessionRestorer.plan(session, displays(), defaultDisplayId(), targetDisplay)
         runPlan(session.name, rp.plan)
         notify(L10n.tr(rp.notice))
         rp.report.forEach { notify(L10n.tr(it)) }

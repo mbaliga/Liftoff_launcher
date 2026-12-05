@@ -86,7 +86,7 @@ object DesktopDockProvider : DesktopDock {
             if (panelOpen) DockPanelHost(
                 apps, launcher, onDismiss = { panelOpen = false },
                 onRunGroup = { g -> scope.launch { launcher.runGroup(g, state.displayId) } },
-                onRestore = { s -> scope.launch { launcher.restore(s) } },
+                onRestore = { s -> scope.launch { launcher.restore(s, state.displayId) } },
             )
         } }
     }

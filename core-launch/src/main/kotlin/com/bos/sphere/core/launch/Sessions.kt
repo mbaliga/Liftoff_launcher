@@ -33,19 +33,22 @@ object SessionRestorer {
 
     /**
      * Opens every entry again. An entry whose display is not connected falls back to the current display and the plan reports it (WSP-10).
-     * Displays are matched by name first, then by id.
+     * Displays are matched by name first, then by id. An entry captured as "current display" (no saved id/name) has no absolute
+     * placement of its own, so it follows [targetDisplay] - the display the restoring UI is actually on - rather than whatever the
+     * device's system default display happens to be (WSP-09/WSP-10).
      */
-    fun plan(session: Session, connected: List<DisplayRef>, defaultDisplayId: Int = 0): RestorePlan {
+    fun plan(session: Session, connected: List<DisplayRef>, defaultDisplayId: Int = 0, targetDisplay: Int? = null): RestorePlan {
         val missing = LinkedHashMap<String, Int>()
         val steps = session.entries.map { e ->
-            var display: Int? = null
-            if (e.displayId != null || e.displayName != null) {
+            val display: Int? = if (e.displayId == null && e.displayName == null) targetDisplay
+            else {
                 val match = connected.firstOrNull { e.displayName != null && it.name == e.displayName }
                     ?: connected.firstOrNull { e.displayName == null && it.id == e.displayId }
-                if (match != null) display = match.id.takeIf { it != defaultDisplayId }
+                if (match != null) match.id.takeIf { it != defaultDisplayId }
                 else {
                     val label = e.displayName ?: "display ${e.displayId}"
                     missing.merge(label, 1, Int::plus)
+                    targetDisplay
                 }
             }
             LaunchRequest(e.target, displayId = display, bounds = e.bounds, placement = e.placement)
