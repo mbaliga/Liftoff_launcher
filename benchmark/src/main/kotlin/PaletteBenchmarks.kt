@@ -33,14 +33,24 @@ class PaletteBenchmarks {
         device.waitForIdle()
     }
 
-    /** NFR-04: each keystroke to updated app results, 50 ms p95. */
+    /**
+     * NFR-04: each keystroke to updated app results, 50 ms p95. TraceSectionMetric's default mode sums every
+     * matching trace section inside the measured block, so typing the whole word in the measured block would add
+     * up all 8 "Liftoff.paletteKeystroke" spans into one inflated per-iteration sample instead of a single
+     * keystroke's latency. Everything but the last character is typed in setupBlock (outside measurement); only
+     * that final keystroke runs inside the measured block, so one iteration is exactly one keystroke span.
+     */
     @Test fun NFR_04_paletteKeystroke() = rule.measureRepeated(
         packageName = pkg, metrics = listOf(TraceSectionMetric("Liftoff.paletteKeystroke")), iterations = 20,
         startupMode = StartupMode.WARM, compilationMode = CompilationMode.Partial(),
+        setupBlock = {
+            pressHome(); startActivityAndWait()
+            device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 4, 15)
+            "calenda".forEach { device.executeShellCommand("input text $it") }
+            device.waitForIdle()
+        },
     ) {
-        pressHome(); startActivityAndWait()
-        device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 4, 15)
-        "calendar".forEach { device.executeShellCommand("input text $it") }
+        device.executeShellCommand("input text r") // the single measured keystroke
         device.waitForIdle()
     }
 }
