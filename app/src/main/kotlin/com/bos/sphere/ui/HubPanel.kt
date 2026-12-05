@@ -108,7 +108,9 @@ fun HubPanel(fraction: Float, modifier: Modifier = Modifier, onRequestAccess: ()
                         HubNotificationRow(
                             note, unread = note.key !in readKeys,
                             onAction = { act -> scope.launch { runCatching { act() } } },
-                            onDismiss = { dismissedKeys += note.key },
+                            // The label says "Dismiss", same as Comms: it must clear the notification in the system, not only hide
+                            // the row here. Without this the row came back the next time the panel opened (a fresh `dismissedKeys`).
+                            onDismiss = { dismissedKeys += note.key; NotificationProvider.dismiss(note.key) },
                         )
                     }
                     if (live.size > visibleNotes.size) {
