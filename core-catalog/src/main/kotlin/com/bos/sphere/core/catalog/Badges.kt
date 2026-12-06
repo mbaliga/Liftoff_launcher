@@ -27,9 +27,13 @@ object Badges {
 
     fun keyFor(packageName: String, profileId: Int) = "$packageName#$profileId"
 
-    /** One [NoteRef] per notification, carrying its own profile (work-profile badges) unless [profileId] forces one. */
-    fun forHub(list: List<HubNotification>, profileId: Int? = null): List<NoteRef> =
-        list.map { NoteRef(it.packageName, it.unread, it.isOngoing, profileId ?: it.profileId) }
+    /**
+     * One [NoteRef] per notification, carrying its own profile (work-profile badges) unless [profileId] forces one.
+     * Unread is taken from [readKeys] (the same source every other unread indicator in the app uses), not from
+     * [HubNotification.unread], which is fixed `true` at creation and never updated.
+     */
+    fun forHub(list: List<HubNotification>, profileId: Int? = null, readKeys: Set<String> = emptySet()): List<NoteRef> =
+        list.map { NoteRef(it.packageName, it.key !in readKeys, it.isOngoing, profileId ?: it.profileId) }
 
     /** The notifications of one app in one profile, newest first, for the preview. */
     fun previewFor(list: List<HubNotification>, packageName: String, profileId: Int, limit: Int = 5): List<HubNotification> =

@@ -54,8 +54,10 @@ import kotlinx.coroutines.flow.stateIn
 /** HOM-09: one process-wide badge map derived from the notification feed (empty without notification access). */
 internal object BadgeFeed {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val badges: StateFlow<Map<String, Badge>> = NotificationProvider.notifications
-        .map { Badges.compute(Badges.forHub(it)) }
+    val badges: StateFlow<Map<String, Badge>> = kotlinx.coroutines.flow.combine(
+        NotificationProvider.notifications,
+        com.bos.sphere.core.data.LaunchpadSettings.readKeys,
+    ) { notes, readKeys -> Badges.compute(Badges.forHub(notes, readKeys = readKeys)) }
         .stateIn(scope, SharingStarted.Eagerly, emptyMap())
     val notifications: StateFlow<List<HubNotification>> = NotificationProvider.notifications
         .stateIn(scope, SharingStarted.Eagerly, emptyList())

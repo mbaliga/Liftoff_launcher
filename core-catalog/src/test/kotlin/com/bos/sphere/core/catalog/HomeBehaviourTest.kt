@@ -29,6 +29,16 @@ class HomeBehaviourTest {
     }
 
     @Test
+    fun HOM_09_readNotificationsDoNotCountTowardTheBadge() {
+        // The badge must track LaunchpadSettings.readKeys, the same source every other unread indicator
+        // uses (HomeBadges.kt) — not HubNotification.unread, which is hardcoded true and never updated.
+        val feed = listOf(note("a", 0, ts = 1), note("a", 0, ts = 2))
+        val readKeys = setOf(feed[0].key)
+        val badges = Badges.compute(Badges.forHub(feed, readKeys = readKeys))
+        assertEquals(1, badges[Badges.keyFor("a", 0)]?.count)
+    }
+
+    @Test
     fun HOM_09_previewIsPerProfileNewestFirst() {
         val feed = listOf(note("a", 0, ts = 1), note("a", 10, ts = 2), note("a", 10, ts = 3))
         assertEquals(listOf(3L, 2L), Badges.previewFor(feed, "a", 10).map { it.timestamp })
