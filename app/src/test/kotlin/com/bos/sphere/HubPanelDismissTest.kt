@@ -56,5 +56,9 @@ class HubPanelDismissTest {
         rule.waitForIdle()
 
         assertEquals("the notification is gone from the real listener's active list", emptyList<String>(), listener.activeNotifications.map { it.key })
+        assertTrue(
+            "dismissing from the Hub also marks it read, same as Comms' own Dismiss (W32)",
+            key in com.bos.sphere.core.data.LaunchpadSettings.readKeys.value,
+        )
     }
 }

@@ -110,7 +110,12 @@ fun HubPanel(fraction: Float, modifier: Modifier = Modifier, onRequestAccess: ()
                             onAction = { act -> scope.launch { runCatching { act() } } },
                             // The label says "Dismiss", same as Comms: it must clear the notification in the system, not only hide
                             // the row here. Without this the row came back the next time the panel opened (a fresh `dismissedKeys`).
-                            onDismiss = { dismissedKeys += note.key; NotificationProvider.dismiss(note.key) },
+                            onDismiss = {
+                                dismissedKeys += note.key
+                                // W32 (Comms' own Dismiss contract): dismiss = mark as read + clear the shade, not just clear it.
+                                com.bos.sphere.core.data.LaunchpadSettings.markRead(note.key)
+                                NotificationProvider.dismiss(note.key)
+                            },
                         )
                     }
                     if (live.size > visibleNotes.size) {
