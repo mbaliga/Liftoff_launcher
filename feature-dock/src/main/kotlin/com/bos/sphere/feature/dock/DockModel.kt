@@ -1,9 +1,11 @@
 package com.bos.sphere.feature.dock
 
+import android.os.UserHandle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bos.sphere.core.capabilities.Tier
+import com.bos.sphere.core.data.AppEntry
 import com.bos.sphere.core.input.LauncherCommand
 
 /** A pinned thing, by kind and id. The folder and shortcut kinds are defined by the home stream; the dock only carries the reference. */
@@ -206,6 +208,24 @@ object DockText {
     const val RECENT_LABEL = "Recent"
     const val RECENCY_HELP = "A dot marks a pinned app you used in this session. Recent lists apps you used lately. Liftoff cannot see which apps are running."
     const val ENABLE_ROW = "Allow usage access to see recent apps"
+}
+
+/**
+ * DCK-02/DCK-03: a usage sighting carries only a bare package name (Android's usage events have no profile field), so
+ * when the same package is installed in more than one profile, resolving it back to an [AppEntry.key] is ambiguous.
+ * This picks, in order: whichever copy this session itself launched ([sessionUsed], mirroring how
+ * [com.bos.sphere.core.data.HomeRecents.entries]'s `resolve` favours the profile Liftoff itself last opened), else the
+ * personal-profile copy (that function's own fallback), else the first. Without this, grouping by package name alone
+ * and taking the first entry picks whichever profile's [AppEntry] happens to come first in [apps] -- a fixed, arbitrary
+ * choice that can disagree with the Recents panel over which profile's icon is "recent".
+ */
+object DockPackageKeys {
+    fun resolve(apps: List<AppEntry>, sessionUsed: Set<String>, selfUser: UserHandle = android.os.Process.myUserHandle()): Map<String, String> =
+        apps.groupBy { it.packageName }.mapValues { (_, entries) ->
+            entries.firstOrNull { it.key in sessionUsed }?.key
+                ?: entries.firstOrNull { it.user == selfUser }?.key
+                ?: entries.first().key
+        }
 }
 
 object DockContentBuilder {

@@ -184,7 +184,7 @@ fun DockHost(
     }
 
     val byKey = remember(apps) { apps.associateBy { it.key } }
-    val keyByPackage = remember(apps) { apps.groupBy { it.packageName }.mapValues { it.value.first().key } }
+    val keyByPackage = remember(apps) { DockPackageKeys.resolve(apps, SessionUse.all()) }
     val sessionUsed = remember(sinceStart, apps, resumes, refreshKey) { SessionUse.all() + sinceStart.mapNotNull { keyByPackage[it] } }
     val content = remember(state.active.dockPins, state.groups, apps, recents, granted, state.dock.mode, sessionUsed, unavailableApps) {
         DockContentBuilder.build(
