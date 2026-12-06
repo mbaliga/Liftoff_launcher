@@ -185,6 +185,20 @@ class WorkspaceTest {
         m.switchTo(DockWorkspaceState.DEFAULT_ID); assertNull(hooks.scope)
     }
 
+    @Test fun WSP_08_editingTheActiveWorkspacesNotificationFilterUpdatesTheLiveScopeImmediately() {
+        val hooks = Hooks(); val m = manager(hooks = hooks)
+        // Editing the ACTIVE workspace's filter must push the new scope right away, not only on the next switchTo().
+        m.setNotificationApps(m.current.activeId, setOf("com.chat"))
+        assertEquals(setOf("com.chat"), hooks.scope)
+        m.setNotificationApps(m.current.activeId, null)
+        assertNull(hooks.scope)
+        // Editing a workspace that is NOT active must not touch the live scope.
+        val b = m.create("Other")
+        hooks.scope = setOf("sentinel")
+        m.setNotificationApps(b, setOf("com.mail"))
+        assertEquals(setOf("sentinel"), hooks.scope)
+    }
+
     private val group = AppGroup("Dev", listOf(LaunchRequest(LaunchTarget("a", "a.Main", 1)), LaunchRequest(LaunchTarget("b", null, 2), displayId = 3, bounds = Bounds(0, 0, 10, 20), placement = Placement.Adjacent)), GroupLayout.Cascade, "g1")
 
     @Test fun WSP_07_stateRoundTripsThroughJsonWithSchemaVersion() {

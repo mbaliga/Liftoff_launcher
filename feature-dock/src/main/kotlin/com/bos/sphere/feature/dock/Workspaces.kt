@@ -200,7 +200,12 @@ class WorkspaceManager(
         _undo.value?.let { u -> if (u.fromId == id || u.toId == id) _undo.value = null }
     }
 
-    fun setNotificationApps(id: String, apps: Set<String>?) = update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == id) it.copy(notificationApps = apps) else it }) }
+    fun setNotificationApps(id: String, apps: Set<String>?) {
+        update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == id) it.copy(notificationApps = apps) else it }) }
+        // WSP-08: when the edited workspace is the active one, the live notification feed must reflect the new scope
+        // immediately, not only on the next switchTo()/applyActive().
+        if (current.activeId == id) hooks().applyNotificationScope(apps)
+    }
 
     fun setPaletteActions(id: String, actions: List<String>) = update { s -> s.copy(workspaces = s.workspaces.map { if (it.id == id) it.copy(paletteActions = actions) else it }) }
 
