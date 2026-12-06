@@ -32,15 +32,24 @@ class LiftoffApplication : Application() {
                 }
             }.apply { name = "liftoff-signal-force-reset"; isDaemon = true }.start()
         }
-        runCatching {
-            val ledger = CrashFreeLedger(File(filesDir, "crash-reports"))
-            // Disk write kept off the main thread so process start stays clean under StrictMode (NFR-02, NFR-12).
-            Thread { runCatching { ledger.sessionStarted() } }.apply { name = "liftoff-session-ledger"; isDaemon = true }.start()
-            CrashFreeLedger.install(ledger)
-        }
+        runCatching { wireCrashFreeLedger(File(filesDir, "crash-reports")) }
     }
 
     companion object {
         const val APP_LABEL = CrashRecoveryHost.APP_LABEL
+
+        /**
+         * NFR-09 wiring: starts the session, then installs the crash handler only once that start is durably
+         * written, so a crash occurring right after this returns can never be recorded against a session that
+         * was never counted (it previously raced: the handler was installed while "S" was still in flight on an
+         * unjoined thread, so an early crash could be counted with no matching session; see ReliabilityTest).
+         */
+        internal fun wireCrashFreeLedger(dir: File) {
+            val ledger = CrashFreeLedger(dir)
+            // Disk write kept off the main thread so process start stays clean under StrictMode (NFR-02, NFR-12);
+            // joined so it finishes before the handler that can record a crash against this session is installed.
+            Thread { runCatching { ledger.sessionStarted() } }.apply { name = "liftoff-session-ledger"; isDaemon = true }.apply { start(); join() }
+            CrashFreeLedger.install(ledger)
+        }
     }
 }
