@@ -46,9 +46,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Wave 54 (settingsVisual), CFG-23: every value of every choice that is shown as cards has an illustration, it draws something, in the dark and
- * in the light ink, and no two values of one setting draw the same picture (except the search engines, which are told apart by name, never by logo).
- * The lists below are the enums' own `entries`: a new enum value is covered the moment it exists, and without a drawing in its provider the build
- * fails (an exhaustive `when`) and so does this test.
+ * in the light ink, and no two values of one setting draw the same picture. The lists below are the enums' own `entries`: a new enum value is
+ * covered the moment it exists, and without a drawing in its provider the build fails (an exhaustive `when`) and so does this test.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -109,7 +108,7 @@ class SettingsArtW54Test {
         check("Settings backdrop", SettingsBackdrop.entries, SettingsArtLook.backdrop)
         check("Calm style", CalmStyle.entries, SettingsArtLook.calm)
         check("Show", IndicatorMetric.entries, SettingsArtLook.metric)
-        check("Web engine", WebEngine.entries, SettingsArtLook.webEngine, distinct = false)
+        check("Web engine", WebEngine.entries, SettingsArtLook.webEngine) // wave 86: each engine now gets its own brand-tinted badge, no longer a shared neutral magnifier
         check("Wallpaper type", WallpaperKind.entries, SettingsArtLook.wallpaperKind)
         check("Radar intensity", RadarIntensity.entries, SettingsArtLook.radarIntensity)
         check("Usage range", UsageRange.entries, SettingsArtLook.usageRange)

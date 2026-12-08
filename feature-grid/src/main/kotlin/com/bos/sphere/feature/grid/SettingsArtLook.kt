@@ -263,12 +263,93 @@ object SettingsArtLook {
 
     // ---- Radar and wallpaper ----------------------------------------------------------------------------------------------------------------------
 
-    /** A neutral magnifier. The engines are told apart by their name under the card: no logo of any search engine is drawn. */
-    private fun webEngineArt(@Suppress("UNUSED_PARAMETER") e: WebEngine): VisualArt = { ink ->
-        val c = Offset(size.width * 0.46f, size.height * 0.46f); val r = size.height * 0.2f
-        drawCircle(ink.strong, r, c, style = Stroke(dp(1.7f)))
-        drawLine(ink.strong, Offset(c.x + r * 0.72f, c.y + r * 0.72f), Offset(c.x + r * 1.75f, c.y + r * 1.75f), dp(2.2f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-        drawArc(ink.soft, 200f, 70f, false, Offset(c.x - r * 0.62f, c.y - r * 0.62f), Size(r * 1.24f, r * 1.24f), style = Stroke(dp(1.0f)))
+    /**
+     * Owner request (wave 86): a brand-tinted round badge per engine, told apart at a glance - not the earlier
+     * shared neutral magnifier, and never the real company's own logo artwork (trademarked), just a simplified
+     * glyph that recalls each one (the duck's silhouette, the shield, the leaf...), code-drawn like every other
+     * illustration here. [ink] is unused - a brand badge keeps its own colour in both themes.
+     */
+    private fun webEngineArt(e: WebEngine): VisualArt = { _ ->
+        val side = minOf(size.width, size.height)
+        val c = Offset(size.width / 2f, size.height / 2f)
+        val r = side * 0.34f
+        when (e) {
+            WebEngine.Google -> {
+                // the four brand colours as a ring, standing in for the wordmark
+                val sw = dp(3.4f); val rr = r - sw / 2f
+                val box = Offset(c.x - rr, c.y - rr) to Size(rr * 2, rr * 2)
+                drawArc(Color(0xFF4285F4), -95f, 85f, false, box.first, box.second, style = Stroke(sw))
+                drawArc(Color(0xFF34A853), -10f, 100f, false, box.first, box.second, style = Stroke(sw))
+                drawArc(Color(0xFFFBBC05), 90f, 80f, false, box.first, box.second, style = Stroke(sw))
+                drawArc(Color(0xFFEA4335), 170f, 100f, false, box.first, box.second, style = Stroke(sw))
+            }
+            WebEngine.DuckDuckGo -> {
+                drawCircle(Color(0xFFDE5833), r, c)
+                val hc = Offset(c.x - r * 0.05f, c.y - r * 0.12f)
+                drawCircle(Color.White, r * 0.52f, hc)
+                val bill = Path().apply {
+                    moveTo(hc.x + r * 0.30f, hc.y + r * 0.02f)
+                    lineTo(hc.x + r * 0.80f, hc.y + r * 0.16f)
+                    lineTo(hc.x + r * 0.30f, hc.y + r * 0.32f)
+                    close()
+                }
+                drawPath(bill, Color(0xFFF4A300))
+                drawCircle(Color(0xFF14212B), r * 0.07f, Offset(hc.x + r * 0.10f, hc.y - r * 0.10f))
+            }
+            WebEngine.Bing -> {
+                drawCircle(Color(0xFF008373), r, c)
+                // a ribbon swoosh in place of the butterfly wordmark
+                val p = Path().apply {
+                    moveTo(c.x - r * 0.26f, c.y - r * 0.52f)
+                    lineTo(c.x - r * 0.26f, c.y + r * 0.2f)
+                    quadraticTo(c.x - r * 0.26f, c.y + r * 0.48f, c.x, c.y + r * 0.44f)
+                    quadraticTo(c.x + r * 0.48f, c.y + r * 0.36f, c.x + r * 0.40f, c.y)
+                    quadraticTo(c.x + r * 0.34f, c.y - r * 0.22f, c.x, c.y - r * 0.04f)
+                    lineTo(c.x, c.y - r * 0.52f)
+                    close()
+                }
+                drawPath(p, Color.White)
+            }
+            WebEngine.Brave -> {
+                drawCircle(Color(0xFFFB542B), r, c)
+                // a plain shield outline (Brave's own silhouette), no inner lion detail
+                val w = r * 0.86f; val h = r * 1.0f
+                val shield = Path().apply {
+                    moveTo(c.x, c.y - h * 0.52f)
+                    lineTo(c.x + w * 0.46f, c.y - h * 0.32f)
+                    lineTo(c.x + w * 0.46f, c.y + h * 0.08f)
+                    quadraticTo(c.x + w * 0.46f, c.y + h * 0.40f, c.x, c.y + h * 0.5f)
+                    quadraticTo(c.x - w * 0.46f, c.y + h * 0.40f, c.x - w * 0.46f, c.y + h * 0.08f)
+                    lineTo(c.x - w * 0.46f, c.y - h * 0.32f)
+                    close()
+                }
+                drawPath(shield, Color.White)
+            }
+            WebEngine.Ecosia -> {
+                drawCircle(Color(0xFF2FB04A), r, c)
+                val leaf = Path().apply {
+                    moveTo(c.x, c.y + r * 0.46f)
+                    quadraticTo(c.x - r * 0.5f, c.y + r * 0.2f, c.x - r * 0.42f, c.y - r * 0.4f)
+                    quadraticTo(c.x + r * 0.1f, c.y - r * 0.5f, c.x + r * 0.44f, c.y - r * 0.08f)
+                    quadraticTo(c.x + r * 0.46f, c.y + r * 0.3f, c.x, c.y + r * 0.46f)
+                    close()
+                }
+                drawPath(leaf, Color.White)
+                drawLine(Color(0xFF2FB04A), Offset(c.x - r * 0.3f, c.y + r * 0.3f), Offset(c.x + r * 0.26f, c.y - r * 0.22f), dp(1.1f))
+            }
+            WebEngine.Startpage -> {
+                drawCircle(Color(0xFF6A2C8F), r, c)
+                val w = r * 0.9f; val h = r * 0.52f
+                val eye = Path().apply {
+                    moveTo(c.x - w / 2f, c.y)
+                    quadraticTo(c.x, c.y - h, c.x + w / 2f, c.y)
+                    quadraticTo(c.x, c.y + h, c.x - w / 2f, c.y)
+                    close()
+                }
+                drawPath(eye, Color.White)
+                drawCircle(Color(0xFF6A2C8F), r * 0.16f, c)
+            }
+        }
     }
 
     private fun wallpaperKindArt(k: WallpaperKind): VisualArt = { ink ->
