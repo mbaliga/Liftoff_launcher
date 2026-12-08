@@ -66,7 +66,7 @@ class SettingsTabsW57ModelTest {
     /** Every conditional row present: a paged home with pages, a widget left page, hot corners, the wallpaper backdrop, an ambient calm style. */
     private val full = LauncherPrefs(
         homePages = HomePages.Paginated, leftPage = LeftPage.Widget, leftWidgetId = 3, hotCornersOn = true, settingsBackdrop = SettingsBackdrop.Wallpaper,
-        calmStyle = CalmStyle.entries.first { it.ambient },
+        calmStyle = CalmStyle.entries.first { it.ambient }, rightSide = com.bos.sphere.core.data.RightSide.Widget, rightWidgetId = 5,
     )
 
     private fun tabs(p: LauncherPrefs = full) = buildSettingsCategories(model(p))
@@ -74,7 +74,7 @@ class SettingsTabsW57ModelTest {
     @Test fun CFG_40_settingsAreSixTabsInTheOwnersOrder() {
         val c = tabs()
         assertEquals(SettingsTabs.KEYS, c.map { SettingsTabs.key(it.title) })
-        val withSetup = buildSettingsCategories(model(full).let { m -> SettingsModel(m.prefs, m.updatePrefs, m.pageIndex, m.pages, m.setPageLayout, m.addPageAfter, m.deletePage, m.setClockTile, m.corners, m.gestures, m.setGesture, m.about, m.appsByKey, m.isLandscape, m.chosenApp, m.pickLeftWidget, m.leftWidgetLabel, m.pickAppFor, m.motionAvailable, m.editCorner, m.editGesture, m.system, setup = SetupState(defaultHome = false, notificationAccess = true, usageAccess = true, dndAccess = true, dndActionBound = false)) })
+        val withSetup = buildSettingsCategories(model(full).let { m -> SettingsModel(m.prefs, m.updatePrefs, m.pageIndex, m.pages, m.setPageLayout, m.addPageAfter, m.deletePage, m.setClockTile, m.corners, m.gestures, m.setGesture, m.about, m.appsByKey, m.isLandscape, m.chosenApp, m.pickLeftWidget, m.leftWidgetLabel, m.pickRightWidget, m.rightWidgetLabel, m.pickAppFor, m.motionAvailable, m.editCorner, m.editGesture, m.system, setup = SetupState(defaultHome = false, notificationAccess = true, usageAccess = true, dndAccess = true, dndActionBound = false)) })
         assertEquals("the Finish setup page is the one extra category, last, and not a tab", 7, withSetup.size)
         assertEquals(OneUiModel.FINISH_SETUP, OneUiModel.key(withSetup.last().title))
         assertEquals(6, SettingsTabs.tabIndices(withSetup).size)
@@ -113,7 +113,9 @@ class SettingsTabsW57ModelTest {
         // The numbers of the fullest state (paged home, three pages, Lab visible); a moved row changes two of them on purpose.
         // Wave 85 (fontsPerRole): three new font rows (titles, clock, app labels) added to Look.
         // Wave 85 (comicAlert): one new row (comic lines toggle) added to Look's Calm styles section.
-        assertEquals(mapOf("Home" to 80, "Look" to 25, "Apps" to 9, "Radar" to 16, "Side panel" to 20, "System" to 17), counts)
+        // Wave 86 (semanticSearch): one new row (Semantic search toggle) added to Radar's Sources section.
+        // Wave 86 (rightSideKinds): one new row (Choose widget, when Right side is set to a widget) added to Side panel's Right edge section.
+        assertEquals(mapOf("Home" to 80, "Look" to 25, "Apps" to 9, "Radar" to 17, "Side panel" to 21, "System" to 17), counts)
         // every tab has sections
         for (t in c) assertTrue("${t.title} has section headers", t.headers.size >= 2)
     }
@@ -172,7 +174,7 @@ class SettingsTabsW57ModelTest {
 
     @Test fun CFG_44_thePageListPicksThePageTheRowsBelowEdit() {
         var picked = -1
-        val m = model(full).let { base -> SettingsModel(base.prefs, base.updatePrefs, base.pageIndex, base.pages, base.setPageLayout, base.addPageAfter, base.deletePage, base.setClockTile, base.corners, base.gestures, base.setGesture, base.about, base.appsByKey, base.isLandscape, base.chosenApp, base.pickLeftWidget, base.leftWidgetLabel, base.pickAppFor, base.motionAvailable, base.editCorner, base.editGesture, base.system, selectPage = { picked = it }) }
+        val m = model(full).let { base -> SettingsModel(base.prefs, base.updatePrefs, base.pageIndex, base.pages, base.setPageLayout, base.addPageAfter, base.deletePage, base.setClockTile, base.corners, base.gestures, base.setGesture, base.about, base.appsByKey, base.isLandscape, base.chosenApp, base.pickLeftWidget, base.leftWidgetLabel, base.pickRightWidget, base.rightWidgetLabel, base.pickAppFor, base.motionAvailable, base.editCorner, base.editGesture, base.system, selectPage = { picked = it }) }
         val home = buildSettingsCategories(m).first()
         @Suppress("UNCHECKED_CAST") val page = home.items.first { it.title == "Page" } as SettingItem.Choice<Int>
         assertEquals(listOf(0, 1, 2), page.options)

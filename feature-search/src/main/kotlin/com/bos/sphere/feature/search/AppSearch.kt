@@ -58,6 +58,9 @@ object AppSearch {
      */
     @Volatile var appContext: android.content.Context? = null
 
+    /** Wave 86: Radar's "Semantic search" toggle. Off by default - see [SemanticCategories]. */
+    @Volatile var semanticSearchOn: Boolean = false
+
     private var recordsFor: Pair<List<AppEntry>, List<dev.aarso.search.palette.AppRecord>>? = null
 
     @Synchronized
@@ -83,6 +86,11 @@ object AppSearch {
             val ranker = com.bos.sphere.feature.search.palette.PaletteHost.ranker(ctx, history)
             com.bos.sphere.feature.search.palette.AppRanking.rank(com.bos.sphere.feature.search.palette.PaletteHost.matcher(ctx, rec), query, ranker, limit)
         }.getOrDefault(emptyList()).mapNotNull(byKey::get)
-        return (fuzzy + core).distinctBy { it.key }.take(limit)
+        val literal = (fuzzy + core).distinctBy { it.key }
+        if (!semanticSearchOn) return literal.take(limit)
+        val related = SemanticCategories.categoryFor(query.trim().lowercase())
+            ?.let { cat -> apps.filter { it.packageName in cat.packages } }
+            .orEmpty()
+        return (literal + related).distinctBy { it.key }.take(limit)
     }
 }

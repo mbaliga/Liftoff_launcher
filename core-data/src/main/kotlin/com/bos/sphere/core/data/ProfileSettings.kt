@@ -31,7 +31,7 @@ enum class ProfileGroup(val id: String, val label: String, val detail: String, v
         "radar", "Radar", "Layout, background, sources",
         listOf(
             "searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity",
-            "searchWeb", "webEngine", "webSuggestions", "searchContacts", "searchFiles", "searchActions", "searchDeep",
+            "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep",
         ),
     ),
     SidePanel("side", "Side panel and Comms", "Left and right side, Comms theme, Recents", listOf("leftPage", "launchpadRail", "lpTheme", "rightSide", "recentsLimit", "recentsUsage")),

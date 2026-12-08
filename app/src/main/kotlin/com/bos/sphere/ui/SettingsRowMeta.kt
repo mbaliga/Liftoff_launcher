@@ -96,6 +96,7 @@ internal object SettingsRowMeta {
         "Web engine" to listOf("google", "duckduckgo", "browser search", "search provider"),
         "Web results" to listOf("internet", "play store", "online"),
         "Web suggestions" to listOf("autocomplete", "privacy", "network", "online"),
+        "Semantic search" to listOf("uber", "ola", "rapido", "swiggy", "zomato", "related apps", "similar apps", "ride hailing", "food delivery", "category search"),
         "Files" to listOf("documents", "photos", "downloads"),
         "Contacts" to listOf("people", "phone book", "call"),
         "Left page" to listOf("widget", "notifications", "swipe right"),

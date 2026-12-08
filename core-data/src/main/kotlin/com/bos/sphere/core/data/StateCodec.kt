@@ -100,6 +100,7 @@ object SettingsCodec {
         val safe = read.copy(
             onboardingDone = true,
             leftWidgetId = d.leftWidgetId,
+            rightWidgetId = d.rightWidgetId,
             homePages = HomeModelMigration.pagesMode(
                 src.optString("homePages", "").ifEmpty { null }, src.optString("homeScroll", "").ifEmpty { null },
                 if (src.has("pagesModeChosen")) src.optBoolean("pagesModeChosen", false) else null, layoutHasPages,
@@ -158,6 +159,9 @@ object StateCodec {
         )
         if (parts.prefs.leftPage == LeftPage.Widget && parts.prefs.leftWidgetId >= 0) {
             widgets += PendingWidget("leftPage", "Left page widget", widgetProvider(parts.prefs.leftWidgetId).orEmpty(), widgetIsWork(parts.prefs.leftWidgetId))
+        }
+        if (parts.prefs.rightSide == RightSide.Widget && parts.prefs.rightWidgetId >= 0) {
+            widgets += PendingWidget("rightSide", "Right side widget", widgetProvider(parts.prefs.rightWidgetId).orEmpty(), widgetIsWork(parts.prefs.rightWidgetId))
         }
         o.put(
             StateSchema.K_LAUNCHPAD,

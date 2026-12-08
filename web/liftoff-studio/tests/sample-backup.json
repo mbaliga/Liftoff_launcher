@@ -131,6 +131,7 @@
       "alwaysKeyboard": false,
       "recentsUsage": true,
       "hotCornerDwell": 150,
+      "semanticSearch": false,
       "wpPagesSysDim": 0
     }
   },

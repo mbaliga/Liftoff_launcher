@@ -21,7 +21,7 @@ class StateCodecTest {
     fun CFG_01_everySettingIsCarried() {
         // Reflection over LauncherPrefs: change each field on its own, push it through export and import, and require
         // the change to arrive. A field added later without a codec path fails here.
-        val device = setOf("leftWidgetId", "backgroundPicturePath", "onboardingDone")
+        val device = setOf("leftWidgetId", "rightWidgetId", "backgroundPicturePath", "onboardingDone")
         val ctor = LauncherPrefs::class.java.constructors.filter { !it.isSynthetic }.maxByOrNull { it.parameterCount }!!
         // Constructor properties come first among the fields, in declaration order.
         val fields = LauncherPrefs::class.java.declaredFields.filter { !Modifier.isStatic(it.modifiers) && !it.isSynthetic }.take(ctor.parameterCount)

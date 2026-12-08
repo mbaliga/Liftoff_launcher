@@ -143,6 +143,15 @@ object SettingsArtHome {
                 inBox(box, ink.strong, 0.78f, 0.2f, 0.14f, 0.6f, 0.45f)
                 for (i in 0 until 3) dotIn(box, ink.tile, 0.85f, 0.32f + i * 0.17f, 1.7f)
             }
+            // Wave 86 (rightSideKinds): the same card, now a widget or the app drawer.
+            RightSide.Widget -> {
+                inBox(box, ink.soft, 0.1f, 0.14f, 0.34f, 0.72f, 0.15f)
+                inBox(box, ink.soft, 0.5f, 0.14f, 0.4f, 0.34f, 0.15f); inBox(box, ink.strong, 0.5f, 0.54f, 0.4f, 0.3f, 0.15f, stroke = 1.0f)
+            }
+            RightSide.Drawer -> {
+                inBox(box, ink.soft, 0.1f, 0.14f, 0.34f, 0.72f, 0.15f)
+                for (row in 0 until 3) for (col in 0 until 2) inBox(box, ink.strong, 0.52f + col * 0.2f, 0.16f + row * 0.24f, 0.16f, 0.16f, 0.25f)
+            }
             RightSide.Off -> {
                 appGridIn(box, ink.faint, 2, 3)
                 line(ink.strong, 0.58f, 0.4f, 0.74f, 0.6f, 1.4f); line(ink.strong, 0.74f, 0.4f, 0.58f, 0.6f, 1.4f)

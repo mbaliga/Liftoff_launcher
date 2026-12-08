@@ -559,7 +559,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     // existing dock rail; Off: says so (never nothing).
     fun openRecents(): Boolean {
         return when (prefs.rightSide) {
-            com.bos.sphere.core.data.RightSide.RecentsPanel -> { leftOpen = false; rightOpen = true; true }
+            // Wave 86 (rightSideKinds): Widget and Drawer open the same card as the Recents panel; what is inside is read off prefs.rightSide at render time.
+            com.bos.sphere.core.data.RightSide.RecentsPanel, com.bos.sphere.core.data.RightSide.Widget, com.bos.sphere.core.data.RightSide.Drawer -> { leftOpen = false; rightOpen = true; true }
             // Wave 24: the same route as Ctrl+H, so what hides the rail closes first (the drawer, Radar...) and, with no rail to come, a toast says why.
             com.bos.sphere.core.data.RightSide.DockRail -> { focusDockFromHome(com.bos.sphere.core.input.LauncherCommand.FocusDock); true }
             com.bos.sphere.core.data.RightSide.Off -> {
@@ -693,6 +694,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     }
     androidx.compose.runtime.SideEffect { com.bos.sphere.feature.search.palette.PaletteWorkspaces.names = { com.bos.sphere.feature.dock.WorkspaceRepository.get(context).names() } }
     var pickingLeft by remember { mutableStateOf(false) }
+    // Wave 86 (rightSideKinds): the right side's own widget, the mirror of pickingLeft.
+    var pickingRight by remember { mutableStateOf(false) }
     val homeItems = rememberHomeItems(
         store = extrasStore, pages = pages, savePages = ::savePages, capacityOf = capacityOf, currentPage = { gridState.currentPage },
         host = widgetHost, allApps = allApps, appsByKey = appsByKey, launchApp = ::launch, accentArgb = prefs.accentColor.toInt(),
@@ -714,8 +717,14 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     // Wave 30 (pagesExplicit): "Delete page" really removes the page and what the user put on it. A page that holds something asks first
     // ("N items will be removed from this page; they stay in the drawer"); the last page is emptied (Pages stays on with one empty page).
     var pendingDelete by remember { mutableStateOf<Int?>(null) }
+    // Wave 86 (pagesOff): deleting the only page turns Pages off outright (Glance is the whole home again) instead of leaving it emptied.
+    fun finishDeletePage(i: Int) {
+        val turnsPagesOff = pages.size == 1 && prefs.glanceEnabled && prefs.homePages != com.bos.sphere.core.data.HomePages.Off
+        deletePageNow(i, pages, layout, preserve, appsByKey, homeItems, stores)
+        if (turnsPagesOff) stores.prefs.update { it.copy(homePages = com.bos.sphere.core.data.HomePages.Off) }
+    }
     fun requestDeletePage(i: Int) {
-        if (com.bos.sphere.core.data.HomePageOps.itemCount(pages, i) == 0) deletePageNow(i, pages, layout, preserve, appsByKey, homeItems, stores) else pendingDelete = i
+        if (com.bos.sphere.core.data.HomePageOps.itemCount(pages, i) == 0) finishDeletePage(i) else pendingDelete = i
     }
     com.bos.sphere.feature.grid.HomeDropBinding(onApp = { key ->
         if (appsByKey[key] != null && pages.none { key in it.keys }) { if (stores.layout.addToHome(key, pages, gridState.currentPage, capacityOf, preserve)) homeItems.onPlaced() else android.widget.Toast.makeText(context, L10n.tr("Page full. Add a page or remove an item."), android.widget.Toast.LENGTH_SHORT).show() }
@@ -723,6 +732,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     // HOM-10: folder members and dock pins of packages that are gone are unavailable first, then removed after the grace period.
     LaunchedEffect(allApps) { if (allApps.isNotEmpty()) homeItems.reconcileMembers(allApps.mapTo(HashSet()) { it.key }) }
     var leftWidgetLabel by remember { mutableStateOf<String?>(null) }
+    var rightWidgetLabel by remember { mutableStateOf<String?>(null) }
     val widgetPicker = rememberWidgetPicker(widgetHost) { id, label ->
         if (pickingLeft) {
             val old = prefs.leftWidgetId
@@ -730,6 +740,12 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             leftWidgetLabel = label
             stores.prefs.update { it.copy(leftWidgetId = id, leftPage = com.bos.sphere.core.data.LeftPage.Widget) }
             pickingLeft = false
+        } else if (pickingRight) {
+            val old = prefs.rightWidgetId
+            if (old >= 0 && old != id) widgetHost.deleteWidget(old)
+            rightWidgetLabel = label
+            stores.prefs.update { it.copy(rightWidgetId = id, rightSide = com.bos.sphere.core.data.RightSide.Widget) }
+            pickingRight = false
         } else {
             widgetFor?.let { setCorner(it, CornerSlot.Widget(id, label)) }
             widgetFor = null; editCornerLandscape = null
@@ -987,7 +1003,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         launchpadGeometry.widthPx, launchpadGeometry.heightPx, com.bos.sphere.ui.CardEdge.forRecents(launchpadRtl), launchpadDensity, launchpadMotion.reduced,
     )
     val rightSlideDp = revealSlideDp
-    val recentsEnabled = prefs.rightSide == com.bos.sphere.core.data.RightSide.RecentsPanel
+    // Wave 86 (rightSideKinds): the one edge-reveal card (geometry, scrim, settle) now hosts Recents, a widget or the drawer - whichever RightSide names.
+    val recentsEnabled = com.bos.sphere.core.data.RightSideDestinations.opensRecentsPanel(prefs.rightSide)
     val chromeSettings = com.bos.sphere.core.data.ChromeSettings.of(prefs) // wave 17: the per-landing chrome table
     val glanceWake = remember { mutableIntStateOf(0) } // wave 17: any touch wakes the quiet Glance handles
     LaunchedEffect(leftOpen) { if (leftOpen) rightOpen = false }
@@ -1087,21 +1104,37 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             else -> Unit
         }
         // STR-14: the Recents panel lies under the home card too (the card sits on the left with a sliver; the panel is full size and static).
+        // Wave 86 (rightSideKinds): the same card now also hosts a widget or the app drawer, by RightSide.
         val rightProgress = rightReveal.progress
         val rightActive = recentsEnabled && (rightOpen || rightProgress > 0.001f)
         if (rightActive) {
-            val rows = recentRows
-            com.bos.sphere.feature.grid.RecentsPanel(
-                rows = rows, now = remember(rows, rightOpen) { System.currentTimeMillis() }, usageAccessOn = recentsUsageOn,
-                sliverInsetDp = (recentsGeometry.returnZonePx / launchpadDensity).dp,
-                sliverOnLeft = recentsGeometry.edge == com.bos.sphere.ui.CardEdge.Left,
-                onLaunch = { app -> rightOpen = false; launch(app) },
-                onMenu = { menuRecents = true; menuApp = it },
-                onClearAll = { stores.recentsState.clear() },
-                onGrantUsage = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.UsageAccess) { runCatching { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } },
-                modifier = Modifier.graphicsLayer { alpha = recentsGeometry.pose(rightReveal.progress).backdropAlpha },
-                contentAlpha = { recentsGeometry.pose(rightReveal.progress).contentAlpha },
-            )
+            val sliverInsetDp = (recentsGeometry.returnZonePx / launchpadDensity).dp
+            val sliverOnLeft = recentsGeometry.edge == com.bos.sphere.ui.CardEdge.Left
+            val panelModifier = Modifier.graphicsLayer { alpha = recentsGeometry.pose(rightReveal.progress).backdropAlpha }
+            val panelContentAlpha = { recentsGeometry.pose(rightReveal.progress).contentAlpha }
+            when (prefs.rightSide) {
+                com.bos.sphere.core.data.RightSide.Widget -> if (prefs.rightWidgetId >= 0 && !com.bos.sphere.core.data.CrashLoopGuard.safeMode) RightWidgetPanel(
+                    widgetHost, prefs.rightWidgetId, sliverInsetDp, sliverOnLeft, modifier = panelModifier, contentAlpha = panelContentAlpha,
+                )
+                com.bos.sphere.core.data.RightSide.Drawer -> DrawerPanel(
+                    apps, sliverInsetDp, sliverOnLeft,
+                    onLaunch = { app -> rightOpen = false; launch(app) },
+                    onMenu = { menuApp = it },
+                    modifier = panelModifier, contentAlpha = panelContentAlpha,
+                )
+                else -> {
+                    val rows = recentRows
+                    com.bos.sphere.feature.grid.RecentsPanel(
+                        rows = rows, now = remember(rows, rightOpen) { System.currentTimeMillis() }, usageAccessOn = recentsUsageOn,
+                        sliverInsetDp = sliverInsetDp, sliverOnLeft = sliverOnLeft,
+                        onLaunch = { app -> rightOpen = false; launch(app) },
+                        onMenu = { menuRecents = true; menuApp = it },
+                        onClearAll = { stores.recentsState.clear() },
+                        onGrantUsage = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.UsageAccess) { runCatching { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } } },
+                        modifier = panelModifier, contentAlpha = panelContentAlpha,
+                    )
+                }
+            }
         }
         val slideDp = revealSlideDp
         // Wave 26: at the first page a swipe back (towards the Launchpad edge) returns to Glance when it is on, else it opens the Launchpad as before.
@@ -1559,6 +1592,9 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         val leftWidgetName = remember(leftWidgetLabel, prefs.leftWidgetId) {
             leftWidgetLabel ?: prefs.leftWidgetId.takeIf { it >= 0 }?.let { widgetHost.providerInfo(it)?.loadLabel(context.packageManager)?.toString() }
         }
+        val rightWidgetName = remember(rightWidgetLabel, prefs.rightWidgetId) {
+            rightWidgetLabel ?: prefs.rightWidgetId.takeIf { it >= 0 }?.let { widgetHost.providerInfo(it)?.loadLabel(context.packageManager)?.toString() }
+        }
         val about = remember {
             val pi = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
             listOf(
@@ -1600,7 +1636,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 com.bos.sphere.feature.search.palette.ThirdPartyProviders.discover(context, com.bos.sphere.feature.search.palette.PaletteHost.get(context).prefs.approvedSources()).map { it.packageName to it.label }
             }.getOrDefault(emptyList())
         }
-        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
+        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, rightWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
             buildSettingsCategories(
             SettingsModel(
                 setup = setupState,
@@ -1616,6 +1652,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 pickAppFor = { id -> pickFor = id },
                 pickLeftWidget = { pickingLeft = true; widgetPicker.launch() },
                 leftWidgetLabel = leftWidgetName,
+                pickRightWidget = { pickingRight = true; widgetPicker.launch() },
+                rightWidgetLabel = rightWidgetName,
                 prefs = prefs,
                 updatePrefs = stores.prefs::update,
                 pageIndex = settingsPage,
@@ -1779,7 +1817,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         pendingDelete?.let { i ->
             PageDeleteConfirm(
                 com.bos.sphere.core.data.HomePageOps.itemCount(pages, i),
-                onConfirm = { pendingDelete = null; deletePageNow(i, pages, layout, preserve, appsByKey, homeItems, stores) },
+                turnsPagesOff = pages.size == 1 && prefs.glanceEnabled && prefs.homePages != com.bos.sphere.core.data.HomePages.Off,
+                onConfirm = { pendingDelete = null; finishDeletePage(i) },
                 onDismiss = { pendingDelete = null },
             )
         }

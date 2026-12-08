@@ -52,6 +52,10 @@ object PlatformRestoreGuard {
             if (cur.leftPage == LeftPage.Widget) cleared += PendingWidget("leftPage", "", "")
             prefs.update { it.copy(leftWidgetId = d.leftWidgetId) }
         }
+        if (cur.rightWidgetId != d.rightWidgetId) {
+            if (cur.rightSide == RightSide.Widget) cleared += PendingWidget("rightSide", "", "")
+            prefs.update { it.copy(rightWidgetId = d.rightWidgetId) }
+        }
         if (cleared.isNotEmpty()) {
             val e = extras.read()
             extras.write(e.copy(widgets = e.widgets.filterNot { w -> cleared.any { it.slot == w.slot } } + cleared))

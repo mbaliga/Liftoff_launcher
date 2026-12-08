@@ -83,7 +83,7 @@ object StateSchema {
      */
     val WALLPAPER_PICTURE_KEYS: Set<String> = listOf("wpGlance", "wpPages").flatMap { p -> listOf("Pic", "PicAnim", "PicVid", "PicMs", "PicOk", "PicBounce").map { p + it } }.toSet()
 
-    val DEVICE_BOUND_PREF_KEYS: Set<String> = setOf("leftWidgetId", "bgPicture", "onboardingDone") + WALLPAPER_PICTURE_KEYS
+    val DEVICE_BOUND_PREF_KEYS: Set<String> = setOf("leftWidgetId", "rightWidgetId", "bgPicture", "onboardingDone") + WALLPAPER_PICTURE_KEYS
 
     /**
      * What an export never contains (CFG-01, NFR-18). This is documentation the tests enforce: no SharedPreferences

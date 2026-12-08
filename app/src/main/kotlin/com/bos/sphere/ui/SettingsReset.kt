@@ -45,7 +45,7 @@ internal object SettingsReset {
         "Apps" to setOf("wheelGrouping", "wheelWorkOnly", "pageMode"),
         "Radar" to setOf(
             "searchLayout", "searchLayoutPinned", "radarBackground", "radarIntensity", "searchMotion", "webEngine", "searchWeb", "webSuggestions",
-            "searchActions", "searchFiles", "searchDeep", "searchContacts", "keyboardOnOpenPortrait", "keyboardOnOpenLandscape",
+            "semanticSearch", "searchActions", "searchFiles", "searchDeep", "searchContacts", "keyboardOnOpenPortrait", "keyboardOnOpenLandscape",
         ),
         "Side panel" to setOf("leftPage", "launchpadRail", "launchpadTheme", "rightSide", "recentsLimit", "recentsUseUsageAccess"),
         "System" to setOf("uiSounds", "uiSoundVolume", "language", "restoreOpenSurfaces"),
@@ -55,6 +55,7 @@ internal object SettingsReset {
     val EXCLUDED: Map<String, String> = mapOf(
         "onboardingDone" to "first-run flag: resetting it would replay the introduction",
         "leftWidgetId" to "device-bound: an app widget id of this device",
+        "rightWidgetId" to "device-bound: an app widget id of this device",
         "glancePicture" to "device-bound: the user's own picture file",
         "pagesPicture" to "device-bound: the user's own picture file",
         "homePage" to "state, not a setting: the page the Home button returns to",

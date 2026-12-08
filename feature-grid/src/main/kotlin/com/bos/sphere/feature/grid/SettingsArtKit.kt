@@ -9,6 +9,9 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.vector.PathParser
 
 /**
  * Wave 54 (settingsVisual): the small drawing kit the illustrations of [SettingsArt] share. Everything is drawn in code from the ink it is given
@@ -21,6 +24,28 @@ class ArtSet<T>(val values: List<T>, private val provider: (T) -> VisualArt) {
 }
 
 fun DrawScope.dp(v: Float): Float = v * density
+
+/** Parsed SVG path data is cached by its own string: the parse itself happens once per shape, not once per frame. */
+private val svgPathCache = HashMap<String, Path>()
+
+/**
+ * Draws real SVG path data (an external vector mark - a brand icon, say - given in its own square [viewBox] units,
+ * default 24) centred in the art area and scaled to fill it minus [inset] on every side. This is still code, not a
+ * bitmap: the path is parsed once and cached, then drawn like any other shape in this kit.
+ */
+fun DrawScope.svgIcon(d: String, color: Color, viewBox: Float = 24f, inset: Float = 0.1f) {
+    val path = svgPathCache.getOrPut(d) { PathParser().parsePathString(d).toPath() }
+    val side = minOf(size.width, size.height)
+    val iconSide = side * (1f - inset * 2f)
+    val s = iconSide / viewBox
+    val left = (size.width - iconSide) / 2f
+    val top = (size.height - iconSide) / 2f
+    translate(left, top) {
+        scale(s, s, pivot = Offset.Zero) {
+            drawPath(path, color)
+        }
+    }
+}
 
 /** A rectangle in fractions of the art area. */
 fun DrawScope.frac(x: Float, y: Float, w: Float, h: Float): Pair<Offset, Size> = Offset(size.width * x, size.height * y) to Size(size.width * w, size.height * h)

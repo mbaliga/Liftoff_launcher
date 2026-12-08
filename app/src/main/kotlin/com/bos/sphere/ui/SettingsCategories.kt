@@ -101,6 +101,9 @@ class SettingsModel(
     val chosenApp: (CornerActionId) -> String?,
     val pickLeftWidget: () -> Unit,
     val leftWidgetLabel: String?,
+    /** Wave 86 (rightSideKinds): the Right side's own widget picker, the mirror of [pickLeftWidget]. */
+    val pickRightWidget: () -> Unit = {},
+    val rightWidgetLabel: String? = null,
     val pickAppFor: (CornerActionId) -> Unit,
     val motionAvailable: Boolean,
     val editCorner: (Corner) -> Unit,
@@ -371,11 +374,22 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                 ) { v -> upd { it.copy(homeOrder = v) } }.asCards({ SettingsArtHome.order.art(it) }, "cfg.order"),
             )
             // STR-14: what a swipe from the right edge does. The dock stays optional: "Dock rail" only reveals it, it never turns it on.
-            add(
-                SettingItem.Choice(
-                    x("Right side"), Glyphs.Apps, com.bos.sphere.core.data.RightSide.entries, p.rightSide, { x(it.label) },
-                                    ) { v -> upd { it.copy(rightSide = v) } }.asCards({ SettingsArtHome.rightSide.art(it) }, "cfg.rightSide"),
-            )
+            // Wave 86 (rightSideKinds): picking "A widget" with none chosen yet opens the widget picker first, the same as Left page's own Widget choice.
+            run {
+                val rightPick: (com.bos.sphere.core.data.RightSide) -> Unit = { v ->
+                    if (v == com.bos.sphere.core.data.RightSide.Widget && p.rightWidgetId < 0) m.pickRightWidget() else upd { it.copy(rightSide = v) }
+                }
+                add(
+                    SettingItem.Choice(
+                        x("Right side"), Glyphs.Apps, com.bos.sphere.core.data.RightSide.entries, p.rightSide,
+                        { if (it == com.bos.sphere.core.data.RightSide.Widget) (m.rightWidgetLabel ?: x("A widget")) else x(it.label) },
+                        onSelect = rightPick,
+                    ).asCards({ SettingsArtHome.rightSide.art(it) }, "cfg.rightSide"),
+                )
+                if (p.rightSide == com.bos.sphere.core.data.RightSide.Widget || p.rightWidgetId >= 0) {
+                    add(SettingItem.Action(x("Choose widget"), Glyphs.Widget, m.rightWidgetLabel ?: x("None yet"), navigates = true, onClick = m.pickRightWidget))
+                }
+            }
             addAll(wallpaperSettings(p) { f -> upd(f) }) // HOM-16 (wave 26): Glance and Pages wallpaper, always listed
             run {
                 add(SettingItem.Stepper(x("Recent apps shown"), Glyphs.Apps, p.recentsLimit, com.bos.sphere.core.data.HomeRecents.MIN_LIMIT..com.bos.sphere.core.data.HomeRecents.MAX_LIMIT, x("Newest first")) { v -> upd { it.copy(recentsLimit = v) } })
@@ -744,6 +758,8 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
             SettingItem.Toggle(x("Actions"), Glyphs.Bolt, p.searchActions, x("Things to do, like “flashlight”")) { v -> upd { it.copy(searchActions = v) } },
             SettingItem.Toggle(x("Files"), Glyphs.Image, p.searchFiles, x("Documents, photos and downloads")) { v -> upd { it.copy(searchFiles = v) } },
             SettingItem.Toggle(x("Deep results"), Glyphs.Search, p.searchDeep, x("Inside files, with Fylz or Fotoz")) { v -> upd { it.copy(searchDeep = v) } },
+            // Wave 86: owner request - searching "uber" or "swiggy" also offers the other apps of that same kind.
+            SettingItem.Toggle(x("Semantic search"), Glyphs.Apps, p.semanticSearch, x("Shows other similar apps too")) { v -> upd { it.copy(semanticSearch = v) } },
             SettingItem.Toggle(x("Contacts"), Glyphs.Message, p.searchContacts, x("Call, message or email people")) { v -> upd { it.copy(searchContacts = v) } },
             SettingItem.Pane(x("Search folders"), Glyphs.Image, "") { com.bos.sphere.feature.grid.FolderGrantsPane() },
             SettingItem.Pane(x("Search providers from other apps"), Glyphs.Search, "") { com.bos.sphere.feature.grid.SearchProvidersPane() }

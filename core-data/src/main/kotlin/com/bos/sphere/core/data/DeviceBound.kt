@@ -16,15 +16,26 @@ object DeviceBound {
     /** Wave 15: the private background picture is gone with the old gallery; its key is only ever removed. */
     private const val PICTURE = "bgPicture"
     private const val LEFT_WIDGET = "leftWidgetId"
+    /** Wave 86 (rightSideKinds): the right side's own widget id, device-bound the same way as [LEFT_WIDGET]. */
+    private const val RIGHT_WIDGET = "rightWidgetId"
 
     fun leftWidgetOf(sp: SharedPreferences, device: SharedPreferences?, default: Int): Int =
         if (device != null && device.contains(LEFT_WIDGET)) device.getInt(LEFT_WIDGET, default) else sp.getInt(LEFT_WIDGET, default)
+
+    fun rightWidgetOf(sp: SharedPreferences, device: SharedPreferences?, default: Int): Int =
+        if (device != null && device.contains(RIGHT_WIDGET)) device.getInt(RIGHT_WIDGET, default) else sp.getInt(RIGHT_WIDGET, default)
 
     fun writePrefs(sp: SharedPreferences, device: SharedPreferences?, leftWidget: Int) {
         if (device == null) { sp.edit().putInt(LEFT_WIDGET, leftWidget).apply(); return }
         device.edit().putInt(LEFT_WIDGET, leftWidget).apply()
         if (sp.contains(LEFT_WIDGET)) sp.edit().remove(LEFT_WIDGET).apply()
         if (device.contains(PICTURE)) device.edit().remove(PICTURE).apply()
+    }
+
+    fun writeRightWidget(sp: SharedPreferences, device: SharedPreferences?, rightWidget: Int) {
+        if (device == null) { sp.edit().putInt(RIGHT_WIDGET, rightWidget).apply(); return }
+        device.edit().putInt(RIGHT_WIDGET, rightWidget).apply()
+        if (sp.contains(RIGHT_WIDGET)) sp.edit().remove(RIGHT_WIDGET).apply()
     }
 
     /** Moves the two values an older build wrote into the main file over to the device file. */

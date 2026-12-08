@@ -273,10 +273,16 @@ data class LauncherPrefs(
     val searchWeb: Boolean = true,
     /** Wave 43 (radarWeb): send what is typed in Radar's Web scope (and Apps for the Play Store) to the engine to show suggestions; Off = no network at all. */
     val webSuggestions: Boolean = true,
+    /** Wave 86: searching a known app by name ("uber", "swiggy"...) also offers the other installed apps of the same
+     *  kind (other ride-hailing apps, other food-delivery apps); see SemanticCategories in feature-search. Off by
+     *  default - it's a guess about intent, not a literal match, and the owner should opt in. */
+    val semanticSearch: Boolean = false,
     val searchContacts: Boolean = true,
     val leftPage: LeftPage = LeftPage.Launchpad,
     /** Appwidget id hosted full-screen on the left page when [leftPage] is [LeftPage.Widget]; -1 = none. */
     val leftWidgetId: Int = -1,
+    /** Wave 86 (rightSideKinds): appwidget id hosted full-screen on the right side when [rightSide] is [RightSide.Widget]; -1 = none. */
+    val rightWidgetId: Int = -1,
     /** The narrow strip of unread counts at the left edge of page one. */
     val launchpadRail: Boolean = true,
     val launchpadTheme: LaunchpadTheme = LaunchpadTheme.Dark,

@@ -21,6 +21,7 @@ import com.bos.sphere.core.data.HomeLayout
 import com.bos.sphere.core.data.HomeLayoutMath
 import com.bos.sphere.core.data.HomePage
 import com.bos.sphere.core.data.HomePageOps
+import com.bos.sphere.core.data.HomePages
 import com.bos.sphere.core.data.LauncherPrefs
 import com.bos.sphere.core.data.LauncherStores
 import com.bos.sphere.core.data.PageLayout
@@ -147,20 +148,29 @@ fun EditCardOverlay(
         val r = HomePageOps.delete(pages, i)
         val base = homeEdit.undoDepth
         val before = layout
+        // Wave 86 (pagesOff): deleting the one remaining page used to just empty it (Pages stayed on with a blank page,
+        // with no way to make it go away) - now it turns Pages off outright, so Glance is the whole home again.
+        val turnsPagesOff = pages.size == 1 && prefs.glanceEnabled && prefs.homePages != HomePages.Off
+        val previousHomePages = prefs.homePages
         deletePageNow(i, pages, layout, preserve, appsByKey, homeItems, stores)
+        if (turnsPagesOff) stores.prefs.update { it.copy(homePages = HomePages.Off) }
         goto = r.focus
         // The layout as this page edit left it: the Undo button only acts while it is still that, so a later edit is never undone by it.
         val after = stores.layout.layout.value
-        notice = UndoNotice(L10n.tr(if (pages.size == 1) "Page emptied" else "Page deleted"), onUndo = {
+        notice = UndoNotice(L10n.tr(if (turnsPagesOff) "Pages turned off" else if (pages.size == 1) "Page emptied" else "Page deleted"), onUndo = {
             if (stores.layout.layout.value == after) {
                 // One tap undoes the whole page edit, however many layout writes it took; it stops as soon as the page is back.
                 var left = (homeEdit.undoDepth - base).coerceAtLeast(2)
                 while (left-- > 0 && homeEdit.canUndo && stores.layout.layout.value != before) homeEdit.undo()
             }
+            if (turnsPagesOff) stores.prefs.update { it.copy(homePages = previousHomePages) }
         })
     }
     confirmDelete?.let { i ->
-        PageDeleteConfirm(HomePageOps.itemCount(pages, i), onConfirm = { confirmDelete = null; deleteNow(i) }, onDismiss = { confirmDelete = null })
+        PageDeleteConfirm(
+            HomePageOps.itemCount(pages, i), turnsPagesOff = pages.size == 1 && prefs.glanceEnabled && prefs.homePages != HomePages.Off,
+            onConfirm = { confirmDelete = null; deleteNow(i) }, onDismiss = { confirmDelete = null },
+        )
     }
     val onHome = remember(layout, folderKeys) { layout.pages.flatMapTo(HashSet()) { it.keys } + folderKeys }
     // Wave 30 (pagesExplicit): the app goes on the page asked for; a full page says so and nothing else moves or opens.
@@ -221,12 +231,14 @@ fun deletePageNow(
     return r
 }
 
-/** "N items will be removed from this page; they stay in the drawer." before a page that holds something is deleted. */
+/** "N items will be removed from this page; they stay in the drawer." before a page that holds something is deleted.
+ *  Wave 86 (pagesOff): when it is also the last page, a second line says Pages itself will turn off. */
 @Composable
-fun PageDeleteConfirm(count: Int, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun PageDeleteConfirm(count: Int, turnsPagesOff: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val itemsLine = if (count == 1) L10n.tr("1 item will be removed from this page. It stays in the drawer.") else L10n.tr("%d items will be removed from this page. They stay in the drawer.", count)
     com.bos.sphere.feature.grid.ConfirmDialog(
         title = L10n.tr("Delete this page?"),
-        text = if (count == 1) L10n.tr("1 item will be removed from this page. It stays in the drawer.") else L10n.tr("%d items will be removed from this page. They stay in the drawer.", count),
+        text = if (turnsPagesOff) itemsLine + "\n\n" + L10n.tr("It's the only page, so Pages will turn off too.") else itemsLine,
         confirm = L10n.tr("Delete page"),
         dismiss = L10n.tr("Cancel"),
         onConfirm = onConfirm,

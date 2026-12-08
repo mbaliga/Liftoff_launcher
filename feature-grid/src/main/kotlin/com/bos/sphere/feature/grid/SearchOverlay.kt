@@ -272,6 +272,8 @@ internal fun SearchScreen(
     var picker by remember { mutableStateOf<RadarPickerState?>(null) }
     // PAL-02, PAL-09: plain app queries also match aliases, initials and a typo, and learn from selections.
     androidx.compose.runtime.SideEffect { AppSearch.appContext = context.applicationContext }
+    // Wave 86: Radar's "Semantic search" toggle - also offer other apps of the same known kind (ride-hailing, food delivery...).
+    androidx.compose.runtime.SideEffect { AppSearch.semanticSearchOn = prefs.semanticSearch }
     val palette = remember { PaletteHost.get(context) }
     var aliasRev by remember { mutableStateOf(0) }
     var aliasFor by remember { mutableStateOf<AppEntry?>(null) }

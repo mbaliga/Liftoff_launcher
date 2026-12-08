@@ -2727,6 +2727,17 @@
       "advanced": true
     },
     {
+      "key": "semanticSearch",
+      "label": "Semantic search",
+      "tab": "radar",
+      "group": "Sources",
+      "row": "Radar/Semantic search",
+      "type": "bool",
+      "scope": "settings",
+      "default": false,
+      "scene": "radar"
+    },
+    {
       "key": "searchContacts",
       "label": "Contacts",
       "tab": "radar",
@@ -2856,10 +2867,25 @@
       "options": [
         {"id": "RecentsPanel", "label": "Recents panel"},
         {"id": "DockRail", "label": "Dock rail"},
+        {"id": "Widget", "label": "A widget"},
+        {"id": "Drawer", "label": "App drawer"},
         {"id": "Off", "label": "Off"}
       ],
       "default": "RecentsPanel",
       "scene": "recents"
+    },
+    {
+      "key": "rightWidgetId",
+      "label": "Right side widget",
+      "tab": "side",
+      "group": "Right edge",
+      "row": "Home/Choose widget",
+      "type": "int",
+      "scope": "settings",
+      "default": null,
+      "scene": "recents",
+      "advanced": true,
+      "deviceBound": true
     },
     {
       "key": "recentsLimit",
@@ -3006,7 +3032,7 @@
   "profileGroups": [
     {"id": "look", "label": "Look", "keys": ["themeMode", "accent", "uiFont", "iconShape", "iconTint", "iconPlate", "calmStyle", "calmRegular", "wpGlanceKind", "wpGlanceSolid", "wpGlanceFrom", "wpGlanceTo", "wpGlanceAngle"]},
     {"id": "home", "label": "Home behaviour", "keys": ["homePages", "glanceHotspots", "hotCornersOn", "hotCornerDwell", "cornerStyle", "clockStyle", "clockFormat", "glanceClockDate", "glanceClockSize", "alwaysKeyboard", "kbOpenP", "kbOpenL", "gestures.PinchIn", "gestures.PinchOut", "gestures.SwipeUp", "gestures.SwipeDown", "gestures.SwipeLeft", "gestures.SwipeRight", "gestures.DoubleTap", "gestures.LongPress", "gestures.Shake", "gestures.DoubleFlick", "gestures.DoubleFlip", "gestures.FaceDown", "dock.enabled", "dock.edge", "dock.mode"]},
-    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "searchWeb", "webEngine", "webSuggestions", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
+    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
     {"id": "side", "label": "Side panel and Comms", "keys": ["leftPage", "launchpadRail", "lpTheme", "rightSide", "recentsLimit", "recentsUsage"]},
     {"id": "sound", "label": "Sound and vibration", "keys": ["uiSounds", "uiSoundVolume", "hapticStrength"]}
   ],

@@ -267,6 +267,7 @@ class StudioSchemaW56Test {
             Fd("searchWeb", "Web search", "bool", scene = "radar"),
             Fd("webEngine", "Web engine", "enum", options = WebEngine.entries.map { Opt(it.name, it.label) }, scene = "radar", showWhen = "searchWeb" to listOf("true")),
             Fd("webSuggestions", "Web suggestions", "bool", scene = "radar", showWhen = "searchWeb" to listOf("true")),
+            Fd("semanticSearch", "Semantic search", "bool", scene = "radar"),
             Fd("searchContacts", "Contacts", "bool", scene = "radar"),
             Fd("searchFiles", "Files", "bool", scene = "radar"),
             Fd("searchActions", "Actions", "bool", scene = "radar"),
@@ -285,6 +286,7 @@ class StudioSchemaW56Test {
             Fd("recentsLimit", "Recent apps kept", "int", min = HomeRecents.MIN_LIMIT.toDouble(), max = HomeRecents.MAX_LIMIT.toDouble(), step = 4.0, scene = "recents", showWhen = "rightSide" to listOf("RecentsPanel")),
             Fd("recentsUsage", "Add apps opened elsewhere", "bool", scene = "recents", showWhen = "rightSide" to listOf("RecentsPanel")),
             Fd("leftWidgetId", "Left page widget", "int", deviceBound = true, advanced = true, scene = "comms"),
+            Fd("rightWidgetId", "Right side widget", "int", deviceBound = true, advanced = true, scene = "recents"),
         )
 
         // ---- SYSTEM
@@ -362,11 +364,11 @@ class StudioSchemaW56Test {
         "searchLayout" to "Radar/Radar layout", "radarBackground" to "Radar/Radar background", "radarIntensity" to "Radar/Radar background", "searchMotion" to "Radar/Keep moving",
         "searchLayoutPinned" to "Radar/Keep this layout with a keyboard", "kbOpenP" to "Home/Keyboard opens with Radar and drawer · portrait", "kbOpenL" to "Home/Keyboard opens with Radar and drawer · landscape",
         "searchWeb" to "Radar/Web results", "searchActions" to "Radar/Actions", "searchFiles" to "Radar/Files", "searchDeep" to "Radar/Deep results", "searchContacts" to "Radar/Contacts",
-        "webEngine" to "Radar/Web engine", "webSuggestions" to "Radar/Web suggestions",
+        "webEngine" to "Radar/Web engine", "webSuggestions" to "Radar/Web suggestions", "semanticSearch" to "Radar/Semantic search",
         "radarSignalForce" to "Lab/*",
         // SIDE PANEL
         "leftPage" to "Side panel/Left page", "leftWidgetId" to "Side panel/Choose widget", "lpTheme" to "Side panel/Comms theme", "commsScale" to "Side panel/Comms size",
-        "launchpadRail" to "Side panel/Unread strip", "rightSide" to "Home/Right side", "recentsLimit" to "Home/Recent apps shown", "recentsUsage" to "Home/Include apps opened from elsewhere",
+        "launchpadRail" to "Side panel/Unread strip", "rightSide" to "Home/Right side", "rightWidgetId" to "Home/Choose widget", "recentsLimit" to "Home/Recent apps shown", "recentsUsage" to "Home/Include apps opened from elsewhere",
         // SYSTEM
         "language" to "System/Language", "restoreSurfaces" to "Home/Restore open screens",
         "uiSounds" to "Sound/Interface sounds", "uiSoundVolume" to "Sound/Volume", "hapticStrength" to "Sound/Launcher vibration",
@@ -662,7 +664,7 @@ class StudioSchemaW56Test {
         }
         // And the other way: what the export keeps off the file is exactly the flagged set.
         val flagged = fields().filter { it.deviceBound }.map { it.key }.toSet()
-        val writtenBound = bound.filter { k -> k in setOf("leftWidgetId", "onboardingDone") || k.startsWith("wp") }.toSet()
+        val writtenBound = bound.filter { k -> k in setOf("leftWidgetId", "rightWidgetId", "onboardingDone") || k.startsWith("wp") }.toSet()
         assertEquals("a device-bound key is missing its flag in the schema", emptyList<String>(), (writtenBound - flagged).sorted())
         for (k in flagged) assertTrue("$k never reaches the file", k !in exported)
     }

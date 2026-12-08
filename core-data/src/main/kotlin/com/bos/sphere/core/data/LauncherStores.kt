@@ -117,6 +117,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putFloat("iconSpacing", next.iconSpacing)
             .putString("webEngine", next.webEngine.name)
             .putBoolean("searchWeb", next.searchWeb).putBoolean("webSuggestions", next.webSuggestions).putBoolean("searchContacts", next.searchContacts)
+            .putBoolean("semanticSearch", next.semanticSearch)
             .putString("leftPage", next.leftPage.name).putBoolean("launchpadRail", next.launchpadRail).putString("lpTheme", next.launchpadTheme.name)
             .putString("settingsBackdrop", next.settingsBackdrop.name).putFloat("settingsDim", next.settingsDim)
             .putFloat("spacingV", next.spacingV).putFloat("gridBias", next.gridBias).putFloat("gridInsetX", next.gridInsetX).putFloat("gridInsetTop", next.gridInsetTop)
@@ -184,6 +185,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             sp.edit().also { e -> RetiredBackgroundKeys.KEYS.forEach { e.remove(it) } }.apply()
         }
         DeviceBound.writePrefs(sp, device, next.leftWidgetId)
+        DeviceBound.writeRightWidget(sp, device, next.rightWidgetId)
     }
 
     /**
@@ -258,10 +260,12 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             webEngine = enumOr(sp.getString("webEngine", null), d.webEngine),
             searchWeb = sp.getBoolean("searchWeb", d.searchWeb),
             webSuggestions = sp.getBoolean("webSuggestions", d.webSuggestions),
+            semanticSearch = sp.getBoolean("semanticSearch", d.semanticSearch),
             searchContacts = sp.getBoolean("searchContacts", d.searchContacts),
             backgroundSlot1 = bg.slot1, backgroundSlot2 = bg.slot2,
             leftPage = runCatching { LeftPage.valueOf(sp.getString("leftPage", null) ?: "") }.getOrDefault(d.leftPage),
             leftWidgetId = DeviceBound.leftWidgetOf(sp, device, d.leftWidgetId),
+            rightWidgetId = DeviceBound.rightWidgetOf(sp, device, d.rightWidgetId),
             launchpadRail = sp.getBoolean("launchpadRail", d.launchpadRail),
             launchpadTheme = enumOr(sp.getString("lpTheme", null), d.launchpadTheme),
             settingsBackdrop = runCatching { SettingsBackdrop.valueOf(sp.getString("settingsBackdrop", null) ?: "") }.getOrDefault(d.settingsBackdrop),
