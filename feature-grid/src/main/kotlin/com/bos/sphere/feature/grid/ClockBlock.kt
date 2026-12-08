@@ -176,6 +176,7 @@ fun GlanceWallpaperClock(
     val spoken = if (showDate) "$spokenTime, $dateText" else spokenTime
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
+    val clockFamily = com.bos.sphere.core.design.rememberClockFontFamily()
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         BoxWithConstraints(modifier.fillMaxSize().testTag("glance.clock.area")) {
             val areaW = maxWidth * ClockText.AREA_WIDTH
@@ -205,11 +206,11 @@ fun GlanceWallpaperClock(
                     ClockStyle.BigDigital -> {
                         val hh = ClockText.hoursText(hour, is24); val mm = ClockText.minutesText(minute)
                         val sp = ClockText.fit(ClockText.BIG_DIGITS_SP * f, ClockText.MIN_SP) { s ->
-                            val st = TextStyle(fontSize = s.sp, fontWeight = FontWeight.ExtraLight, lineHeight = (s * 0.92f).sp)
+                            val st = TextStyle(fontFamily = clockFamily, fontSize = s.sp, fontWeight = FontWeight.ExtraLight, lineHeight = (s * 0.92f).sp)
                             val r = measurer.measure("00", st, softWrap = false, maxLines = 1)
                             r.size.width <= maxWpx && (2 * r.size.height * 0.92f + with(density) { 20.dp.toPx() }) <= maxHpx
                         }
-                        val st = TextStyle(color = ink, fontSize = sp.sp, fontWeight = FontWeight.ExtraLight, lineHeight = (sp * 0.92f).sp, textAlign = TextAlign.Center, shadow = shadow)
+                        val st = TextStyle(color = ink, fontFamily = clockFamily, fontSize = sp.sp, fontWeight = FontWeight.ExtraLight, lineHeight = (sp * 0.92f).sp, textAlign = TextAlign.Center, shadow = shadow)
                         Text(hh, style = st, maxLines = 1, softWrap = false, modifier = Modifier.testTag("glance.clock.hours"))
                         Box(Modifier.padding(vertical = 4.dp).width(48.dp).height(2.dp).testTag("glance.clock.line").background(accent))
                         Text(mm, style = st, maxLines = 1, softWrap = false, modifier = Modifier.testTag("glance.clock.minutes"))
@@ -217,19 +218,19 @@ fun GlanceWallpaperClock(
                     ClockStyle.BigDigitalLine -> {
                         val text = "%s:%s".format(ClockText.hoursText(hour, is24), ClockText.minutesText(minute))
                         val sp = ClockText.fit(ClockText.BIG_LINE_SP * f, ClockText.MIN_SP) { s ->
-                            val r = measurer.measure("00:00", TextStyle(fontSize = s.sp, fontWeight = FontWeight.ExtraLight), softWrap = false, maxLines = 1)
+                            val r = measurer.measure("00:00", TextStyle(fontFamily = clockFamily, fontSize = s.sp, fontWeight = FontWeight.ExtraLight), softWrap = false, maxLines = 1)
                             r.size.width <= maxWpx && r.size.height <= maxHpx
                         }
-                        Text(text, style = TextStyle(color = ink, fontSize = sp.sp, fontWeight = FontWeight.ExtraLight, textAlign = TextAlign.Center, shadow = shadow), maxLines = 1, softWrap = false,
+                        Text(text, style = TextStyle(color = ink, fontFamily = clockFamily, fontSize = sp.sp, fontWeight = FontWeight.ExtraLight, textAlign = TextAlign.Center, shadow = shadow), maxLines = 1, softWrap = false,
                             modifier = Modifier.testTag("glance.clock.line.text"))
                     }
                     ClockStyle.Word -> {
                         val text = ClockText.wordsEnglish(hour, minute)
                         val sp = ClockText.fit(ClockText.WORD_SP * f, ClockText.MIN_SP) { s ->
-                            val r = measurer.measure(text, TextStyle(fontSize = s.sp, fontWeight = FontWeight.Light, lineHeight = (s * 1.15f).sp), constraints = androidx.compose.ui.unit.Constraints(maxWidth = maxWpx))
+                            val r = measurer.measure(text, TextStyle(fontFamily = clockFamily, fontSize = s.sp, fontWeight = FontWeight.Light, lineHeight = (s * 1.15f).sp), constraints = androidx.compose.ui.unit.Constraints(maxWidth = maxWpx))
                             r.size.height <= maxHpx
                         }
-                        Text(text, style = TextStyle(color = ink, fontSize = sp.sp, fontWeight = FontWeight.Light, lineHeight = (sp * 1.15f).sp, textAlign = TextAlign.Center, shadow = shadow),
+                        Text(text, style = TextStyle(color = ink, fontFamily = clockFamily, fontSize = sp.sp, fontWeight = FontWeight.Light, lineHeight = (sp * 1.15f).sp, textAlign = TextAlign.Center, shadow = shadow),
                             modifier = Modifier.width(areaW).testTag("glance.clock.word"))
                     }
                     else -> {
@@ -258,7 +259,7 @@ fun GlanceWallpaperClock(
                         }
                     }
                 }
-                if (showDate) Text(dateText, color = ink, fontSize = 14.sp, maxLines = 1, style = TextStyle(shadow = shadow, color = ink, fontSize = 14.sp), modifier = Modifier.padding(top = 8.dp).testTag("glance.clock.date"))
+                if (showDate) Text(dateText, color = ink, fontSize = 14.sp, maxLines = 1, style = TextStyle(shadow = shadow, color = ink, fontFamily = clockFamily, fontSize = 14.sp), modifier = Modifier.padding(top = 8.dp).testTag("glance.clock.date"))
             }
             }
         }

@@ -1040,7 +1040,7 @@ fun ClockTile(size: Dp, modifier: Modifier = Modifier, options: ClockTileOptions
                 hand(minute / 60f, 0.78f, r * 0.06f)
             }
         } else {
-            Text(text, color = HyleColors.InkBright, fontSize = (size.value * 0.24f).sp, fontWeight = FontWeight.Light, maxLines = 1)
+            Text(text, color = HyleColors.InkBright, fontSize = (size.value * 0.24f).sp, fontWeight = FontWeight.Light, fontFamily = com.bos.sphere.core.design.rememberClockFontFamily(), maxLines = 1)
         }
         if (options.date) Text(day.uppercase(), color = HyleColors.InkDim, fontSize = (size.value * 0.1f).sp, letterSpacing = 1.sp, maxLines = 1)
     }
@@ -1066,6 +1066,7 @@ internal fun AppLabel(label: String, iconDp: Dp) {
         label,
         color = HyleColors.Ink,
         fontSize = (11f * LocalLabelScale.current).sp,
+        fontFamily = com.bos.sphere.core.design.rememberAppLabelFontFamily(),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,

@@ -34,6 +34,9 @@ class ThemeImportActivity : ComponentActivity() {
             HyleTheme.apply(when (p.themeMode) { ThemeMode.Dark -> ThemeVariant.Dark; ThemeMode.Amoled -> ThemeVariant.Amoled; ThemeMode.Light -> ThemeVariant.Light }, p.accentColor)
             L10n.setLanguage(p.language.code)
             com.bos.sphere.core.design.HyleFont.apply(p.uiFont)
+            com.bos.sphere.core.design.TitleFont.apply(p.fontTitles)
+            com.bos.sphere.core.design.ClockFont.apply(p.fontClock)
+            com.bos.sphere.core.design.AppLabelFont.apply(p.fontAppLabels)
         }
         val host = ThemeHost.of(this)
         setContent {

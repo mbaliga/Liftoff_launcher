@@ -679,9 +679,28 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
             add(
                 SettingItem.Choice(
                     x("Font"), Glyphs.Dial, com.bos.sphere.core.design.FontCatalog.entries, com.bos.sphere.core.design.FontCatalog.entry(p.uiFont), { x(it.label) },
-                    hint = x("Titles stay in Space Grotesk"),
+                    hint = x("The rest have their own fonts"),
                     preview = { com.bos.sphere.feature.grid.FontChoice(p.uiFont) { v -> upd { it.copy(uiFont = v) } } },
                 ) { v -> upd { it.copy(uiFont = v.id) } },
+            )
+            add(
+                // Wave 85 (fontsPerRole): independent from the font above, same picker shape.
+                SettingItem.Choice(
+                    x("Font — titles"), Glyphs.Dial, com.bos.sphere.core.design.FontCatalog.entries, com.bos.sphere.core.design.FontCatalog.entry(p.fontTitles), { x(it.label) },
+                    preview = { com.bos.sphere.feature.grid.FontChoice(p.fontTitles) { v -> upd { it.copy(fontTitles = v) } } },
+                ) { v -> upd { it.copy(fontTitles = v.id) } },
+            )
+            add(
+                SettingItem.Choice(
+                    x("Font — clock"), Glyphs.Dial, com.bos.sphere.core.design.FontCatalog.entries, com.bos.sphere.core.design.FontCatalog.entry(p.fontClock), { x(it.label) },
+                    preview = { com.bos.sphere.feature.grid.FontChoice(p.fontClock) { v -> upd { it.copy(fontClock = v) } } },
+                ) { v -> upd { it.copy(fontClock = v.id) } },
+            )
+            add(
+                SettingItem.Choice(
+                    x("Font — app labels"), Glyphs.Dial, com.bos.sphere.core.design.FontCatalog.entries, com.bos.sphere.core.design.FontCatalog.entry(p.fontAppLabels), { x(it.label) },
+                    preview = { com.bos.sphere.feature.grid.FontChoice(p.fontAppLabels) { v -> upd { it.copy(fontAppLabels = v) } } },
+                ) { v -> upd { it.copy(fontAppLabels = v.id) } },
             )
             add(
                 SettingItem.Choice(

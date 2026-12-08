@@ -198,6 +198,9 @@ class StudioSchemaW56Test {
             Fd("iconTint", "Icon tint", "enum", options = byName<IconTint> { it.label }, scene = "pages"),
             Fd("iconPlate", "Plate behind icons", "bool", scene = "pages"),
             Fd("uiFont", "Font", "enum", options = UiFonts.IDS.map { Opt(it, uiFontLabels.getValue(it)) }),
+            Fd("fontTitles", "Font — titles", "enum", options = UiFonts.IDS.map { Opt(it, uiFontLabels.getValue(it)) }),
+            Fd("fontClock", "Font — clock", "enum", options = UiFonts.IDS.map { Opt(it, uiFontLabels.getValue(it)) }),
+            Fd("fontAppLabels", "Font — app labels", "enum", options = UiFonts.IDS.map { Opt(it, uiFontLabels.getValue(it)) }),
         )
         // ---- LOOK > Wallpaper
         val kinds = WallpaperKind.entries.map { Opt(it.id, it.label) }
@@ -344,6 +347,7 @@ class StudioSchemaW56Test {
         "alwaysKeyboard" to "Home/Always-on keyboard", "hotCornersOn" to "Corners/Hot corners with a mouse", "hotCornerDwell" to "Corners/Hot corner delay",
         // LOOK
         "themeMode" to "Theme/Light / dark", "accent" to "Theme/Accent", "uiFont" to "Theme/Font",
+        "fontTitles" to "Theme/Font — titles", "fontClock" to "Theme/Font — clock", "fontAppLabels" to "Theme/Font — app labels",
         "iconShape" to "Theme/Icon shape", "iconTint" to "Theme/Icon colour", "iconPlate" to "Theme/Icon plate",
         "calmStyle" to "Indicator/Calm style", "calmRegular" to "Indicator/Also show regular battery and signal", "indMetric" to "Indicator/Show",
         "indIntensity" to "Indicator/Glow: intensity", "indSpeed" to "Indicator/Glow: speed",

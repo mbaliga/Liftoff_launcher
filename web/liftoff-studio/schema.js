@@ -1665,6 +1665,69 @@ window.LIFTOFF_SCHEMA = {
       "scene": "glance"
     },
     {
+      "key": "fontTitles",
+      "label": "Font — titles",
+      "tab": "look",
+      "group": "Font and icons",
+      "row": "Theme/Font — titles",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "space_grotesk", "label": "Space Grotesk"},
+        {"id": "system", "label": "System font"},
+        {"id": "inter", "label": "Inter"},
+        {"id": "manrope", "label": "Manrope"},
+        {"id": "dm_sans", "label": "DM Sans"},
+        {"id": "jetbrains_mono", "label": "JetBrains Mono"},
+        {"id": "atkinson", "label": "Atkinson Hyperlegible"},
+        {"id": "lexend", "label": "Lexend"}
+      ],
+      "default": "space_grotesk",
+      "scene": "glance"
+    },
+    {
+      "key": "fontClock",
+      "label": "Font — clock",
+      "tab": "look",
+      "group": "Font and icons",
+      "row": "Theme/Font — clock",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "space_grotesk", "label": "Space Grotesk"},
+        {"id": "system", "label": "System font"},
+        {"id": "inter", "label": "Inter"},
+        {"id": "manrope", "label": "Manrope"},
+        {"id": "dm_sans", "label": "DM Sans"},
+        {"id": "jetbrains_mono", "label": "JetBrains Mono"},
+        {"id": "atkinson", "label": "Atkinson Hyperlegible"},
+        {"id": "lexend", "label": "Lexend"}
+      ],
+      "default": "space_grotesk",
+      "scene": "glance"
+    },
+    {
+      "key": "fontAppLabels",
+      "label": "Font — app labels",
+      "tab": "look",
+      "group": "Font and icons",
+      "row": "Theme/Font — app labels",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "space_grotesk", "label": "Space Grotesk"},
+        {"id": "system", "label": "System font"},
+        {"id": "inter", "label": "Inter"},
+        {"id": "manrope", "label": "Manrope"},
+        {"id": "dm_sans", "label": "DM Sans"},
+        {"id": "jetbrains_mono", "label": "JetBrains Mono"},
+        {"id": "atkinson", "label": "Atkinson Hyperlegible"},
+        {"id": "lexend", "label": "Lexend"}
+      ],
+      "default": "space_grotesk",
+      "scene": "glance"
+    },
+    {
       "key": "iconShape",
       "label": "Icon shape",
       "tab": "look",

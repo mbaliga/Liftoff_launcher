@@ -158,6 +158,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putString("iconTint", next.iconTint.name)
             .putBoolean("iconPlate", next.iconPlate)
             .putString("uiFont", next.uiFont)
+            .putString("fontTitles", next.fontTitles).putString("fontClock", next.fontClock).putString("fontAppLabels", next.fontAppLabels)
             .putString("language", next.language.name).putBoolean("searchLayoutPinned", next.searchLayoutPinned)
             .putBoolean("kbOpenP", next.keyboardOnOpenPortrait).putBoolean("kbOpenL", next.keyboardOnOpenLandscape)
             .putBoolean("cornersPerOri", next.cornersPerOrientation)
@@ -314,6 +315,9 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             iconTint = enumOr(sp.getString("iconTint", null), d.iconTint),
             iconPlate = sp.getBoolean("iconPlate", d.iconPlate),
             uiFont = sp.getString("uiFont", null) ?: d.uiFont, // kept as stored; an unknown id is read as the default where it is used (UiFonts.normalize, FontCatalog)
+            fontTitles = sp.getString("fontTitles", null) ?: d.fontTitles,
+            fontClock = sp.getString("fontClock", null) ?: d.fontClock,
+            fontAppLabels = sp.getString("fontAppLabels", null) ?: d.fontAppLabels,
             language = enumOr(sp.getString("language", null), d.language),
             searchLayoutPinned = sp.getBoolean("searchLayoutPinned", d.searchLayoutPinned),
             keyboardOnOpenPortrait = sp.getBoolean("kbOpenP", d.keyboardOnOpenPortrait),

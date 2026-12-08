@@ -151,7 +151,7 @@ class SettingsVisualW54Test {
                 @Suppress("UNCHECKED_CAST") val labelOf = (item as SettingItem.Choice<Any?>).label
                 val wanted = opts.filter { !(title == "Default density" && it == null) }.map { labelOf(it) }
                 // a font card also shows its sample text above the name; every other card's text is exactly the label
-                if (title == "Font") wanted.forEachIndexed { i, w -> assertTrue("$name / Font card $i ends with its name", texts[i]!!.endsWith(w)) }
+                if (title in setOf("Font", "Font — titles", "Font — clock", "Font — app labels")) wanted.forEachIndexed { i, w -> assertTrue("$name / $title card $i ends with its name", texts[i]!!.endsWith(w)) }
                 else assertEquals("$name / $title: each card's text is its option's label", wanted, texts)
                 // exactly the picked one is selected
                 val picked = nodes.fetchSemanticsNodes().count { it.config.getOrNull(SemanticsProperties.Selected) == true }

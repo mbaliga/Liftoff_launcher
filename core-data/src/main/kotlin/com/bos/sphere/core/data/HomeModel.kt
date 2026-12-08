@@ -375,8 +375,14 @@ data class LauncherPrefs(
     val iconTint: IconTint = IconTint.None,
     /** Draw a plate behind transparent icons. */
     val iconPlate: Boolean = true,
-    /** Wave 52: the font of the launcher's own UI text, by id (`space_grotesk` default, `system`, `inter`, ...; the families live in core-design `FontCatalog`). */
+    /** Wave 52: the font of the launcher's own UI text, by id (`space_grotesk` default, `system`, `inter`, ...; the families live in core-design `FontCatalog`). Wave 85: this is "Settings / body text" — titles, the clock and app labels have their own fields below. */
     val uiFont: String = UiFonts.DEFAULT,
+    /** Wave 85 (fontsPerRole): the font of every settings/section title, independent of [uiFont] (`core-design.TitleFont`). */
+    val fontTitles: String = UiFonts.DEFAULT,
+    /** Wave 85 (fontsPerRole): the font of the clock / hero text, independent of [uiFont] (`core-design.ClockFont`). */
+    val fontClock: String = UiFonts.DEFAULT,
+    /** Wave 85 (fontsPerRole): the font of app labels on the home grid and dock, independent of [uiFont] (`core-design.AppLabelFont`). */
+    val fontAppLabels: String = UiFonts.DEFAULT,
 
     // --- language
     val language: UiLanguage = UiLanguage.System,

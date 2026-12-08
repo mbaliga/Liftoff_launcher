@@ -778,6 +778,9 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         )
         L10n.setLanguage(prefs.language.code)
         com.bos.sphere.core.design.HyleFont.apply(prefs.uiFont)
+        com.bos.sphere.core.design.TitleFont.apply(prefs.fontTitles)
+        com.bos.sphere.core.design.ClockFont.apply(prefs.fontClock)
+        com.bos.sphere.core.design.AppLabelFont.apply(prefs.fontAppLabels)
     }
     com.bos.sphere.ui.ApplyTheming(prefs.themeMode, prefs.accentColor)
     val iconColors by stores.iconColors.colors.collectAsStateWithLifecycle()

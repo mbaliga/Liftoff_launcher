@@ -124,9 +124,34 @@ object FontCatalog {
     }
 }
 
-/** The live UI font choice read by [SphereTheme]; [ThemingStore] and the home apply it from the preference. */
+/** The live UI font choice read by [SphereTheme]; [ThemingStore] and the home apply it from the preference. Governs "Settings / body text" — every unstyled `Text` below [SphereTheme] that does not have its own role below. */
 object HyleFont {
     var id: String by mutableStateOf(FontCatalog.DEFAULT)
+        private set
+
+    fun apply(id: String?) { this.id = FontCatalog.normalize(id) }
+}
+
+/**
+ * Wave 85 (fontsPerRole): titles, the clock/hero text and app labels each have their own font, independent of [HyleFont] and of
+ * each other. All three default to Space Grotesk, which is what each of them was hardcoded or ambiently inherited to before this wave.
+ */
+object TitleFont {
+    var id: String by mutableStateOf(FontCatalog.SPACE_GROTESK)
+        private set
+
+    fun apply(id: String?) { this.id = FontCatalog.normalize(id) }
+}
+
+object ClockFont {
+    var id: String by mutableStateOf(FontCatalog.SPACE_GROTESK)
+        private set
+
+    fun apply(id: String?) { this.id = FontCatalog.normalize(id) }
+}
+
+object AppLabelFont {
+    var id: String by mutableStateOf(FontCatalog.SPACE_GROTESK)
         private set
 
     fun apply(id: String?) { this.id = FontCatalog.normalize(id) }
@@ -140,11 +165,28 @@ fun rememberUiFontFamily(): FontFamily {
     return remember(ctx, id) { FontCatalog.family(ctx, id) }
 }
 
-/** The family of every title: Space Grotesk whatever the UI font is (the owner's ask: titles in caps, in Space Grotesk). */
+/** The family of every title (wave 85: the owner's own [TitleFont] pick, Space Grotesk by default). */
 @Composable
 fun rememberTitleFontFamily(): FontFamily {
     val ctx = LocalContext.current
-    return remember(ctx) { FontCatalog.family(ctx, FontCatalog.SPACE_GROTESK) }
+    val id = TitleFont.id
+    return remember(ctx, id) { FontCatalog.family(ctx, id) }
+}
+
+/** The family of the clock / hero text (wave 85: the owner's own [ClockFont] pick). */
+@Composable
+fun rememberClockFontFamily(): FontFamily {
+    val ctx = LocalContext.current
+    val id = ClockFont.id
+    return remember(ctx, id) { FontCatalog.family(ctx, id) }
+}
+
+/** The family of app labels on the home grid / dock (wave 85: the owner's own [AppLabelFont] pick). */
+@Composable
+fun rememberAppLabelFontFamily(): FontFamily {
+    val ctx = LocalContext.current
+    val id = AppLabelFont.id
+    return remember(ctx, id) { FontCatalog.family(ctx, id) }
 }
 
 /** Titles are shown in capitals, with the locale's own rules (German sharp s, Turkish dotted i); scripts without case (Arabic, Hindi, CJK) are unchanged. */

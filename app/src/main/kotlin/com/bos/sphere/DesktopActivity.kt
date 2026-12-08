@@ -68,6 +68,9 @@ class DesktopActivity : ComponentActivity() {
             )
             L10n.setLanguage(p.language.code)
             com.bos.sphere.core.design.HyleFont.apply(p.uiFont)
+            com.bos.sphere.core.design.TitleFont.apply(p.fontTitles)
+            com.bos.sphere.core.design.ClockFont.apply(p.fontClock)
+            com.bos.sphere.core.design.AppLabelFont.apply(p.fontAppLabels)
         }
         setContent {
             SphereTheme { DesktopSurface(controller, { display?.displayId ?: ownerDisplayId }, identity, displayName, token) }
