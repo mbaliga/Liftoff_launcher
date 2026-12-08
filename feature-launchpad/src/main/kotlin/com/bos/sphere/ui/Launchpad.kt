@@ -1133,8 +1133,11 @@ fun LaunchpadRail(
             // W84 (owner screenshot, iOS-style side-switch/action-button mockups: "like it has grown out of the
             // edge of the phone"): a deeper flare/corner so the rail reads as one bulbous pill melting into the
             // edge rather than a tall rounded rectangle with a subtle corner, and a near-opaque fill to match.
-            .clip(EdgeBulgeShape(flare = 32f, corner = 18f))
-            .background(Color(0xE60B0D14))
+            // W86 (owner device screenshot: top icons cropped): 50dp of reach is deep enough that the first/last
+            // icons - only 10dp from each end - sit inside the curve's narrowing tips and get clipped. The bulge is
+            // decorative framing, not a content mask: draw it as a background shape (background(color, shape)
+            // paints the fill without clipping) instead of also clipping the Column's own content to it.
+            .background(Color(0xE60B0D14), EdgeBulgeShape(flare = 32f, corner = 18f))
             .semantics(mergeDescendants = true) { contentDescription = L10n.tr("%d unread. Comms", total) }
             .clickable(onClick = onOpen, onClickLabel = L10n.tr("Open"))
             .pointerInput(Unit) {
