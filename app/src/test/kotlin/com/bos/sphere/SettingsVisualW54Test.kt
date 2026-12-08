@@ -162,6 +162,7 @@ class SettingsVisualW54Test {
                 for ((i, o) in opts.withIndex()) {
                     if (title == "Default density" && o == null) continue
                     if (title == "Left page" && o.toString() == "Widget") continue // opens the widget picker first
+                    if (title == "Right side" && o.toString() == "Widget") continue // opens the widget picker first
                     prefs = p
                     rule.runOnIdle { shown = current() }; rule.waitForIdle()
                     rule.onAllNodes(radios)[if (title == "Default density" && opts.first() == null) i - 1 else i].performClick(); rule.waitForIdle()

@@ -61,7 +61,7 @@ class StudioTabsW58Test {
     /** Home configurations that between them build every conditional row. */
     private val states = listOf(
         LauncherPrefs(homePages = HomePages.Paginated, leftPage = LeftPage.Widget, leftWidgetId = 3, hotCornersOn = true, settingsBackdrop = SettingsBackdrop.Wallpaper, calmStyle = CalmStyle.entries.first { it.ambient }),
-        LauncherPrefs(homePages = HomePages.Continuous, rightSide = RightSide.RecentsPanel, motionEnabled = true, adaptiveGrid = true, badgesOn = true),
+        LauncherPrefs(homePages = HomePages.Continuous, rightSide = RightSide.Widget, rightWidgetId = 5, motionEnabled = true, adaptiveGrid = true, badgesOn = true),
         LauncherPrefs(),
     )
 
