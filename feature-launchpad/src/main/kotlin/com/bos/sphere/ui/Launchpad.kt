@@ -1130,8 +1130,11 @@ fun LaunchpadRail(
             // shape for the notifications panel on the left."): the rail used a plain circular corner on its free
             // side; EdgeBulgeShape is the same melts-into-the-edge spline the top notch and the Launchpad waiting
             // indicator already use, flush to the left screen edge here instead of a flat rounded rect.
-            .clip(EdgeBulgeShape(flare = 14f, corner = 8f))
-            .background(Color(0xB30B0D14))
+            // W84 (owner screenshot, iOS-style side-switch/action-button mockups: "like it has grown out of the
+            // edge of the phone"): a deeper flare/corner so the rail reads as one bulbous pill melting into the
+            // edge rather than a tall rounded rectangle with a subtle corner, and a near-opaque fill to match.
+            .clip(EdgeBulgeShape(flare = 32f, corner = 18f))
+            .background(Color(0xE60B0D14))
             .semantics(mergeDescendants = true) { contentDescription = L10n.tr("%d unread. Comms", total) }
             .clickable(onClick = onOpen, onClickLabel = L10n.tr("Open"))
             .pointerInput(Unit) {
