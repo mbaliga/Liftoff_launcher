@@ -32,9 +32,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -61,9 +63,12 @@ object VisualCards {
     /** The wide card (fonts: a sample line needs more room than a picture). */
     val WideWidth = 148.dp
     val MinTouch = 48.dp
-    val Gap = 10.dp
-    val RowGap = 6.dp
+    val Gap = 14.dp
+    val RowGap = 10.dp
     val Radius = 16.dp
+    /** Resting elevation of a card (its identity: a soft shadow and a tile tone, never a drawn outline). */
+    val Elevation = 1.5.dp
+    val ElevationSelected = 4.dp
 }
 
 /** The colours an illustration draws with; it never reads a fixed colour, so one drawing serves the dark and the light theme. */
@@ -140,9 +145,14 @@ fun OneUiVisualCard(
         Modifier.width(width).testTag(tag).onFocusChanged { focused = it.isFocused }.then(modifier).then(select).semantics(mergeDescendants = true) { contentDescription = label },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val cardFill = if (selected) lerp(base.tile, ring, 0.14f) else base.tile
         Box(
-            Modifier.fillMaxWidth().height(VisualCards.ArtHeight).clip(tile).background(base.tile)
-                .border(if (selected) 2.5.dp else 1.dp, if (selected) ring else if (focused) base.strong else base.faint, tile),
+            Modifier.fillMaxWidth().height(VisualCards.ArtHeight)
+                .shadow(if (selected) VisualCards.ElevationSelected else VisualCards.Elevation, tile, clip = false)
+                .clip(tile).background(cardFill)
+                // The card's own tone and shadow give it its identity; a drawn edge only ever appears for
+                // keyboard/controller focus, which needs a visible indicator regardless of the resting look.
+                .then(if (focused) Modifier.border(1.5.dp, base.strong, tile) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             art(base)
@@ -152,12 +162,12 @@ fun OneUiVisualCard(
                 }
             }
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
             label, color = if (selected) base.labelPicked else base.label, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center,
             maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.heightIn(min = 18.dp),
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(6.dp))
     }
 }
 
@@ -172,7 +182,7 @@ fun BoxScope.VisualCanvas(ink: VisualInk, art: VisualArt) {
 @Composable
 fun VisualCardGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     FlowRow(
-        modifier.fillMaxWidth().padding(vertical = 4.dp).selectableGroup(),
+        modifier.fillMaxWidth().padding(vertical = 6.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(VisualCards.Gap), verticalArrangement = Arrangement.spacedBy(VisualCards.RowGap),
     ) { content() }
 }

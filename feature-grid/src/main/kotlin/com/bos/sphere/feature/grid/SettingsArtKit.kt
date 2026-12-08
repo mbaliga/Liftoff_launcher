@@ -36,12 +36,12 @@ fun DrawScope.dot(color: Color, cx: Float, cy: Float, rDp: Float, stroke: Float 
     if (stroke > 0f) drawCircle(color, dp(rDp), c, style = Stroke(dp(stroke))) else drawCircle(color, dp(rDp), c)
 }
 
-fun DrawScope.line(color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 1.5f) {
+fun DrawScope.line(color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 1.1f) {
     drawLine(color, Offset(size.width * x1, size.height * y1), Offset(size.width * x2, size.height * y2), dp(wDp), cap = androidx.compose.ui.graphics.StrokeCap.Round)
 }
 
 /** An arrow from (x1,y1) to (x2,y2) in fractions, with an open head. */
-fun DrawScope.arrow(color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 2f) {
+fun DrawScope.arrow(color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 1.5f) {
     val a = Offset(size.width * x1, size.height * y1); val b = Offset(size.width * x2, size.height * y2)
     drawLine(color, a, b, dp(wDp), cap = androidx.compose.ui.graphics.StrokeCap.Round)
     val dx = b.x - a.x; val dy = b.y - a.y
@@ -61,7 +61,7 @@ fun DrawScope.phoneFrame(ink: VisualInk, fill: Color? = null, wide: Boolean = fa
     val o = Offset((size.width - w) / 2f, (size.height - h) / 2f)
     val r = CornerRadius(dp(5f))
     if (fill != null) drawRoundRect(fill, o, Size(w, h), r)
-    drawRoundRect(ink.soft, o, Size(w, h), r, style = Stroke(dp(1.5f)))
+    drawRoundRect(ink.soft, o, Size(w, h), r, style = Stroke(dp(1.1f)))
     return o to Size(w, h)
 }
 
@@ -79,7 +79,7 @@ fun DrawScope.dotIn(b: Pair<Offset, Size>, color: Color, x: Float, y: Float, rDp
     if (stroke > 0f) drawCircle(color, dp(rDp), c, style = Stroke(dp(stroke))) else drawCircle(color, dp(rDp), c)
 }
 
-fun DrawScope.lineIn(b: Pair<Offset, Size>, color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 1.5f) {
+fun DrawScope.lineIn(b: Pair<Offset, Size>, color: Color, x1: Float, y1: Float, x2: Float, y2: Float, wDp: Float = 1.1f) {
     val (o, s) = b
     drawLine(color, Offset(o.x + s.width * x1, o.y + s.height * y1), Offset(o.x + s.width * x2, o.y + s.height * y2), dp(wDp), cap = androidx.compose.ui.graphics.StrokeCap.Round)
 }
