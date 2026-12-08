@@ -239,6 +239,7 @@ class StudioSchemaW56Test {
             Fd("indMid", "Middle colour", "colour", advanced = true),
             Fd("indHigh", "High colour", "colour", advanced = true),
             Fd("indIdle", "Idle colour", "colour", advanced = true),
+            Fd("comicAlertOn", "Comic lines on low battery or signal", "bool"),
             Fd("settingsBackdrop", "Behind Settings", "enum", options = byName<SettingsBackdrop> { it.label }, scene = "look"),
             Fd("settingsDim", "Backdrop dimming", "float", min = 0.2, max = 0.95, step = 0.05, unit = "%", scene = "look", showWhen = "settingsBackdrop" to listOf("Wallpaper")),
         )
@@ -352,6 +353,7 @@ class StudioSchemaW56Test {
         "calmStyle" to "Indicator/Calm style", "calmRegular" to "Indicator/Also show regular battery and signal", "indMetric" to "Indicator/Show",
         "indIntensity" to "Indicator/Glow: intensity", "indSpeed" to "Indicator/Glow: speed",
         "indLow" to "Indicator/Glow: colours", "indMid" to "Indicator/Glow: colours", "indHigh" to "Indicator/Glow: colours", "indIdle" to "Indicator/Glow: colours",
+        "comicAlertOn" to "Indicator/Comic lines on low battery or signal",
         "settingsBackdrop" to "Theme/Settings backdrop", "settingsDim" to "Theme/Backdrop dimming",
         // APPS
         "puckSegments" to "Apps/Ring segments", "puckSlots" to "Apps/Drawer shortcuts", "puckLabels" to "Apps/Show labels under glyphs",

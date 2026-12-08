@@ -62,7 +62,7 @@ internal object SettingsTabLayout {
                 Section("Theme", note = "A look never replaces your own wallpaper picture.", rows = rows(T_THEME, "Looks", "Light / dark", "Accent", "Themes")),
                 Section("Font and icons", rows(T_THEME, "Font", "Font — titles", "Font — clock", "Font — app labels", "Icon shape", "Icon colour", "Icon plate")),
                 Section("Wallpaper", rows(T_HOME, "Glance wallpaper", "Pages use the same wallpaper as Glance", "Pages wallpaper")),
-                Section("Calm styles", note = "Calm styles never cover your wallpaper.", rows = rows(T_INDICATOR, "Calm style", "Also show regular battery and signal", "Show", "Glow: intensity", "Glow: speed", "Glow: preview", "Glow: colours")),
+                Section("Calm styles", note = "Calm styles never cover your wallpaper.", rows = rows(T_INDICATOR, "Calm style", "Also show regular battery and signal", "Show", "Glow: intensity", "Glow: speed", "Glow: preview", "Glow: colours", "Comic lines on low battery or signal")),
                 Section("Settings screen and text", rows(T_THEME, "Settings backdrop", "Backdrop dimming", "Wallpaper palette, density and text size")),
             ),
         ),

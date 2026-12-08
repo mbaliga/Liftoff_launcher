@@ -45,6 +45,7 @@
     "glanceClockX": 0.5,
     "labelScale": 1,
     "glanceClockY": 0.14,
+    "comicAlertOn": false,
     "recentsLimit": 24,
     "gridInsetBottom": 0,
     "wheelGrouping": "Letter",

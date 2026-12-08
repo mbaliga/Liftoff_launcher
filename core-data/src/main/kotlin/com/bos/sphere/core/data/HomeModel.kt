@@ -367,6 +367,8 @@ data class LauncherPrefs(
     val indicatorIdle: Long = 0xFF8A8F99,
     val indicatorIntensity: Float = 0.6f,
     val indicatorSpeed: Float = 0.5f,
+    /** Wave 85 (comicAlert): the "spidey-sense" comic lines, drawn over the home backdrop while battery or signal is low; independent of [indicatorMetric]/[calmStyle] since it watches both at once (see `core-signals.ComicAlertLogic`). Off by default. */
+    val comicAlertOn: Boolean = false,
 
     // --- theme
     val themeMode: ThemeMode = ThemeMode.Dark,

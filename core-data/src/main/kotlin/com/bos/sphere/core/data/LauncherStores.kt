@@ -152,6 +152,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putLong("indHigh", next.indicatorHigh).putLong("indIdle", next.indicatorIdle)
             .putFloat("indIntensity", next.indicatorIntensity)
             .putFloat("indSpeed", next.indicatorSpeed)
+            .putBoolean("comicAlertOn", next.comicAlertOn)
             .putString("themeMode", next.themeMode.name)
             .putLong("accent", next.accentColor)
             .putString("iconShape", next.iconShape.name)
@@ -309,6 +310,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             indicatorHigh = sp.getLong("indHigh", d.indicatorHigh), indicatorIdle = sp.getLong("indIdle", d.indicatorIdle),
             indicatorIntensity = sp.getFloat("indIntensity", d.indicatorIntensity).coerceIn(0f, 1f),
             indicatorSpeed = sp.getFloat("indSpeed", d.indicatorSpeed).coerceIn(0f, 1f),
+            comicAlertOn = sp.getBoolean("comicAlertOn", d.comicAlertOn),
             themeMode = enumOr(sp.getString("themeMode", null), d.themeMode),
             accentColor = sp.getLong("accent", d.accentColor),
             iconShape = enumOr(sp.getString("iconShape", null), d.iconShape),

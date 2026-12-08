@@ -916,6 +916,11 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             modifier = Modifier.fillMaxSize(),
             low = prefs.indicatorLow, mid = prefs.indicatorMid,
         )
+        com.bos.sphere.feature.grid.ComicAlertLayer(
+            on = prefs.comicAlertOn,
+            dark = com.bos.sphere.feature.grid.isDarkSurface(),
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 
     // Breathing room at the sides of the scrolling homes (plus whatever "Sides" margin is set).

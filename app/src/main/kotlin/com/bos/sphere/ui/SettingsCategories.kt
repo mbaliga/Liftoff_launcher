@@ -799,6 +799,7 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                     })
                 },
             )
+            add(SettingItem.Toggle(x("Comic lines on low battery or signal"), Glyphs.Dial, p.comicAlertOn, x("Spidey-sense, over the home screen")) { v -> upd { it.copy(comicAlertOn = v) } })
         },
     )
 

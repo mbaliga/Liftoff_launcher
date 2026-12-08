@@ -189,17 +189,17 @@ internal class ScopePainter(val w: Float, val h: Float, private val density: Flo
     }
 }
 
-/** Comic lines: the buffers filled each (stepped) frame, three width classes. */
-internal class ComicPainter(val w: Float, val h: Float, private val density: Float, private val dark: Boolean) {
-    private val lines = ComicLines()
+/** Comic lines: the buffers filled each (stepped) frame, three width classes. [tintRgb] overrides the default ink (wave 85: a distinct colour per alert cause). */
+internal class ComicPainter(val w: Float, val h: Float, private val density: Float, private val dark: Boolean, private val seed: Long = 0x5EEDL) {
+    private val lines = ComicLines(seed)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.BUTT }
-    fun draw(canvas: android.graphics.Canvas, tMs: Long, still: Boolean, fade: Float, strength: Float) {
+    fun draw(canvas: android.graphics.Canvas, tMs: Long, still: Boolean, fade: Float, strength: Float, tintRgb: Int? = null) {
         lines.fill(w, h, tMs, still)
-        val rgb = if (dark) 0xFFE8E8EC.toInt() else 0xFF1C1C22.toInt()
+        val rgb = tintRgb ?: (if (dark) 0xFFE8E8EC.toInt() else 0xFF1C1C22.toInt())
         for (k in 0 until ComicLines.CLASSES) {
             if (lines.counts[k] == 0) continue
             paint.strokeWidth = ComicLines.WIDTH_DP[k] * density
-            paint.color = argb(rgb, ComicLines.ALPHA[k] * fade * strength * (if (dark) 1f else 0.8f))
+            paint.color = argb(rgb, ComicLines.ALPHA[k] * fade * strength * (if (dark || tintRgb != null) 1f else 0.8f))
             canvas.drawLines(lines.buffers[k], 0, lines.counts[k], paint)
         }
     }

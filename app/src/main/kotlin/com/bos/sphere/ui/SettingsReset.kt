@@ -38,7 +38,7 @@ internal object SettingsReset {
         ),
         "Look" to setOf(
             "themeMode", "accentColor", "uiFont", "fontTitles", "fontClock", "fontAppLabels", "iconShape", "iconTint", "iconPlate", "settingsBackdrop", "settingsDim",
-            "calmStyle", "calmAlsoRegular", "indicatorMetric", "indicatorIntensity", "indicatorSpeed", "indicatorLow", "indicatorMid", "indicatorHigh", "indicatorIdle",
+            "calmStyle", "calmAlsoRegular", "indicatorMetric", "indicatorIntensity", "indicatorSpeed", "indicatorLow", "indicatorMid", "indicatorHigh", "indicatorIdle", "comicAlertOn",
             "glanceWallpaperKind", "glanceSolid", "glanceGradFrom", "glanceGradTo", "glanceGradAngle", "backgroundSlot1", "backgroundSlot2", "glanceSystemDim",
             "pagesSameAsGlance", "pagesWallpaperKind", "pagesSolid", "pagesGradFrom", "pagesGradTo", "pagesGradAngle", "pagesSlot1", "pagesSlot2", "pagesSystemDim",
         ),

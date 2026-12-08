@@ -2428,6 +2428,17 @@ window.LIFTOFF_SCHEMA = {
       "advanced": true
     },
     {
+      "key": "comicAlertOn",
+      "label": "Comic lines on low battery or signal",
+      "tab": "look",
+      "group": "Calm styles",
+      "row": "Indicator/Comic lines on low battery or signal",
+      "type": "bool",
+      "scope": "settings",
+      "default": false,
+      "scene": "glance"
+    },
+    {
       "key": "settingsBackdrop",
       "label": "Behind Settings",
       "tab": "look",
