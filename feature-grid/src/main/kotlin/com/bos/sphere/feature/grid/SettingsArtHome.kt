@@ -71,9 +71,9 @@ object SettingsArtHome {
                     if (x + cell <= o.x + sz.width - dp(1f)) drawRoundRect(ink.soft, Offset(x, o.y + sz.height * 0.14f + r * (cell + gap)), Size(cell, cell), CornerRadius(cell * 0.3f))
                 }
                 val y = o.y + sz.height - dp(7f)
-                drawLine(ink.strong, Offset(o.x + sz.width * 0.2f, y), Offset(o.x + sz.width * 0.8f, y), dp(2f))
+                drawLine(ink.strong, Offset(o.x + sz.width * 0.2f, y), Offset(o.x + sz.width * 0.8f, y), dp(1.4f))
                 val head = Path().apply { moveTo(o.x + sz.width * 0.8f, y - dp(3f)); lineTo(o.x + sz.width * 0.8f + dp(4f), y); lineTo(o.x + sz.width * 0.8f, y + dp(3f)) }
-                drawPath(head, ink.strong, style = Stroke(dp(1.5f)))
+                drawPath(head, ink.strong, style = Stroke(dp(1.1f)))
             }
         }
     }
@@ -87,14 +87,14 @@ object SettingsArtHome {
             val first = if (rtl) i == 2 else i == 0
             val x = x0 + i * (tw + gap)
             if (first) drawRoundRect(ink.strong, Offset(x, y0), Size(tw, th), CornerRadius(dp(4f)))
-            else drawRoundRect(ink.soft, Offset(x, y0), Size(tw, th), CornerRadius(dp(4f)), style = Stroke(dp(1.5f)))
+            else drawRoundRect(ink.soft, Offset(x, y0), Size(tw, th), CornerRadius(dp(4f)), style = Stroke(dp(1.1f)))
         }
         val y = s.height * 0.8f; val a = x0; val b = x0 + total
         val (from, to) = if (rtl) b to a else a to b
-        drawLine(ink.strong, Offset(from, y), Offset(to, y), dp(2f))
+        drawLine(ink.strong, Offset(from, y), Offset(to, y), dp(1.4f))
         val d = if (rtl) dp(4f) else -dp(4f)
         val head = Path().apply { moveTo(to + d, y - dp(3.5f)); lineTo(to, y); lineTo(to + d, y + dp(3.5f)) }
-        drawPath(head, ink.strong, style = Stroke(dp(2f)))
+        drawPath(head, ink.strong, style = Stroke(dp(1.4f)))
     }
 
     /** Hotspots: the phone with a dot in each corner the preset turns on (shared with the Home quick sheet). */
@@ -104,7 +104,7 @@ object SettingsArtHome {
         for (c in Corner.entries) {
             val cx = if (c == Corner.TopLeft || c == Corner.BottomLeft) o.x + inset else o.x + sz.width - inset
             val cy = if (c == Corner.TopLeft || c == Corner.TopRight) o.y + inset else o.y + sz.height - inset
-            if (c in on) drawCircle(ink.strong, r, Offset(cx, cy)) else drawCircle(ink.faint, r * 0.7f, Offset(cx, cy), style = Stroke(dp(1f)))
+            if (c in on) drawCircle(ink.strong, r, Offset(cx, cy)) else drawCircle(ink.faint, r * 0.7f, Offset(cx, cy), style = Stroke(dp(0.8f)))
         }
     }
 
@@ -119,10 +119,10 @@ object SettingsArtHome {
         val x0 = if (full) o.x + dp(3f) else o.x + inset + dp(7f)
         val x1 = if (full) o.x + sz.width - dp(3f) else o.x + sz.width - inset - dp(7f)
         val f = if (full) dp(9f) else 0f
-        drawLine(ink.strong, Offset(x0 + f, y), Offset(x1 - f, y), dp(2f))
+        drawLine(ink.strong, Offset(x0 + f, y), Offset(x1 - f, y), dp(1.4f))
         if (full) {
-            drawLine(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Transparent, ink.strong), x0, x0 + f), Offset(x0, y), Offset(x0 + f, y), dp(2f))
-            drawLine(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ink.strong, Color.Transparent), x1 - f, x1), Offset(x1 - f, y), Offset(x1, y), dp(2f))
+            drawLine(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Transparent, ink.strong), x0, x0 + f), Offset(x0, y), Offset(x0 + f, y), dp(1.4f))
+            drawLine(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ink.strong, Color.Transparent), x1 - f, x1), Offset(x1 - f, y), Offset(x1, y), dp(1.4f))
         }
         drawCircle(ink.soft, r, Offset(o.x + inset, y)); drawCircle(ink.soft, r, Offset(o.x + sz.width - inset, y))
     }
@@ -131,7 +131,7 @@ object SettingsArtHome {
 
     private fun rightSideArt(r: RightSide): VisualArt = { ink ->
         val box = phoneFrame(ink)
-        arrow(ink.strong, 0.98f, 0.5f, 0.78f, 0.5f, 1.6f) // the swipe in from the right edge
+        arrow(ink.strong, 0.98f, 0.5f, 0.78f, 0.5f, 1.2f) // the swipe in from the right edge
         when (r) {
             RightSide.RecentsPanel -> {
                 inBox(box, ink.faint, 0.1f, 0.14f, 0.34f, 0.72f, 0.15f)
@@ -145,7 +145,7 @@ object SettingsArtHome {
             }
             RightSide.Off -> {
                 appGridIn(box, ink.faint, 2, 3)
-                line(ink.strong, 0.58f, 0.4f, 0.74f, 0.6f, 2f); line(ink.strong, 0.74f, 0.4f, 0.58f, 0.6f, 2f)
+                line(ink.strong, 0.58f, 0.4f, 0.74f, 0.6f, 1.4f); line(ink.strong, 0.74f, 0.4f, 0.58f, 0.6f, 1.4f)
             }
         }
     }
@@ -173,7 +173,7 @@ object SettingsArtHome {
             }
             HomeStyle.Dsi -> {
                 appGridIn(box, ink.soft, 2, 3, top = 0.12f, pad = 0.12f, gap = 0.12f)
-                line(ink.strong, 0.86f, 0.3f, 0.86f, 0.7f, 1.8f)
+                line(ink.strong, 0.86f, 0.3f, 0.86f, 0.7f, 1.3f)
             }
         }
     }
@@ -185,7 +185,7 @@ object SettingsArtHome {
             PageShape.Circle -> {
                 val (o, sz) = box
                 val c = Offset(o.x + sz.width / 2f, o.y + sz.height / 2f); val r = sz.width * 0.34f
-                drawCircle(ink.faint, r, c, style = Stroke(dp(1f)))
+                drawCircle(ink.faint, r, c, style = Stroke(dp(0.8f)))
                 drawCircle(ink.strong, dp(3.6f), c)
                 for (k in 0 until 6) { val a = PI / 3 * k - PI / 2; drawCircle(ink.soft, dp(2.6f), Offset(c.x + (r * cos(a)).toFloat(), c.y + (r * sin(a)).toFloat())) }
             }
@@ -219,7 +219,7 @@ object SettingsArtHome {
                 appGridIn(box, ink.faint, 2, 3)
                 arrow(ink.strong, 0.5f, 0.82f, 0.5f, 0.3f)
                 // the phone lying down, ghosted: the long side follows the phone
-                rect(ink.faint, 0.64f, 0.58f, 0.3f, 0.2f, 0.2f, stroke = 1f)
+                rect(ink.faint, 0.64f, 0.58f, 0.3f, 0.2f, 0.2f, stroke = 0.8f)
             }
             ScrollAxis.Short -> {
                 val box = phoneFrame(ink)
@@ -260,8 +260,8 @@ object SettingsArtHome {
             val ix = if (left) o.x + dp(8f) else o.x + sz.width - dp(8f); val iy = if (top) o.y + dp(8f) else o.y + sz.height - dp(8f)
             when (s) {
                 CornerStyle.Glyph -> Unit
-                CornerStyle.Quarter -> clipRect(o.x, o.y, o.x + sz.width, o.y + sz.height) { drawCircle(ink.faint, dp(15f), Offset(cx, cy)); drawCircle(ink.soft, dp(15f), Offset(cx, cy), style = Stroke(dp(1f))) }
-                CornerStyle.Bubble -> { drawCircle(ink.faint, dp(7f), Offset(ix, iy)); drawCircle(ink.soft, dp(7f), Offset(ix, iy), style = Stroke(dp(1f))) }
+                CornerStyle.Quarter -> clipRect(o.x, o.y, o.x + sz.width, o.y + sz.height) { drawCircle(ink.faint, dp(15f), Offset(cx, cy)); drawCircle(ink.soft, dp(15f), Offset(cx, cy), style = Stroke(dp(0.8f))) }
+                CornerStyle.Bubble -> { drawCircle(ink.faint, dp(7f), Offset(ix, iy)); drawCircle(ink.soft, dp(7f), Offset(ix, iy), style = Stroke(dp(0.8f))) }
             }
             drawCircle(ink.strong, dp(2.6f), Offset(ix, iy))
         }
@@ -278,7 +278,7 @@ object SettingsArtHome {
                     cubicTo(c.x + r * 0.7f, c.y - r, c.x + r * 0.8f, c.y - r * 0.2f, c.x + r * 0.8f, c.y + r * 0.55f)
                     lineTo(c.x + r, c.y + r * 0.55f)
                 }
-                drawPath(bell, ink.strong, style = Stroke(dp(2f), join = StrokeJoin.Round))
+                drawPath(bell, ink.strong, style = Stroke(dp(1.4f), join = StrokeJoin.Round))
                 drawCircle(ink.strong, dp(2.2f), Offset(c.x, c.y + r * 0.95f))
             }
             CornerIconMode.AppIcon -> {
@@ -292,11 +292,11 @@ object SettingsArtHome {
 
     private fun leftPageArt(p: LeftPage): VisualArt = { ink ->
         val box = phoneFrame(ink)
-        arrow(ink.strong, 0.2f, 0.5f, 0.42f, 0.5f, 1.6f) // swipe right from the first page
+        arrow(ink.strong, 0.2f, 0.5f, 0.42f, 0.5f, 1.2f) // swipe right from the first page
         when (p) {
-            LeftPage.Off -> { appGridIn(box, ink.faint, 2, 3); line(ink.strong, 0.58f, 0.4f, 0.76f, 0.6f, 2f); line(ink.strong, 0.76f, 0.4f, 0.58f, 0.6f, 2f) }
+            LeftPage.Off -> { appGridIn(box, ink.faint, 2, 3); line(ink.strong, 0.58f, 0.4f, 0.76f, 0.6f, 1.4f); line(ink.strong, 0.76f, 0.4f, 0.58f, 0.6f, 1.4f) }
             LeftPage.Launchpad -> for (i in 0 until 4) { inBox(box, ink.soft, 0.52f, 0.14f + i * 0.2f, 0.36f, 0.14f, 0.3f); dotIn(box, ink.strong, 0.58f, 0.21f + i * 0.2f, 1.5f) }
-            LeftPage.Widget -> { inBox(box, ink.soft, 0.52f, 0.14f, 0.36f, 0.34f, 0.15f); inBox(box, ink.strong, 0.52f, 0.54f, 0.36f, 0.3f, 0.15f, stroke = 1.2f) }
+            LeftPage.Widget -> { inBox(box, ink.soft, 0.52f, 0.14f, 0.36f, 0.34f, 0.15f); inBox(box, ink.strong, 0.52f, 0.54f, 0.36f, 0.3f, 0.15f, stroke = 1.0f) }
         }
     }
 
@@ -313,7 +313,7 @@ object SettingsArtHome {
             SearchLayout.Orbit -> {
                 val (o, sz) = box
                 val c = Offset(o.x + sz.width / 2f, o.y + sz.height * 0.78f)
-                clipRect(o.x, o.y, o.x + sz.width, o.y + sz.height) { for (k in 1..3) drawCircle(ink.faint, sz.width * 0.2f * k, c, style = Stroke(dp(1f))) }
+                clipRect(o.x, o.y, o.x + sz.width, o.y + sz.height) { for (k in 1..3) drawCircle(ink.faint, sz.width * 0.2f * k, c, style = Stroke(dp(0.8f))) }
                 dotIn(box, ink.strong, 0.5f, 0.52f, 3.4f); dotIn(box, ink.soft, 0.24f, 0.62f, 2.6f); dotIn(box, ink.soft, 0.78f, 0.58f, 2.6f)
             }
             SearchLayout.Flat -> for (i in 0 until 4) { inBox(box, ink.soft, 0.14f, 0.3f + i * 0.16f, 0.72f, 0.09f, 0.4f) }
@@ -330,7 +330,7 @@ object SettingsArtHome {
             }
             RadarBackground.TrueBlack -> drawRoundRect(Color.Black, o, sz, shape)
         }
-        drawRoundRect(ink.soft, o, sz, shape, style = Stroke(dp(1.5f)))
+        drawRoundRect(ink.soft, o, sz, shape, style = Stroke(dp(1.1f)))
         drawRoundRect(Color.White.copy(alpha = 0.55f), Offset(o.x + sz.width * 0.16f, o.y + sz.height * 0.12f), Size(sz.width * 0.68f, sz.height * 0.08f), CornerRadius(dp(3f)))
         for (i in 0 until 3) drawRoundRect(Color.White.copy(alpha = 0.3f), Offset(o.x + sz.width * 0.16f, o.y + sz.height * (0.34f + i * 0.14f)), Size(sz.width * 0.68f, sz.height * 0.07f), CornerRadius(dp(2.5f)))
     }
@@ -352,17 +352,17 @@ object SettingsArtHome {
                 WheelGrouping.Recent -> drawCircle(ink.strong.copy(alpha = 1f - k * 0.11f), dp(3.2f), Offset(ax, ay))
             }
         }
-        drawCircle(ink.faint, r, c, style = Stroke(dp(1f)))
+        drawCircle(ink.faint, r, c, style = Stroke(dp(0.8f)))
         when (g) {
-            WheelGrouping.Letter -> { line(ink.strong, 0.44f, 0.5f, 0.56f, 0.5f, 1.6f) }
-            WheelGrouping.Category -> { dot(ink.soft, 0.5f, 0.5f, 3f, 1.4f) }
-            WheelGrouping.Recent -> { line(ink.strong, 0.5f, 0.5f, 0.5f, 0.38f, 1.6f); line(ink.strong, 0.5f, 0.5f, 0.58f, 0.54f, 1.6f) }
+            WheelGrouping.Letter -> { line(ink.strong, 0.44f, 0.5f, 0.56f, 0.5f, 1.2f) }
+            WheelGrouping.Category -> { dot(ink.soft, 0.5f, 0.5f, 3f, 1.0f) }
+            WheelGrouping.Recent -> { line(ink.strong, 0.5f, 0.5f, 0.5f, 0.38f, 1.2f); line(ink.strong, 0.5f, 0.5f, 0.58f, 0.54f, 1.2f) }
         }
     }
 
     private fun pageModeArt(m: PageMode): VisualArt = { ink ->
         when (m) {
-            PageMode.Multiple -> { rect(ink.faint, 0.2f, 0.2f, 0.34f, 0.6f, 0.12f, stroke = 1.2f); rect(ink.soft, 0.33f, 0.16f, 0.34f, 0.6f, 0.12f, stroke = 1.4f); rect(ink.strong, 0.46f, 0.2f, 0.34f, 0.6f, 0.12f) }
+            PageMode.Multiple -> { rect(ink.faint, 0.2f, 0.2f, 0.34f, 0.6f, 0.12f, stroke = 1.0f); rect(ink.soft, 0.33f, 0.16f, 0.34f, 0.6f, 0.12f, stroke = 1.0f); rect(ink.strong, 0.46f, 0.2f, 0.34f, 0.6f, 0.12f) }
             PageMode.Single -> rect(ink.strong, 0.33f, 0.16f, 0.34f, 0.68f, 0.12f)
         }
     }
@@ -374,7 +374,7 @@ object SettingsArtHome {
         for (i in 0 until n) {
             drawArc(
                 if (i == 0) ink.strong else ink.soft, -90f + i * sweep + gap / 2f, sweep - gap, false,
-                Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(dp(5f)),
+                Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(dp(3.8f)),
             )
         }
         drawCircle(ink.faint, r * 0.42f, c)

@@ -43,7 +43,7 @@ object SettingsArtApp {
             LaunchpadTheme.Light -> panel(LpLightBg, o.x + dp(1f), sz.width - dp(2f), Color(0x331B1E29))
             LaunchpadTheme.System -> { panel(LpDarkBg, o.x + dp(1f), half - dp(1f), Color(0x55FFFFFF)); panel(LpLightBg, o.x + half, half - dp(1f), Color(0x331B1E29)) }
         }
-        drawRoundRect(ink.soft, o, sz, androidx.compose.ui.geometry.CornerRadius(dp(5f)), style = Stroke(dp(1.5f)))
+        drawRoundRect(ink.soft, o, sz, androidx.compose.ui.geometry.CornerRadius(dp(5f)), style = Stroke(dp(1.1f)))
     }
 
     private fun widgetsSlotArt(s: WidgetsSlot): VisualArt = { ink ->
@@ -65,10 +65,10 @@ object SettingsArtApp {
         } else when (c.view) {
             HubView.All -> for (i in 0 until 4) inBox(box, ink.soft, 0.14f, 0.14f + i * 0.2f, 0.72f, 0.12f, 0.3f)
             HubView.Unread -> for (i in 0 until 4) { inBox(box, if (i < 2) ink.strong else ink.faint, 0.14f, 0.14f + i * 0.2f, 0.72f, 0.12f, 0.3f); if (i < 2) dotIn(box, ink.accent, 0.22f, 0.2f + i * 0.2f, 2f) }
-            HubView.Read -> for (i in 0 until 4) { inBox(box, ink.faint, 0.14f, 0.14f + i * 0.2f, 0.72f, 0.12f, 0.3f); line(ink.soft, 0.4f, 0.2f + i * 0.2f, 0.6f, 0.2f + i * 0.2f, 1.2f) }
+            HubView.Read -> for (i in 0 until 4) { inBox(box, ink.faint, 0.14f, 0.14f + i * 0.2f, 0.72f, 0.12f, 0.3f); line(ink.soft, 0.4f, 0.2f + i * 0.2f, 0.6f, 0.2f + i * 0.2f, 1.0f) }
             HubView.Files -> for (i in 0 until 2) for (j in 0 until 2) { inBox(box, ink.soft, 0.16f + j * 0.38f, 0.18f + i * 0.38f, 0.3f, 0.3f, 0.15f); inBox(box, ink.faint, 0.2f + j * 0.38f, 0.24f + i * 0.38f, 0.22f, 0.04f, 0.5f) }
             HubView.Timeline -> {
-                line(ink.soft, 0.3f, 0.12f, 0.3f, 0.88f, 1.5f)
+                line(ink.soft, 0.3f, 0.12f, 0.3f, 0.88f, 1.1f)
                 for (i in 0 until 4) { dotIn(box, ink.strong, 0.3f, 0.2f + i * 0.2f, 2.2f); inBox(box, ink.faint, 0.42f, 0.17f + i * 0.2f, 0.42f, 0.07f, 0.5f) }
             }
             HubView.Widgets -> { inBox(box, ink.soft, 0.14f, 0.14f, 0.72f, 0.32f, 0.15f); inBox(box, ink.strong, 0.14f, 0.54f, 0.34f, 0.3f, 0.15f); inBox(box, ink.soft, 0.52f, 0.54f, 0.34f, 0.3f, 0.15f) }
@@ -84,7 +84,7 @@ object SettingsArtApp {
             val hh = 0.22f + i * 0.18f
             rect(if (i < n) ink.strong else ink.faint, 0.24f + i * 0.2f, 0.78f - hh, 0.12f, hh, 0.3f)
         }
-        if (n == 0) line(ink.soft, 0.2f, 0.8f, 0.8f, 0.2f, 1.6f)
+        if (n == 0) line(ink.soft, 0.2f, 0.8f, 0.8f, 0.2f, 1.1f)
     }
 
     /** Wave 57 (CFG-44): page [i] of [count]: a phone with the page number and the row of page dots, this page's dot picked out. */

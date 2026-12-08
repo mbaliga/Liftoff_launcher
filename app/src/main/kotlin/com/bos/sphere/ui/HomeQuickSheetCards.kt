@@ -109,7 +109,7 @@ private fun DrawScope.px(dp: Float) = dp * density
 private fun DrawScope.phone(s: Size): Pair<Offset, Size> {
     val h = s.height * 0.86f; val w = h * 0.55f
     val o = Offset((s.width - w) / 2f, (s.height - h) / 2f)
-    drawRoundRect(QuickCards.InkSoft, o, Size(w, h), CornerRadius(px(5f)), style = Stroke(px(1.5f)))
+    drawRoundRect(QuickCards.InkSoft, o, Size(w, h), CornerRadius(px(5f)), style = Stroke(px(1.1f)))
     return o to Size(w, h)
 }
 
@@ -134,7 +134,7 @@ internal fun alignArt(top: Boolean): DrawScope.(Size) -> Unit = { s ->
     // the empty side is drawn as a faint dashed band so the contrast reads at a glance
     val (o, sz) = box
     val y = if (top) o.y + sz.height - px(8f) else o.y + px(8f)
-    drawLine(QuickCards.InkFaint, Offset(o.x + sz.width * 0.2f, y), Offset(o.x + sz.width * 0.8f, y), px(1.5f))
+    drawLine(QuickCards.InkFaint, Offset(o.x + sz.width * 0.2f, y), Offset(o.x + sz.width * 0.8f, y), px(1.1f))
 }
 
 internal fun makeHomeArt(): DrawScope.(Size) -> Unit = { s ->
@@ -142,7 +142,7 @@ internal fun makeHomeArt(): DrawScope.(Size) -> Unit = { s ->
     val house = Path().apply {
         moveTo(cx - half, base); lineTo(cx - half, s.height * 0.46f); lineTo(cx, roofY); lineTo(cx + half, s.height * 0.46f); lineTo(cx + half, base); close()
     }
-    drawPath(house, Color.White, style = Stroke(px(2f), join = androidx.compose.ui.graphics.StrokeJoin.Round))
+    drawPath(house, Color.White, style = Stroke(px(1.4f), join = androidx.compose.ui.graphics.StrokeJoin.Round))
     drawRoundRect(Color.White, Offset(cx - half * 0.28f, base - half * 0.7f), Size(half * 0.56f, half * 0.7f), CornerRadius(px(2f)))
 }
 
@@ -152,35 +152,35 @@ internal fun transitionArt(t: PageTransition): DrawScope.(Size) -> Unit = { s ->
     val rr = CornerRadius(px(4f))
     when (t) {
         PageTransition.Slide -> {
-            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 1.05f, cy), Size(cw, ch), rr, style = Stroke(px(1.5f)))
+            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 1.05f, cy), Size(cw, ch), rr, style = Stroke(px(1.1f)))
             drawRoundRect(Color.White, Offset(cx + cw * 0.05f, cy), Size(cw, ch), rr)
-            drawLine(Color.White, Offset(cx - cw * 0.6f, s.height * 0.5f), Offset(cx - cw * 0.05f, s.height * 0.5f), px(1.5f))
+            drawLine(Color.White, Offset(cx - cw * 0.6f, s.height * 0.5f), Offset(cx - cw * 0.05f, s.height * 0.5f), px(1.1f))
         }
         PageTransition.Fade -> {
-            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.85f, cy), Size(cw, ch), rr, style = Stroke(px(1.5f)))
+            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.85f, cy), Size(cw, ch), rr, style = Stroke(px(1.1f)))
             drawRoundRect(Color.White.copy(alpha = 0.45f), Offset(cx - cw * 0.15f, cy), Size(cw, ch), rr)
         }
         PageTransition.Zoom -> {
-            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.95f, cy), Size(cw * 1.9f, ch), rr, style = Stroke(px(1.5f)))
+            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.95f, cy), Size(cw * 1.9f, ch), rr, style = Stroke(px(1.1f)))
             drawRoundRect(Color.White, Offset(cx - cw * 0.45f, cy + ch * 0.25f), Size(cw * 0.9f, ch * 0.5f), CornerRadius(px(3f)))
         }
         PageTransition.Cube -> {
             val x0 = cx - cw * 1.0f; val x1 = cx; val x2 = cx + cw * 0.8f
             val front = Path().apply { moveTo(x0, cy + ch * 0.05f); lineTo(x1, cy); lineTo(x1, cy + ch); lineTo(x0, cy + ch * 0.95f); close() }
             val side = Path().apply { moveTo(x1, cy); lineTo(x2, cy + ch * 0.1f); lineTo(x2, cy + ch * 0.9f); lineTo(x1, cy + ch); close() }
-            drawPath(front, QuickCards.InkSoft, style = Stroke(px(1.5f), join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            drawPath(front, QuickCards.InkSoft, style = Stroke(px(1.1f), join = androidx.compose.ui.graphics.StrokeJoin.Round))
             drawPath(side, Color.White)
         }
         PageTransition.Flip -> {
-            drawRoundRect(QuickCards.InkFaint, Offset(cx - cw * 0.5f, cy), Size(cw, ch), rr, style = Stroke(px(1f)))
+            drawRoundRect(QuickCards.InkFaint, Offset(cx - cw * 0.5f, cy), Size(cw, ch), rr, style = Stroke(px(0.8f)))
             val half = Path().apply { moveTo(cx - px(1f), cy - px(1f)); lineTo(cx - cw * 0.5f, cy + ch * 0.1f); lineTo(cx - cw * 0.5f, cy + ch * 0.9f); lineTo(cx - px(1f), cy + ch + px(1f)); close() }
             val half2 = Path().apply { moveTo(cx + px(1f), cy + ch * 0.12f); lineTo(cx + cw * 0.5f, cy); lineTo(cx + cw * 0.5f, cy + ch); lineTo(cx + px(1f), cy + ch * 0.88f); close() }
             drawPath(half, QuickCards.InkSoft); drawPath(half2, Color.White)
         }
         PageTransition.Stack -> {
             val off = px(5f)
-            drawRoundRect(QuickCards.InkFaint, Offset(cx - cw * 0.5f + 2 * off, cy - 2 * off + px(4f)), Size(cw, ch), rr, style = Stroke(px(1.5f)))
-            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.5f + off, cy - off + px(4f)), Size(cw, ch), rr, style = Stroke(px(1.5f)))
+            drawRoundRect(QuickCards.InkFaint, Offset(cx - cw * 0.5f + 2 * off, cy - 2 * off + px(4f)), Size(cw, ch), rr, style = Stroke(px(1.1f)))
+            drawRoundRect(QuickCards.InkSoft, Offset(cx - cw * 0.5f + off, cy - off + px(4f)), Size(cw, ch), rr, style = Stroke(px(1.1f)))
             drawRoundRect(Color.White, Offset(cx - cw * 0.5f, cy + px(4f)), Size(cw, ch), rr)
         }
     }

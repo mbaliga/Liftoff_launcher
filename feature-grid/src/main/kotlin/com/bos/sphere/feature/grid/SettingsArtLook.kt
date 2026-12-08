@@ -63,19 +63,19 @@ object SettingsArtLook {
             }
             ClockStyle.AnalogClassic -> {
                 val c = Offset(cx, h / 2f); val r = h * 0.4f
-                drawCircle(ink.soft, r, c, style = Stroke(dp(1.5f)))
+                drawCircle(ink.soft, r, c, style = Stroke(dp(1.1f)))
                 for (k in 0 until 12) {
                     val a = (PI / 6 * k).toFloat(); val l = if (k % 3 == 0) 0.18f else 0.1f
-                    drawLine(ink.soft, Offset(c.x + r * 0.82f * sin(a), c.y - r * 0.82f * cos(a)), Offset(c.x + r * (0.82f + l * 0.9f) * sin(a), c.y - r * (0.82f + l * 0.9f) * cos(a)), dp(1.2f))
+                    drawLine(ink.soft, Offset(c.x + r * 0.82f * sin(a), c.y - r * 0.82f * cos(a)), Offset(c.x + r * (0.82f + l * 0.9f) * sin(a), c.y - r * (0.82f + l * 0.9f) * cos(a)), dp(1.0f))
                 }
-                drawLine(ink.strong, c, Offset(c.x + r * 0.45f * sin(2.4f), c.y - r * 0.45f * cos(2.4f)), dp(2.2f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-                drawLine(ink.strong, c, Offset(c.x + r * 0.7f * sin(0.3f), c.y - r * 0.7f * cos(0.3f)), dp(1.6f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(ink.strong, c, Offset(c.x + r * 0.45f * sin(2.4f), c.y - r * 0.45f * cos(2.4f)), dp(1.5f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(ink.strong, c, Offset(c.x + r * 0.7f * sin(0.3f), c.y - r * 0.7f * cos(0.3f)), dp(1.1f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
                 drawCircle(ink.strong, dp(2f), c)
             }
             ClockStyle.AnalogMinimal -> {
                 val c = Offset(cx, h / 2f); val r = h * 0.4f
-                drawLine(ink.strong, c, Offset(c.x + r * 0.5f * sin(2.4f), c.y - r * 0.5f * cos(2.4f)), dp(3f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-                drawLine(ink.soft, c, Offset(c.x + r * 0.85f * sin(0.3f), c.y - r * 0.85f * cos(0.3f)), dp(2f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(ink.strong, c, Offset(c.x + r * 0.5f * sin(2.4f), c.y - r * 0.5f * cos(2.4f)), dp(2.2f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(ink.soft, c, Offset(c.x + r * 0.85f * sin(0.3f), c.y - r * 0.85f * cos(0.3f)), dp(1.4f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
                 drawCircle(ink.strong, dp(2.4f), c)
             }
             ClockStyle.Word -> {
@@ -88,8 +88,8 @@ object SettingsArtLook {
             }
             ClockStyle.Off -> {
                 val c = Offset(cx, h / 2f); val r = h * 0.3f
-                drawCircle(ink.faint, r, c, style = Stroke(dp(1.5f)))
-                drawLine(ink.soft, Offset(c.x - r * 0.7f, c.y + r * 0.7f), Offset(c.x + r * 0.7f, c.y - r * 0.7f), dp(1.8f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawCircle(ink.faint, r, c, style = Stroke(dp(1.1f)))
+                drawLine(ink.soft, Offset(c.x - r * 0.7f, c.y + r * 0.7f), Offset(c.x + r * 0.7f, c.y - r * 0.7f), dp(1.3f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
             }
         }
     }
@@ -103,14 +103,14 @@ object SettingsArtLook {
         digit(3, x0 + dw * 3.6f, y, dw, dh, th, ink.strong); digit(0, x0 + dw * 5.1f, y, dw, dh, th, ink.strong)
         when (f) {
             ClockFormat.Hour12 -> rect(ink.soft, 0.6f, 0.72f, 0.22f, 0.14f, 0.5f) // the AM or PM mark
-            ClockFormat.Hour24 -> line(ink.faint, 0.18f, 0.79f, 0.82f, 0.79f, 1.2f)
-            ClockFormat.System -> { rect(ink.faint, 0.2f, 0.72f, 0.18f, 0.14f, 0.5f, stroke = 1f); rect(ink.soft, 0.6f, 0.72f, 0.22f, 0.14f, 0.5f) } // wave 58: either form, as the device says
+            ClockFormat.Hour24 -> line(ink.faint, 0.18f, 0.79f, 0.82f, 0.79f, 1.0f)
+            ClockFormat.System -> { rect(ink.faint, 0.2f, 0.72f, 0.18f, 0.14f, 0.5f, stroke = 0.8f); rect(ink.soft, 0.6f, 0.72f, 0.22f, 0.14f, 0.5f) } // wave 58: either form, as the device says
         }
     }
 
     private fun clockSizeArt(s: ClockSize): VisualArt = { ink ->
         val w = size.width; val h = size.height
-        rect(ink.faint, 0.12f, 0.1f, 0.76f, 0.8f, 0.1f, stroke = 1f)
+        rect(ink.faint, 0.12f, 0.1f, 0.76f, 0.8f, 0.1f, stroke = 0.8f)
         val f = s.factor
         val dh = h * 0.56f * f; val dw = dh * 0.5f; val gap = dw * 0.4f
         val x = (w - (2 * dw + gap)) / 2f
@@ -194,7 +194,7 @@ object SettingsArtLook {
             }
             SettingsBackdrop.Black -> drawRoundRect(Color.Black, o, sz, r)
         }
-        drawRoundRect(ink.soft, o, sz, r, style = Stroke(dp(1.5f)))
+        drawRoundRect(ink.soft, o, sz, r, style = Stroke(dp(1.1f)))
         for (i in 0 until 3) drawRoundRect(Color.White.copy(alpha = 0.25f), Offset(o.x + sz.width * 0.14f, o.y + sz.height * (0.2f + i * 0.2f)), Size(sz.width * 0.72f, sz.height * 0.12f), CornerRadius(dp(3f)))
     }
 
@@ -209,7 +209,7 @@ object SettingsArtLook {
         val (o, sz) = box
         fun dotsAlong(xs: List<Pair<Float, Float>>) { for ((i, p) in xs.withIndex()) dotIn(box, Healthy.copy(alpha = 0.4f + 0.6f * ((i % 4) / 3f)), p.first, p.second, 1.2f + 1.0f * ((i % 4) / 3f)) }
         when (e) {
-            CalmStyle.None -> { appGridIn(box, ink.faint, 2, 3); lineIn(box, ink.strong, 0.3f, 0.35f, 0.7f, 0.65f, 2f); lineIn(box, ink.strong, 0.7f, 0.35f, 0.3f, 0.65f, 2f) }
+            CalmStyle.None -> { appGridIn(box, ink.faint, 2, 3); lineIn(box, ink.strong, 0.3f, 0.35f, 0.7f, 0.65f, 1.4f); lineIn(box, ink.strong, 0.7f, 0.35f, 0.3f, 0.65f, 1.4f) }
             CalmStyle.Regular -> {
                 appGridIn(box, ink.faint, 2, 3, top = 0.3f)
                 // signal bars and a small battery, as drawn at the top of the home
@@ -217,7 +217,7 @@ object SettingsArtLook {
                     val bh = sz.height * (0.025f + i * 0.012f)
                     drawRoundRect(if (i < 3) ink.strong else ink.faint, Offset(o.x + sz.width * (0.2f + i * 0.07f), o.y + sz.height * 0.17f - bh), Size(sz.width * 0.05f, bh), CornerRadius(dp(0.8f)))
                 }
-                drawRoundRect(ink.strong, Offset(o.x + sz.width * 0.56f, o.y + sz.height * 0.115f), Size(sz.width * 0.24f, sz.height * 0.07f), CornerRadius(dp(1.5f)), style = Stroke(dp(1.1f)))
+                drawRoundRect(ink.strong, Offset(o.x + sz.width * 0.56f, o.y + sz.height * 0.115f), Size(sz.width * 0.24f, sz.height * 0.07f), CornerRadius(dp(1.5f)), style = Stroke(dp(0.8f)))
                 drawRoundRect(Healthy, Offset(o.x + sz.width * 0.595f, o.y + sz.height * 0.13f), Size(sz.width * 0.12f, sz.height * 0.04f), CornerRadius(dp(0.8f)))
             }
             CalmStyle.EdgeDots -> {
@@ -232,19 +232,19 @@ object SettingsArtLook {
                 // start angle of the quarter that points into the screen: top-left 0, top-right 90, bottom-right 180, bottom-left 270
                 for ((cx, cy, start) in listOf(Triple(0f, 0f, 0f), Triple(1f, 0f, 90f), Triple(1f, 1f, 180f), Triple(0f, 1f, 270f))) {
                     val c = Offset(o.x + sz.width * cx, o.y + sz.height * cy)
-                    for (k in 1..3) { val r = sz.width * 0.11f * k; drawArc(Healthy.copy(alpha = 0.8f - k * 0.22f), start, 90f, false, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(dp(1.3f))) }
+                    for (k in 1..3) { val r = sz.width * 0.11f * k; drawArc(Healthy.copy(alpha = 0.8f - k * 0.22f), start, 90f, false, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(dp(1.0f))) }
                     drawCircle(Healthy, dp(1.6f), c)
                 }
             }
             CalmStyle.BottomGlow -> {
                 appGridIn(box, ink.faint, 2, 3)
                 drawRect(Brush.verticalGradient(listOf(Color.Transparent, Healthy.copy(alpha = 0.55f)), startY = o.y + sz.height * 0.8f, endY = o.y + sz.height), Offset(o.x, o.y + sz.height * 0.8f), Size(sz.width, sz.height * 0.2f))
-                drawLine(Healthy, Offset(o.x + sz.width * 0.1f, o.y + sz.height - dp(1.2f)), Offset(o.x + sz.width * 0.9f, o.y + sz.height - dp(1.2f)), dp(1.6f))
+                drawLine(Healthy, Offset(o.x + sz.width * 0.1f, o.y + sz.height - dp(1.2f)), Offset(o.x + sz.width * 0.9f, o.y + sz.height - dp(1.2f)), dp(1.1f))
             }
             CalmStyle.Beam -> {
                 appGridIn(box, ink.faint, 2, 3)
-                lineIn(box, ink.faint, 0.93f, 0.12f, 0.93f, 0.88f, 1.4f)
-                lineIn(box, Healthy, 0.93f, 0.4f, 0.93f, 0.88f, 2.2f)
+                lineIn(box, ink.faint, 0.93f, 0.12f, 0.93f, 0.88f, 1.0f)
+                lineIn(box, Healthy, 0.93f, 0.4f, 0.93f, 0.88f, 1.5f)
                 drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Healthy.copy(alpha = 0.4f)), startX = o.x + sz.width * 0.8f, endX = o.x + sz.width * 0.93f), Offset(o.x + sz.width * 0.8f, o.y + sz.height * 0.4f), Size(sz.width * 0.13f, sz.height * 0.48f))
             }
         }
@@ -254,7 +254,7 @@ object SettingsArtLook {
         when (m) {
             IndicatorMetric.Signal -> for (i in 0 until 4) rect(if (i < 3) ink.strong else ink.faint, 0.26f + i * 0.14f, 0.7f - i * 0.15f, 0.09f, 0.15f * (i + 1) + 0.02f, 0.3f)
             IndicatorMetric.Battery -> {
-                rect(ink.soft, 0.2f, 0.34f, 0.54f, 0.34f, 0.2f, stroke = 1.6f)
+                rect(ink.soft, 0.2f, 0.34f, 0.54f, 0.34f, 0.2f, stroke = 1.1f)
                 rect(ink.soft, 0.76f, 0.44f, 0.06f, 0.14f, 0.3f)
                 rect(Healthy, 0.24f, 0.4f, 0.32f, 0.22f, 0.15f)
             }
@@ -266,9 +266,9 @@ object SettingsArtLook {
     /** A neutral magnifier. The engines are told apart by their name under the card: no logo of any search engine is drawn. */
     private fun webEngineArt(@Suppress("UNUSED_PARAMETER") e: WebEngine): VisualArt = { ink ->
         val c = Offset(size.width * 0.46f, size.height * 0.46f); val r = size.height * 0.2f
-        drawCircle(ink.strong, r, c, style = Stroke(dp(2.4f)))
-        drawLine(ink.strong, Offset(c.x + r * 0.72f, c.y + r * 0.72f), Offset(c.x + r * 1.75f, c.y + r * 1.75f), dp(3f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
-        drawArc(ink.soft, 200f, 70f, false, Offset(c.x - r * 0.62f, c.y - r * 0.62f), Size(r * 1.24f, r * 1.24f), style = Stroke(dp(1.4f)))
+        drawCircle(ink.strong, r, c, style = Stroke(dp(1.7f)))
+        drawLine(ink.strong, Offset(c.x + r * 0.72f, c.y + r * 0.72f), Offset(c.x + r * 1.75f, c.y + r * 1.75f), dp(2.2f), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+        drawArc(ink.soft, 200f, 70f, false, Offset(c.x - r * 0.62f, c.y - r * 0.62f), Size(r * 1.24f, r * 1.24f), style = Stroke(dp(1.0f)))
     }
 
     private fun wallpaperKindArt(k: WallpaperKind): VisualArt = { ink ->
@@ -280,14 +280,14 @@ object SettingsArtLook {
             WallpaperKind.Live -> {
                 drawRoundRect(Color(0xFF0B1220), o, sz, r)
                 val c = Offset(o.x + sz.width / 2f, o.y + sz.height * 0.55f)
-                for (i in 1..3) drawCircle(Color(0xFF42E8FF).copy(alpha = 0.7f - i * 0.15f), sz.width * 0.17f * i, c, style = Stroke(dp(1.2f)))
+                for (i in 1..3) drawCircle(Color(0xFF42E8FF).copy(alpha = 0.7f - i * 0.15f), sz.width * 0.17f * i, c, style = Stroke(dp(1.0f)))
                 drawCircle(Color(0xFF42E8FF), dp(2.4f), c)
             }
             WallpaperKind.System -> {
                 drawRoundRect(Color(0xFF202028), o, sz, r)
                 val c = Offset(o.x + sz.width / 2f, o.y + sz.height / 2f)
-                for (i in 0 until 8) { val a = (PI / 4 * i).toFloat(); drawLine(Color.White.copy(alpha = 0.8f), Offset(c.x + dp(6f) * cos(a), c.y + dp(6f) * sin(a)), Offset(c.x + dp(9f) * cos(a), c.y + dp(9f) * sin(a)), dp(2f)) }
-                drawCircle(Color.White.copy(alpha = 0.8f), dp(6f), c, style = Stroke(dp(1.8f)))
+                for (i in 0 until 8) { val a = (PI / 4 * i).toFloat(); drawLine(Color.White.copy(alpha = 0.8f), Offset(c.x + dp(6f) * cos(a), c.y + dp(6f) * sin(a)), Offset(c.x + dp(9f) * cos(a), c.y + dp(9f) * sin(a)), dp(1.4f)) }
+                drawCircle(Color.White.copy(alpha = 0.8f), dp(6f), c, style = Stroke(dp(1.3f)))
             }
             WallpaperKind.Picture -> {
                 drawRoundRect(Color(0xFF3A5E8C), o, sz, r)
@@ -299,7 +299,7 @@ object SettingsArtLook {
                 drawCircle(Color(0xFFFFE08A), dp(4f), Offset(o.x + sz.width * 0.74f, o.y + sz.height * 0.22f))
             }
         }
-        drawRoundRect(ink.soft, o, sz, r, style = Stroke(dp(1.5f)))
+        drawRoundRect(ink.soft, o, sz, r, style = Stroke(dp(1.1f)))
     }
 
     private fun radarIntensityArt(i: RadarIntensity): VisualArt = { ink ->
@@ -310,7 +310,7 @@ object SettingsArtLook {
                 val x = size.width * (0.12f + 0.76f * s / 24f); val y = size.height * (0.28f + row * 0.22f) + size.height * amp * sin(s * 0.7f + row)
                 if (s == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
-            drawPath(p, if (row == 1) ink.strong else ink.soft, style = Stroke(dp(1.6f), join = StrokeJoin.Round))
+            drawPath(p, if (row == 1) ink.strong else ink.soft, style = Stroke(dp(1.1f), join = StrokeJoin.Round))
         }
     }
 

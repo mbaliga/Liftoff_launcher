@@ -128,7 +128,7 @@ private fun DrawScope.px(dp: Float) = dp * density
 private fun DrawScope.phone(s: Size, ink: Color): Pair<Offset, Size> {
     val w = px(30f); val h = px(52f)
     val o = Offset((s.width - w) / 2f, (s.height - h) / 2f)
-    drawRoundRect(ink.copy(alpha = 0.55f), o, Size(w, h), CornerRadius(px(6f)), style = androidx.compose.ui.graphics.drawscope.Stroke(px(1.5f)))
+    drawRoundRect(ink.copy(alpha = 0.55f), o, Size(w, h), CornerRadius(px(6f)), style = androidx.compose.ui.graphics.drawscope.Stroke(px(1.1f)))
     return o to Size(w, h)
 }
 
