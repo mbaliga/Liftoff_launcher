@@ -61,7 +61,20 @@ class SphereState(
     rows: Int = 1,
     params: SphereParams = SphereParams(),
 ) {
-    var itemCount: Int by mutableStateOf(itemCount)
+    private var itemCountBacking: Int by mutableStateOf(itemCount)
+
+    /**
+     * Backed so that shrinking the catalog (e.g. an app is uninstalled while scrolled toward the
+     * end) reclamps [position] immediately. Otherwise [position] is left stale beyond the new
+     * [maxPosition] and every tile's offset-from-focus ([transformFor]'s `ao`) blows past the
+     * on-surface cutoff, leaving the coverflow blank until the user drags it back into range.
+     */
+    var itemCount: Int
+        get() = itemCountBacking
+        set(value) {
+            itemCountBacking = value
+            position = position.coerceIn(minPosition, maxPosition)
+        }
     var rows: Int by mutableStateOf(rows.coerceIn(1, 2))
     var params: SphereParams by mutableStateOf(params)
 
