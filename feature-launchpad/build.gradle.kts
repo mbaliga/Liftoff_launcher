@@ -8,16 +8,20 @@ plugins {
 // resolve only the newest and the other SDK's jar would be missing offline.
 val robolectricRuntime14: Configuration by configurations.creating { isTransitive = false }
 val robolectricRuntime15: Configuration by configurations.creating { isTransitive = false }
+// W89 (compileSdk/targetSdk 36): a test with no @Config(sdk=...) pin now defaults to the manifest's targetSdkVersion
+// (36 = Android 16/"Baklava"), so Robolectric needs this shadow jar offline too, same as 14 and 15 above.
+val robolectricRuntime16: Configuration by configurations.creating { isTransitive = false }
 val robolectricJarDir = layout.buildDirectory.dir("robolectric-jars")
 val robolectricJars = tasks.register<Copy>("robolectricJars") {
     from(robolectricRuntime14)
     from(robolectricRuntime15)
+    from(robolectricRuntime16)
     into(robolectricJarDir)
 }
 
 android {
     namespace = "com.bos.sphere.feature.launchpad"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31
@@ -63,9 +67,10 @@ dependencies {
     testImplementation(libs.junit)
     // JVM screenshot smoke tests (Robolectric native graphics) — see ScreenshotTest.
     testImplementation(libs.robolectric)
-    // The SDK the tests run on (34) and the one Robolectric loads the app package with (targetSdk 35).
+    // The SDK the tests run on (34) and the one Robolectric loads the app package with (targetSdk 36).
     robolectricRuntime14("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-    robolectricRuntime15("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    robolectricRuntime15("org.robolectric:android-all-instrumented:15-robolectric-14663667-2-i7")
+    robolectricRuntime16("org.robolectric:android-all-instrumented:16-robolectric-13921718-2-i7")
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

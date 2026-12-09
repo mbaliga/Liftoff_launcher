@@ -12,7 +12,7 @@ val robolectricJars = tasks.register<Copy>("robolectricJars") {
 
 android {
     namespace = "com.bos.sphere.core.quality"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31
@@ -40,5 +40,5 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-14663667-2-i7")
 }
