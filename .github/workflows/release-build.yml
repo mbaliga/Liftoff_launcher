@@ -1,0 +1,59 @@
+# Builds the release APK and AAB, signed with the real upload key from the LIFTOFF_UPLOAD_KEYSTORE_*
+# repo secrets (Settings > Secrets and variables > Actions), and uploads both as workflow artifacts.
+# Runs only when started by hand (Actions > "Build signed release" > Run workflow) - never on push.
+# A local/offline build has none of these secrets and keeps signing with the debug key instead
+# (app/build.gradle.kts); that build installs fine but is not upload-able to the Play Store.
+name: Build signed release
+
+on:
+  workflow_dispatch:
+    inputs:
+      applicationId:
+        description: "Override applicationId (-Pliftoff.applicationId=<id>); leave blank for the default (com.bos.sphere)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Decode the upload keystore
+        run: |
+          echo "${{ secrets.LIFTOFF_UPLOAD_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Build release APK and AAB
+        env:
+          LIFTOFF_UPLOAD_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          LIFTOFF_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.LIFTOFF_UPLOAD_KEYSTORE_PASSWORD }}
+          LIFTOFF_UPLOAD_KEY_ALIAS: ${{ secrets.LIFTOFF_UPLOAD_KEY_ALIAS }}
+          LIFTOFF_UPLOAD_KEY_PASSWORD: ${{ secrets.LIFTOFF_UPLOAD_KEY_PASSWORD }}
+        run: |
+          APP_ID_ARG=""
+          if [ -n "${{ inputs.applicationId }}" ]; then
+            APP_ID_ARG="-Pliftoff.applicationId=${{ inputs.applicationId }}"
+          fi
+          ./gradlew :app:assembleRelease :app:bundleRelease $APP_ID_ARG
+
+      - name: Remove the decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liftoff-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liftoff-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab

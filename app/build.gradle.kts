@@ -28,6 +28,11 @@ val robolectricJars = tasks.register<Copy>("robolectricJars") {
     into(robolectricJarDir)
 }
 
+// Real release signing, set up only inside CI (see .github/workflows/release-build.yml) from the
+// LIFTOFF_UPLOAD_KEYSTORE_* repo secrets; a local/offline build has none of these env vars and keeps
+// falling back to the debug key below, same as before.
+val releaseKeystorePath: String? = System.getenv("LIFTOFF_UPLOAD_KEYSTORE_PATH")
+
 android {
     namespace = "com.bos.sphere"
     compileSdk = 35
@@ -45,6 +50,17 @@ android {
         buildConfigField("String", "GIT_DATE", "\"$gitDate\"")
     }
 
+    if (releaseKeystorePath != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = System.getenv("LIFTOFF_UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("LIFTOFF_UPLOAD_KEY_ALIAS")
+                keyPassword = System.getenv("LIFTOFF_UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // CFG-17: the Lab (spikes) category is always listed in debug builds.
@@ -53,10 +69,13 @@ android {
         release {
             // CFG-17: alpha default is visible so spikes can run on the release APK; -Pliftoff.lab=false hides it (docs/decisions/CFG-17.md).
             buildConfigField("boolean", "LAB_VISIBLE", labVisibleRelease.toString())
-            // Optimised (R8) build for daily use; signed with the debug key so it installs without a keystore.
+            // Optimised (R8) build for daily use. Signed with the real upload key when CI supplies one
+            // (LIFTOFF_UPLOAD_KEYSTORE_* secrets, see .github/workflows/release-build.yml); otherwise falls
+            // back to the debug key so a local/offline build still installs without a keystore (not
+            // upload-able to the Play Store as-is).
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystorePath != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
