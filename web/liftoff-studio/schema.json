@@ -195,6 +195,21 @@
       "showWhen": {"key": "showMusic", "in": ["true"]}
     },
     {
+      "key": "edgePeekStyle",
+      "label": "Edge style",
+      "tab": "home",
+      "group": "Glance",
+      "row": "Home/Edge style",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "Notch", "label": "Notch"},
+        {"id": "Peek", "label": "Peek"}
+      ],
+      "default": "Notch",
+      "scene": "glance"
+    },
+    {
       "key": "glanceControlsSec",
       "label": "Music controls stay",
       "tab": "home",

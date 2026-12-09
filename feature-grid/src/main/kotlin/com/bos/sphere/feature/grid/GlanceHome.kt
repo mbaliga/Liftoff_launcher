@@ -434,6 +434,9 @@ internal fun NowPlayingLine(media: MediaInfo, tint: Color, marquee: Boolean, onA
 internal fun ControlsNotch(
     visible: Boolean, reduced: Boolean, media: MediaInfo, areaWidthDp: Float, cutoutTop: Dp, modifier: Modifier,
     onFingerDown: () -> Unit, onFingerUp: () -> Unit, onPrevious: () -> Unit, onPlayPause: () -> Unit, onNext: () -> Unit,
+    /** Wave 88 (edgePeekStyle): Notch (default) draws the organic bulge; Peek draws a flat panel flush with the top
+     *  edge, as if the screen had shrunk away to reveal it - same fill, same push-down, only the shape differs. */
+    edgePeekStyle: com.bos.sphere.core.data.EdgePeekStyle = com.bos.sphere.core.data.EdgePeekStyle.Notch,
 ) {
     val fingerDown by androidx.compose.runtime.rememberUpdatedState(onFingerDown)
     val fingerUp by androidx.compose.runtime.rememberUpdatedState(onFingerUp)
@@ -472,7 +475,20 @@ internal fun ControlsNotch(
                 // - the curve is one continuous spline traced from the reference design file, reaching exactly h for whatever the cutout
                 // height is on this device, by construction. A fixed shoulder shorter than h left a straight vertical seam in the middle of
                 // the shape - a kink the reference image's single smooth bulge does not have.
-                val path = NotchShape.path(size.width, height.toPx(), GlanceNotch.FLARE_DP.dp.toPx(), GlanceNotch.CORNER_DP.dp.toPx())
+                // W88 (edgePeekStyle, owner Notch vs Peek reference image): Peek swaps the organic bulge for a flat panel flush with the
+                // top edge (no flare/corner taper at all) - same footprint and fill, only its own corners round off at the bottom.
+                val path = if (edgePeekStyle == com.bos.sphere.core.data.EdgePeekStyle.Peek) {
+                    androidx.compose.ui.graphics.Path().apply {
+                        addRoundRect(
+                            androidx.compose.ui.geometry.RoundRect(
+                                androidx.compose.ui.geometry.Rect(0f, 0f, size.width, height.toPx()),
+                                topLeft = androidx.compose.ui.geometry.CornerRadius.Zero, topRight = androidx.compose.ui.geometry.CornerRadius.Zero,
+                                bottomLeft = androidx.compose.ui.geometry.CornerRadius(GlanceNotch.CORNER_DP.dp.toPx()),
+                                bottomRight = androidx.compose.ui.geometry.CornerRadius(GlanceNotch.CORNER_DP.dp.toPx()),
+                            ),
+                        )
+                    }
+                } else NotchShape.path(size.width, height.toPx(), GlanceNotch.FLARE_DP.dp.toPx(), GlanceNotch.CORNER_DP.dp.toPx())
                 drawPath(path, Color.Black)
                 // The one allowed extra: a hairline lighter edge so the black tab still reads on a black surface. W25: it fades out toward the top
                 // edge (zero alpha at y = 0 and along the shoulders' start), so there is no line along the top and the notch melts into the status area.

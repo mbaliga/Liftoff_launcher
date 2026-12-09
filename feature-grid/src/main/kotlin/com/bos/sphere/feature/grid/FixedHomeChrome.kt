@@ -103,6 +103,9 @@ fun FixedHomeChrome(
     /** Wave 55: the regular battery and signal indicators ([RegularIndicators]), drawn under the music line (or in its place when nothing plays); null = not shown. */
     regular: Pair<IndicatorReading, IndicatorReading>? = null,
     low: Long = 0xFFFF4D4D,
+    /** Wave 88 (edgePeekStyle): Notch (default) keeps the controls notch's organic bulge; Peek draws a flat panel
+     *  flush with the top edge instead, as if the screen had shrunk away to reveal it. */
+    edgePeekStyle: com.bos.sphere.core.data.EdgePeekStyle = com.bos.sphere.core.data.EdgePeekStyle.Notch,
 ) {
     val motion = rememberMotionPrefs()
     val reduced = motion.reduced
@@ -154,7 +157,8 @@ fun FixedHomeChrome(
         if (playing && media != null) {
             ControlsNotch(pop.visible, reduced, media, w, cutoutTop, Modifier.align(Alignment.TopCenter),
                 onFingerDown = { pop = pop.fingerDown() }, onFingerUp = { pop = pop.fingerUp(SystemClock.uptimeMillis(), hideMs) },
-                onPrevious = { interact(); onPrevious() }, onPlayPause = { interact(); onPlayPause() }, onNext = { interact(); onNext() })
+                onPrevious = { interact(); onPrevious() }, onPlayPause = { interact(); onPlayPause() }, onNext = { interact(); onNext() },
+                edgePeekStyle = edgePeekStyle)
         }
         corners()
     }

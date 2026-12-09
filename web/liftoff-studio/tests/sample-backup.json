@@ -54,6 +54,7 @@
       "iconPlate": true,
       "fontClock": "space_grotesk",
       "hotCornersOn": true,
+      "edgePeekStyle": "Notch",
       "futureInSettings": 1,
       "contCols": 4,
       "leftPage": "Launchpad",

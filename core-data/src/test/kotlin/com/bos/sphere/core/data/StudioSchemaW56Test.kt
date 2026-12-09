@@ -103,6 +103,7 @@ class StudioSchemaW56Test {
             Fd("homeOrder", "Order", "enum", options = byName<HomeOrder> { it.label }),
             Fd("showMusic", "Music line", "bool"),
             Fd("musicLineWidth", "Music line width", "enum", options = byName<MusicLineWidth> { it.label }, showWhen = "showMusic" to listOf("true")),
+            Fd("edgePeekStyle", "Edge style", "enum", options = byName<EdgePeekStyle> { it.label }),
             Fd("glanceControlsSec", "Music controls stay", "int", min = GlanceControls.MIN_SECONDS.toDouble(), max = GlanceControls.MAX_SECONDS.toDouble(), step = 1.0, unit = "s"),
             Fd("glanceIndicator", "Surface indicator", "bool"),
         )
@@ -330,7 +331,7 @@ class StudioSchemaW56Test {
         "glanceClockDate" to "Home/Show date under the clock", "glanceClockAccent" to "Home/Clock colour", "glanceClockSize" to "Home/Clock size",
         // the clock's place is set by dragging it on the Glance (edit mode); the app keeps it beside the size
         "glanceClockX" to "Home/Clock size", "glanceClockY" to "Home/Clock size", "glanceClockXLand" to "Home/Clock size", "glanceClockYLand" to "Home/Clock size",
-        "showMusic" to "Home/Show music", "musicLineWidth" to "Home/Music line width", "glanceHotspots" to "Corners/Hotspots", "glanceControlsSec" to "Home/Controls hide after (seconds)", "glanceIndicator" to "Home/Surface indicator",
+        "showMusic" to "Home/Show music", "musicLineWidth" to "Home/Music line width", "edgePeekStyle" to "Home/Edge style", "glanceHotspots" to "Corners/Hotspots", "glanceControlsSec" to "Home/Controls hide after (seconds)", "glanceIndicator" to "Home/Surface indicator",
         // HOME > Pages
         "homePages" to "Home/Pages", "homeOrder" to "Home/Order", "contCols" to "Home/Pages", "homePage" to "Home/Pages",
         "clockTileAnalog" to "Pages/Clock tile on this page", "clockTileFormat" to "Pages/Clock tile on this page", "clockTileDate" to "Pages/Clock tile on this page",

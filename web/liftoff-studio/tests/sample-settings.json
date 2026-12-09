@@ -53,6 +53,7 @@
     "iconPlate": true,
     "fontClock": "space_grotesk",
     "hotCornersOn": true,
+    "edgePeekStyle": "Notch",
     "contCols": 4,
     "leftPage": "Launchpad",
     "wpGlanceSolid": 4279637532,

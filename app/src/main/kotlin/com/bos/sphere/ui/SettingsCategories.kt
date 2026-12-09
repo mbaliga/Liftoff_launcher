@@ -937,6 +937,14 @@ internal fun glanceSettings(p: LauncherPrefs, upd: ((LauncherPrefs) -> LauncherP
             .asCards({ com.bos.sphere.feature.grid.SettingsArtHome.musicWidth.art(it) }, "cfg.musicWidth").disabledUnless(p.showMusic, x("Show music is off"))
             .previewTopic(com.bos.sphere.feature.grid.PreviewTopic.Glance, music = true), // the Preview draws the line (a sample title when nothing plays)
     )
+    // Wave 88: Notch (the current bulge that tapers to the edge) or Peek (a flat panel flush with the edge, as if
+    // the screen had shrunk away to reveal it) - one shared setting for both the music controls here and the
+    // Comms unread strip (Side panel > Comms > Unread strip).
+    add(
+        SettingItem.Choice(x("Edge style"), Glyphs.Music, com.bos.sphere.core.data.EdgePeekStyle.entries, p.edgePeekStyle, { x(it.label) }, hint = x("Music controls and unread strip")) { v -> upd { it.copy(edgePeekStyle = v) } }
+            .asCards({ com.bos.sphere.feature.grid.SettingsArtHome.edgePeekStyle.art(it) }, "cfg.edgePeekStyle")
+            .previewTopic(com.bos.sphere.feature.grid.PreviewTopic.Glance, music = true), // live sample of the controls notch/peek panel, same as Music line width
+    )
     add(SettingItem.Stepper(x("Controls hide after (seconds)"), Glyphs.Clock, p.glanceControlsSeconds, com.bos.sphere.core.data.GlanceControls.MIN_SECONDS..com.bos.sphere.core.data.GlanceControls.MAX_SECONDS, null) { v -> upd { it.copy(glanceControlsSeconds = com.bos.sphere.core.data.GlanceControls.clampSeconds(v)) } })
     add(controlsTryItem(p, upd)) // W56: Try it
     add(SettingItem.Toggle(x("Surface indicator"), Glyphs.Dial, p.glanceIndicator, x("Comms, home and panel dots")) { v -> upd { it.copy(glanceIndicator = v) } })

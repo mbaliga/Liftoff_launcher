@@ -115,7 +115,8 @@ class SettingsTabsW57ModelTest {
         // Wave 85 (comicAlert): one new row (comic lines toggle) added to Look's Calm styles section.
         // Wave 86 (semanticSearch): one new row (Semantic search toggle) added to Radar's Sources section.
         // Wave 86 (rightSideKinds): one new row (Choose widget, when Right side is set to a widget) added to Side panel's Right edge section.
-        assertEquals(mapOf("Home" to 80, "Look" to 25, "Apps" to 9, "Radar" to 17, "Side panel" to 21, "System" to 17), counts)
+        // Wave 88 (edgePeekStyle): one new row (Edge style) added to Home's Glance section.
+        assertEquals(mapOf("Home" to 81, "Look" to 25, "Apps" to 9, "Radar" to 17, "Side panel" to 21, "System" to 17), counts)
         // every tab has sections
         for (t in c) assertTrue("${t.title} has section headers", t.headers.size >= 2)
     }

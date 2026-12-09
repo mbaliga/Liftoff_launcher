@@ -119,6 +119,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putBoolean("searchWeb", next.searchWeb).putBoolean("webSuggestions", next.webSuggestions).putBoolean("searchContacts", next.searchContacts)
             .putBoolean("semanticSearch", next.semanticSearch)
             .putString("leftPage", next.leftPage.name).putBoolean("launchpadRail", next.launchpadRail).putString("lpTheme", next.launchpadTheme.name)
+            .putString("edgePeekStyle", next.edgePeekStyle.name)
             .putString("settingsBackdrop", next.settingsBackdrop.name).putFloat("settingsDim", next.settingsDim)
             .putFloat("spacingV", next.spacingV).putFloat("gridBias", next.gridBias).putFloat("gridInsetX", next.gridInsetX).putFloat("gridInsetTop", next.gridInsetTop)
             .putFloat("gridInsetBottom", next.gridInsetBottom).putFloat("labelScale", next.labelScale)
@@ -268,6 +269,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             rightWidgetId = DeviceBound.rightWidgetOf(sp, device, d.rightWidgetId),
             launchpadRail = sp.getBoolean("launchpadRail", d.launchpadRail),
             launchpadTheme = enumOr(sp.getString("lpTheme", null), d.launchpadTheme),
+            edgePeekStyle = enumOr(sp.getString("edgePeekStyle", null), d.edgePeekStyle),
             settingsBackdrop = runCatching { SettingsBackdrop.valueOf(sp.getString("settingsBackdrop", null) ?: "") }.getOrDefault(d.settingsBackdrop),
             settingsDim = sp.getFloat("settingsDim", d.settingsDim),
             spacingV = sp.getFloat("spacingV", d.spacingV),
