@@ -1137,6 +1137,12 @@ fun LaunchpadRail(
             // icons - only 10dp from each end - sit inside the curve's narrowing tips and get clipped. The bulge is
             // decorative framing, not a content mask: draw it as a background shape (background(color, shape)
             // paints the fill without clipping) instead of also clipping the Column's own content to it.
+            // W87 (owner screenshot: icons still spilling past the black shape, not clipped but unbacked): removing
+            // the clip in W86 stopped the icons being cut off, but the curve is still near zero width right at the
+            // flush edge by construction (it must melt into the edge), so the first/last icon's badge - only 10dp
+            // in, still inside the ~50dp taper - sat on bare background with no backdrop at all. The shape itself
+            // (flare/corner) is unchanged; the vertical padding below grows so the first/last icon clears the taper
+            // before it starts, landing on backdrop wide enough to cover it (see docs/decisions/launchpadRailEdgeBulge4.md).
             .background(Color(0xE60B0D14), EdgeBulgeShape(flare = 32f, corner = 18f))
             .semantics(mergeDescendants = true) { contentDescription = L10n.tr("%d unread. Comms", total) }
             .clickable(onClick = onOpen, onClickLabel = L10n.tr("Open"))
@@ -1147,7 +1153,7 @@ fun LaunchpadRail(
                     onDragEnd = { if (total > 24f) onOpen() },
                 ) { _, dx -> total += dx }
             }
-            .padding(vertical = 10.dp),
+            .padding(vertical = 38.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
