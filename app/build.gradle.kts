@@ -21,10 +21,14 @@ val labVisibleRelease: Boolean = (findProperty("liftoff.lab") as String?)?.trim(
 // INP-01, INP-05: the app module's own JVM + Robolectric test setup (same offline runtime jars as feature-grid).
 val robolectricRuntime14: Configuration by configurations.creating { isTransitive = false }
 val robolectricRuntime15: Configuration by configurations.creating { isTransitive = false }
+// W89 (compileSdk/targetSdk 36): a test with no @Config(sdk=...) pin now defaults to the manifest's targetSdkVersion
+// (36 = Android 16/"Baklava"), so Robolectric needs this shadow jar offline too, same as 14 and 15 below.
+val robolectricRuntime16: Configuration by configurations.creating { isTransitive = false }
 val robolectricJarDir = layout.buildDirectory.dir("robolectric-jars")
 val robolectricJars = tasks.register<Copy>("robolectricJars") {
     from(robolectricRuntime14)
     from(robolectricRuntime15)
+    from(robolectricRuntime16)
     into(robolectricJarDir)
 }
 
@@ -35,7 +39,7 @@ val releaseKeystorePath: String? = System.getenv("LIFTOFF_UPLOAD_KEYSTORE_PATH")
 
 android {
     namespace = "com.bos.sphere"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         // CFG-20: the application ID is an open owner decision (docs/decisions/CFG-20.md). The default is unchanged; a trial
@@ -43,7 +47,7 @@ android {
         // (it uses packageName), so the Kotlin namespace stays com.bos.sphere either way.
         applicationId = (findProperty("liftoff.applicationId") as String?)?.takeIf { it.isNotBlank() } ?: "com.bos.sphere"
         minSdk = 31
-        targetSdk = 35
+        targetSdk = 36
         versionCode = gitCount
         versionName = "0.2.0"
         buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
@@ -146,7 +150,8 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     robolectricRuntime14("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-    robolectricRuntime15("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    robolectricRuntime15("org.robolectric:android-all-instrumented:15-robolectric-14663667-2-i7")
+    robolectricRuntime16("org.robolectric:android-all-instrumented:16-robolectric-13921718-2-i7")
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
