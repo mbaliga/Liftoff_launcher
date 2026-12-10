@@ -110,6 +110,7 @@ fun FixedHomeChrome(
     val motion = rememberMotionPrefs()
     val reduced = motion.reduced
     val active = rememberRadarActive()
+    val peek = edgePeekStyle == com.bos.sphere.core.data.EdgePeekStyle.Peek
     val hideMs = GlanceControlsMs.of(controlsSeconds)
     val inkDim = GlanceInk.secondary(dark)
     val playing = FixedHomeChrome.musicShown(showMusic, media)
@@ -133,15 +134,18 @@ fun FixedHomeChrome(
         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             // The title keeps its own place (fixed padding under the status area) while the controls are away; when they come in it is pushed down by the
             // notch body (spring, snap with reduced motion) and moves back when they leave, so it is never behind or touching the notch.
+            // Wave 93: Peek's own card is taller (room for art, title/artist and a progress line), so the title line is pushed down further still.
             val push by animateDpAsState(
-                if (playing && pop.visible) GlanceNotch.TITLE_PUSH_DP.dp else 0.dp,
+                if (playing && pop.visible) (if (peek) GlanceNotch.PEEK_BODY_HEIGHT_DP else GlanceNotch.TITLE_PUSH_DP).dp else 0.dp,
                 if (reduced) snap() else spring(dampingRatio = 0.8f, stiffness = 420f), label = "chromeTitlePush",
             )
             if (regular != null) {
                 RegularIndicators(regular.first, regular.second, dark, Modifier.align(Alignment.TopCenter).padding(top = RegularIndicatorGeometry.topDp(playing && media != null).dp).offset { IntOffset(0, push.roundToPx()) }, low = low)
             }
             Box(Modifier.align(Alignment.TopCenter).padding(top = GlanceNotch.TITLE_TOP_DP.dp).offset { IntOffset(0, push.roundToPx()) }.height(40.dp).testTag("glance.title.slot")) {
-                if (playing && media != null) {
+                // Wave 93: Peek's own card already carries the title/artist while it is up - this line would just repeat it, so it is hidden for that
+                // one moment (the card's own tap, wired below, does what tapping this line does elsewhere: collapse it early).
+                if (playing && media != null && !(peek && pop.visible)) {
                     // Wave 59: with Full width a drawn top corner sits over the line's end: that end of the whole line (glyph and text) fades out under it,
                     // so the corner icon reads clearly (an alpha mask, no colour; physical sides, like the corners).
                     val under = musicWidth == MusicLineWidth.FullWidth
@@ -158,7 +162,7 @@ fun FixedHomeChrome(
             ControlsNotch(pop.visible, reduced, media, w, cutoutTop, Modifier.align(Alignment.TopCenter),
                 onFingerDown = { pop = pop.fingerDown() }, onFingerUp = { pop = pop.fingerUp(SystemClock.uptimeMillis(), hideMs) },
                 onPrevious = { interact(); onPrevious() }, onPlayPause = { interact(); onPlayPause() }, onNext = { interact(); onNext() },
-                edgePeekStyle = edgePeekStyle)
+                edgePeekStyle = edgePeekStyle, onTapCard = { tapLine() })
         }
         corners()
     }

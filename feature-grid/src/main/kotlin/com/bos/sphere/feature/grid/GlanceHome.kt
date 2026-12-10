@@ -13,6 +13,7 @@ import androidx.compose.animation.core.spring
 import com.bos.sphere.core.design.NotchShape
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.MarqueeSpacing
 import androidx.compose.foundation.basicMarquee
@@ -62,6 +63,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -72,7 +74,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -113,6 +117,7 @@ import com.bos.sphere.core.data.CornerItem
 import com.bos.sphere.core.data.ControlsPop
 import com.bos.sphere.core.data.LauncherPrefs
 import com.bos.sphere.core.data.MediaInfo
+import com.bos.sphere.core.data.MediaLogic
 import com.bos.sphere.core.data.wallpaper
 import com.bos.sphere.core.design.L10n
 import com.bos.sphere.core.design.rememberMotionPrefs
@@ -437,6 +442,9 @@ internal fun ControlsNotch(
     /** Wave 88 (edgePeekStyle): Notch (default) draws the organic bulge; Peek draws a flat panel flush with the top
      *  edge, as if the screen had shrunk away to reveal it - same fill, same push-down, only the shape differs. */
     edgePeekStyle: com.bos.sphere.core.data.EdgePeekStyle = com.bos.sphere.core.data.EdgePeekStyle.Notch,
+    /** Wave 93: Peek's card already carries the title/artist, so the separate now-playing line under it is hidden while this is up
+     *  (never a second copy of the same text) - tapping the card itself does what tapping that line does elsewhere (collapse early). */
+    onTapCard: () -> Unit = {},
 ) {
     val fingerDown by androidx.compose.runtime.rememberUpdatedState(onFingerDown)
     val fingerUp by androidx.compose.runtime.rememberUpdatedState(onFingerUp)
@@ -453,7 +461,8 @@ internal fun ControlsNotch(
         }
     }
     if (!composed) return
-    val height = GlanceNotch.heightDp(cutoutTop.value).dp
+    val peek = edgePeekStyle == com.bos.sphere.core.data.EdgePeekStyle.Peek
+    val height = if (peek) GlanceNotch.peekHeightDp(cutoutTop.value).dp else GlanceNotch.heightDp(cutoutTop.value).dp
     Box(
         // W42: the pop-in is DRAWN only (a graphicsLayer translation or alpha would also move / fade the hit area): the three targets sit at their
         // final place and take taps from the first frame, while the spring only changes where the black tab is painted.
@@ -468,8 +477,10 @@ internal fun ControlsNotch(
             } else translate(0f, dy) { this@drawWithContent.drawContent() }
         }
             .testTag("glance.notch")
-            // Wave 23: the box, the drawn shape and the 48 dp targets are the same height, so a tap outside the black falls through to the home card.
-            .width(GlanceNotch.widthDp(areaWidthDp).dp).height(cutoutTop + GlanceNotch.TARGET_DP.dp)
+            // Wave 23: the box, the drawn shape and the targets below are the same height, so a tap outside the black falls through to the home card.
+            // Wave 93: Peek's card is wider and taller (room for art, title/artist and a progress line, not just the three targets).
+            .width((if (peek) GlanceNotch.peekWidthDp(areaWidthDp) else GlanceNotch.widthDp(areaWidthDp)).dp)
+            .height(cutoutTop + (if (peek) GlanceNotch.PEEK_BODY_HEIGHT_DP else GlanceNotch.TARGET_DP).dp)
             .drawBehind {
                 // W60 (owner: trace the reference shape exactly): NotchShape.path has no separate "shoulder" parameter or concept any more
                 // - the curve is one continuous spline traced from the reference design file, reaching exactly h for whatever the cutout
@@ -477,7 +488,7 @@ internal fun ControlsNotch(
                 // the shape - a kink the reference image's single smooth bulge does not have.
                 // W88 (edgePeekStyle, owner Notch vs Peek reference image): Peek swaps the organic bulge for a flat panel flush with the
                 // top edge (no flare/corner taper at all) - same footprint and fill, only its own corners round off at the bottom.
-                val path = if (edgePeekStyle == com.bos.sphere.core.data.EdgePeekStyle.Peek) {
+                val path = if (peek) {
                     androidx.compose.ui.graphics.Path().apply {
                         addRoundRect(
                             androidx.compose.ui.geometry.RoundRect(
@@ -505,44 +516,115 @@ internal fun ControlsNotch(
                 fingerUp()
             } },
     ) {
-        // The three 48 dp targets, evenly spread over the straight body, starting below the cutout. A target is as tall as the 48 dp
-        // body below the cutout; its icon sits in the upper part, the spare height is only touch area (inside this Box's bounds).
-        // Transport order is not mirrored in right-to-left (rewind left, forward right, like every player).
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Row(
-            Modifier.padding(top = cutoutTop, start = GlanceNotch.FLARE_DP.dp, end = GlanceNotch.FLARE_DP.dp).fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top,
+        if (peek) {
+            // Wave 93 (edgePeekStyle = Peek, owner reference image): the open, airy card - art, title/artist and a live progress
+            // line on the left, the same three transport targets (smaller, inline) on the right, one row.
+            PeekControlsBody(media, cutoutTop, onPrevious, onPlayPause, onNext, onTapCard)
+        } else {
+            // The three 48 dp targets, evenly spread over the straight body, starting below the cutout. A target is as tall as the 48 dp
+            // body below the cutout; its icon sits in the upper part, the spare height is only touch area (inside this Box's bounds).
+            // Transport order is not mirrored in right-to-left (rewind left, forward right, like every player).
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Row(
+                Modifier.padding(top = cutoutTop, start = GlanceNotch.FLARE_DP.dp, end = GlanceNotch.FLARE_DP.dp).fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Top,
+            ) {
+                GlanceControlButton("glance.prev", OutlineMediaGlyphs.Rewind, L10n.tr("Previous"), media.canPrev, onPrevious)
+                // The glyph answers the tap at once: it flips to what the tap asked for, and the player's own state confirms it (the flip is
+                // dropped when the real state arrives, or after PENDING_MS if the player never changed: a failed command shows as the old glyph).
+                var pending by remember(media.playing, media.title) { mutableStateOf<Boolean?>(null) }
+                LaunchedEffect(pending) { if (pending != null) { delay(GlanceNotch.PENDING_MS); pending = null } }
+                val shownPlaying = pending ?: media.playing
+                GlanceControlButton(
+                    "glance.playpause", if (shownPlaying) OutlineMediaGlyphs.Pause else OutlineMediaGlyphs.Play, if (shownPlaying) L10n.tr("Pause") else L10n.tr("Play"), true,
+                    { pending = !shownPlaying; onPlayPause() }, morph = true,
+                )
+                GlanceControlButton("glance.next", OutlineMediaGlyphs.Forward, L10n.tr("Next"), media.canNext, onNext)
+            } }
+        }
+    }
+}
+
+/**
+ * Wave 93 (edgePeekStyle = Peek, owner reference image "Reveal_status_bar"): the Peek card's content - a square album-art tile
+ * (or a plain music glyph when the player gives none), the title and artist stacked beside it with a thin live progress line
+ * underneath, and the three transport targets at the end of the row. One open row, not the compact notch's targets-only body.
+ */
+@Composable
+private fun PeekControlsBody(media: MediaInfo, cutoutTop: Dp, onPrevious: () -> Unit, onPlayPause: () -> Unit, onNext: () -> Unit, onTapCard: () -> Unit) {
+    // The progress line is estimated forward from the session's last reported position (MediaLogic.progressFraction), ticked
+    // every half second while playing - no player polling, and it stops moving the instant playback does.
+    var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(media.playing, media.positionMs) {
+        while (media.playing) { now = SystemClock.elapsedRealtime(); delay(500) }
+    }
+    val fraction = MediaLogic.progressFraction(media.positionMs, media.durationMs, media.positionUpdateTime, media.playbackSpeed, media.playing, now)
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            Modifier.padding(top = cutoutTop, start = GlanceNotch.PEEK_SIDE_DP.dp, end = GlanceNotch.PEEK_SIDE_DP.dp)
+                .fillMaxWidth().height(GlanceNotch.PEEK_BODY_HEIGHT_DP.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            GlanceControlButton("glance.prev", OutlineMediaGlyphs.Rewind, L10n.tr("Previous"), media.canPrev, onPrevious)
-            // The glyph answers the tap at once: it flips to what the tap asked for, and the player's own state confirms it (the flip is
-            // dropped when the real state arrives, or after PENDING_MS if the player never changed: a failed command shows as the old glyph).
-            var pending by remember(media.playing, media.title) { mutableStateOf<Boolean?>(null) }
-            LaunchedEffect(pending) { if (pending != null) { delay(GlanceNotch.PENDING_MS); pending = null } }
-            val shownPlaying = pending ?: media.playing
-            GlanceControlButton(
-                "glance.playpause", if (shownPlaying) OutlineMediaGlyphs.Pause else OutlineMediaGlyphs.Play, if (shownPlaying) L10n.tr("Pause") else L10n.tr("Play"), true,
-                { pending = !shownPlaying; onPlayPause() }, morph = true,
-            )
-            GlanceControlButton("glance.next", OutlineMediaGlyphs.Forward, L10n.tr("Next"), media.canNext, onNext)
-        } }
+            // Wave 93: this card already shows the title/artist, so the separate now-playing line is hidden while it is up (see
+            // FixedHomeChrome) - a tap here does what tapping that line does elsewhere: collapse the card early.
+            Row(
+                Modifier.weight(1f)
+                    .clickable(onClickLabel = L10n.tr("Hide playback controls"), role = Role.Button, onClick = onTapCard)
+                    .semantics(mergeDescendants = true) { contentDescription = L10n.tr("Now playing: %s", GlanceText.nowPlayingLine(media.title, media.artist)) },
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(GlanceNotch.PEEK_ART_DP.dp).clip(RoundedCornerShape(GlanceNotch.PEEK_ART_CORNER_DP.dp))
+                        .background(Color.White.copy(alpha = 0.14f)).testTag("glance.peek.art"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val art = media.artwork
+                    if (art != null) Image(art.asImageBitmap(), null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    else Icon(Glyphs.Music, null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                }
+                Column(Modifier.weight(1f).testTag("glance.peek.meta")) {
+                    Text(media.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (media.artist.isNotBlank()) Text(media.artist, color = Color.White.copy(alpha = 0.62f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Box(
+                        Modifier.padding(top = 6.dp).fillMaxWidth().height(GlanceNotch.PEEK_PROGRESS_HEIGHT_DP.dp)
+                            .clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.2f)).testTag("glance.peek.progress"),
+                    ) { Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).clip(RoundedCornerShape(50)).background(Color.White)) }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(0.dp), verticalAlignment = Alignment.CenterVertically) {
+                GlanceControlButton("glance.prev", OutlineMediaGlyphs.Rewind, L10n.tr("Previous"), media.canPrev, onPrevious, sizeDp = GlanceNotch.PEEK_BUTTON_DP, iconDp = GlanceNotch.PEEK_ICON_DP, iconTopDp = 0f)
+                var pending by remember(media.playing, media.title) { mutableStateOf<Boolean?>(null) }
+                LaunchedEffect(pending) { if (pending != null) { delay(GlanceNotch.PENDING_MS); pending = null } }
+                val shownPlaying = pending ?: media.playing
+                GlanceControlButton(
+                    "glance.playpause", if (shownPlaying) OutlineMediaGlyphs.Pause else OutlineMediaGlyphs.Play, if (shownPlaying) L10n.tr("Pause") else L10n.tr("Play"), true,
+                    { pending = !shownPlaying; onPlayPause() }, morph = true, sizeDp = GlanceNotch.PEEK_BUTTON_DP, iconDp = GlanceNotch.PEEK_ICON_DP, iconTopDp = 0f,
+                )
+                GlanceControlButton("glance.next", OutlineMediaGlyphs.Forward, L10n.tr("Next"), media.canNext, onNext, sizeDp = GlanceNotch.PEEK_BUTTON_DP, iconDp = GlanceNotch.PEEK_ICON_DP, iconTopDp = 0f)
+            }
+        }
     }
 }
 
 @Composable
-private fun GlanceControlButton(id: String, glyph: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit, morph: Boolean = false) {
+private fun GlanceControlButton(
+    id: String, glyph: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit, morph: Boolean = false,
+    /** Wave 93: Peek's row sits inline with the art and text, so its targets are smaller and centred, not padded down below a cutout. */
+    sizeDp: Float = GlanceNotch.TARGET_DP, iconDp: Float = GlanceNotch.ICON_DP, iconTopDp: Float = GlanceNotch.ICON_TOP_DP,
+) {
     Box(
-        Modifier.size(GlanceNotch.TARGET_DP.dp).clip(CircleShape)
+        Modifier.size(sizeDp.dp).clip(CircleShape)
             .testTag(id)
-            .launcherItem(id, focusable = enabled, onActivate = onClick, ringRadiusDp = 24f)
+            .launcherItem(id, focusable = enabled, onActivate = onClick, ringRadiusDp = sizeDp / 2f)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label }
             .graphicsLayer { alpha = if (enabled) 1f else 0.35f },
-        contentAlignment = Alignment.TopCenter,
+        contentAlignment = if (iconTopDp > 0f) Alignment.TopCenter else Alignment.Center,
     ) {
         if (morph) androidx.compose.animation.AnimatedContent(
             glyph, label = "glanceControlGlyph",
             transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(140)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(140), initialScale = 0.6f)).togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100)) + androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(100), targetScale = 0.6f)) },
-        ) { g -> Icon(g, null, tint = Color.White, modifier = Modifier.padding(top = GlanceNotch.ICON_TOP_DP.dp).size(GlanceNotch.ICON_DP.dp)) }
-        else Icon(glyph, null, tint = Color.White, modifier = Modifier.padding(top = GlanceNotch.ICON_TOP_DP.dp).size(GlanceNotch.ICON_DP.dp))
+        ) { g -> Icon(g, null, tint = Color.White, modifier = Modifier.padding(top = iconTopDp.dp).size(iconDp.dp)) }
+        else Icon(glyph, null, tint = Color.White, modifier = Modifier.padding(top = iconTopDp.dp).size(iconDp.dp))
     }
 }
 
