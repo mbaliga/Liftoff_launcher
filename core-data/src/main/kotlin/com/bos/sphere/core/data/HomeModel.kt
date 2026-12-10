@@ -313,7 +313,7 @@ data class LauncherPrefs(
     val gridInsetBottom: Float = 0f,
     /** App label text scale. */
     val labelScale: Float = 1f,
-    val searchLayout: SearchLayout = SearchLayout.Filmstrip,
+    val searchLayout: SearchLayout = SearchLayout.Orbit,
     /** The page the Home button returns to. */
     val homePage: Int = 0,
     val pageTransition: PageTransition = PageTransition.Slide,

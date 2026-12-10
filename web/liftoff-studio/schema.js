@@ -2617,7 +2617,7 @@ window.LIFTOFF_SCHEMA = {
         {"id": "Orbit", "label": "Orbit"},
         {"id": "Flat", "label": "Flat"}
       ],
-      "default": "Filmstrip",
+      "default": "Orbit",
       "scene": "radar"
     },
     {
