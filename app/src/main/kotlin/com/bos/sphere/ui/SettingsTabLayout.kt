@@ -43,7 +43,7 @@ internal object SettingsTabLayout {
         Tab(
             SettingsTabs.HOME, Glyphs.Home, listOf(
                 Section("Glance", note = "Glance is the calm first screen; your pages follow it.", rows = rows(T_HOME, "Calm home screen (Glance)", "Clock style", "Clock format", "Show date under the clock", "Clock colour", "Clock size", "Show music", "Music line width") +
-                    rows(T_HOME, "Controls hide after (seconds)", "Try it: Controls hide after", "Surface indicator")),
+                    rows(T_HOME, "Edge style", "Controls hide after (seconds)", "Try it: Controls hide after", "Surface indicator")),
                 Section("Home pages", rows(T_HOME, "Pages", "Order") +
                     rows(T_PAGES, "Page", "Layout", "Density follows the home default", "Columns · portrait", "Rows · portrait", "Columns · landscape", "Rows · landscape", "Rings", "Clock tile on this page", "Add a page after this", "Delete this page") +
                     rows(T_HOME, "Add page", "Edit home", "Widgets, folders and icons", "Restore previous pages", "Page turning · portrait", "Page turning · landscape", "Home panels")),
@@ -78,7 +78,7 @@ internal object SettingsTabLayout {
             SettingsTabs.RADAR, Glyphs.Radar, listOf(
                 Section("Layout", rows(T_RADAR, "Radar layout")),
                 Section("Appearance", rows(T_RADAR, "Radar background", "Keep moving")),
-                Section("Input", rows(T_RADAR, "Keep this layout with a keyboard") + rows(T_HOME, "Keyboard opens with Radar and drawer · portrait", "Keyboard opens with Radar and drawer · landscape")),
+                Section("Input", rows(T_RADAR, "Keep this layout with a keyboard", "Mic over keyboard with a headset") + rows(T_HOME, "Keyboard opens with Radar and drawer · portrait", "Keyboard opens with Radar and drawer · landscape")),
                 Section("Sources", rows(T_RADAR, "Web results", "Actions", "Files", "Deep results", "Semantic search", "Contacts", "Search folders", "Search providers from other apps")),
                 Section("Web", note = "Suggestions also send your typing to the Play Store.", rows = rows(T_RADAR, "Web engine", "Web suggestions")),
                 Section("Privacy", rows(T_RADAR, "Search history and aliases")),

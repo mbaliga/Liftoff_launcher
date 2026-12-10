@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.bos.sphere.core.launch"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31

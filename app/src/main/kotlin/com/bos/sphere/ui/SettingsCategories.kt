@@ -748,6 +748,8 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                 preview = { OneUiVisualChoice(com.bos.sphere.core.data.SearchLayout.entries, p.searchLayout, { v -> upd { it.copy(searchLayout = v) } }, { x(it.label) }, { SettingsArtHome.searchLayout.art(it) }, tag = "cfg.radarLayout") },
             ) { v -> upd { it.copy(searchLayout = v) } },
             SettingItem.Toggle(x("Keep this layout with a keyboard"), Glyphs.Apps, p.searchLayoutPinned, x("Off: flat list with a keyboard")) { v -> upd { it.copy(searchLayoutPinned = v) } },
+            // Wave 92 (owner): with a headset in, opening Radar skips the keyboard so voice is one tap away; never starts listening on its own.
+            SettingItem.Toggle(x("Mic over keyboard with a headset"), Glyphs.Mic, p.radarMicOnHeadset, x("Only while a headset is connected")) { v -> upd { it.copy(radarMicOnHeadset = v) } },
             SettingItem.Choice(x("Radar background"), Glyphs.Moon, com.bos.sphere.core.data.RadarBackground.entries, p.radarBackground, { x(it.label) }, hint = null) { v -> upd { it.copy(radarBackground = v) } }.asCards({ SettingsArtHome.radarBackground.art(it) }, "cfg.radarBackground"),
             SettingItem.Toggle(x("Keep moving"), Glyphs.Swipe, p.searchMotion, x("Filmstrip and Orbit drift slowly")) { v -> upd { it.copy(searchMotion = v) } },
             SettingItem.Choice(x("Web engine"), Glyphs.Globe, com.bos.sphere.core.data.WebEngine.entries, p.webEngine, { it.label }, hint = x("Gets only what you send")) { v -> upd { it.copy(webEngine = v) } }.asCards({ SettingsArtLook.webEngine.art(it) }, "cfg.webEngine"),
@@ -936,6 +938,14 @@ internal fun glanceSettings(p: LauncherPrefs, upd: ((LauncherPrefs) -> LauncherP
         SettingItem.Choice(x("Music line width"), Glyphs.Music, com.bos.sphere.core.data.MusicLineWidth.entries, p.musicLineWidth, { x(it.label) }) { v -> upd { it.copy(musicLineWidth = v) } }
             .asCards({ com.bos.sphere.feature.grid.SettingsArtHome.musicWidth.art(it) }, "cfg.musicWidth").disabledUnless(p.showMusic, x("Show music is off"))
             .previewTopic(com.bos.sphere.feature.grid.PreviewTopic.Glance, music = true), // the Preview draws the line (a sample title when nothing plays)
+    )
+    // Wave 88: Notch (the current bulge that tapers to the edge) or Peek (a flat panel flush with the edge, as if
+    // the screen had shrunk away to reveal it) - one shared setting for both the music controls here and the
+    // Comms unread strip (Side panel > Comms > Unread strip).
+    add(
+        SettingItem.Choice(x("Edge style"), Glyphs.Music, com.bos.sphere.core.data.EdgePeekStyle.entries, p.edgePeekStyle, { x(it.label) }, hint = x("Music controls and unread strip")) { v -> upd { it.copy(edgePeekStyle = v) } }
+            .asCards({ com.bos.sphere.feature.grid.SettingsArtHome.edgePeekStyle.art(it) }, "cfg.edgePeekStyle")
+            .previewTopic(com.bos.sphere.feature.grid.PreviewTopic.Glance, music = true), // live sample of the controls notch/peek panel, same as Music line width
     )
     add(SettingItem.Stepper(x("Controls hide after (seconds)"), Glyphs.Clock, p.glanceControlsSeconds, com.bos.sphere.core.data.GlanceControls.MIN_SECONDS..com.bos.sphere.core.data.GlanceControls.MAX_SECONDS, null) { v -> upd { it.copy(glanceControlsSeconds = com.bos.sphere.core.data.GlanceControls.clampSeconds(v)) } })
     add(controlsTryItem(p, upd)) // W56: Try it
