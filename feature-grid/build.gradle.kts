@@ -17,7 +17,7 @@ val robolectricJars = tasks.register<Copy>("robolectricJars") {
 
 android {
     namespace = "com.bos.sphere.feature.grid"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31
@@ -70,7 +70,7 @@ dependencies {
     testImplementation(libs.junit)
     // JVM screenshot smoke tests (Robolectric native graphics) — see ScreenshotTest.
     testImplementation(libs.robolectric)
-    // The SDK the tests run on (34) and the one Robolectric loads the app package with (targetSdk 35).
+    // The SDK the tests run on (34) and the one Robolectric loads the app package with (targetSdk 36).
     robolectricRuntime14("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
     robolectricRuntime15("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
     testImplementation(platform(libs.androidx.compose.bom))
