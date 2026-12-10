@@ -78,7 +78,7 @@ internal object SettingsTabLayout {
             SettingsTabs.RADAR, Glyphs.Radar, listOf(
                 Section("Layout", rows(T_RADAR, "Radar layout")),
                 Section("Appearance", rows(T_RADAR, "Radar background", "Keep moving")),
-                Section("Input", rows(T_RADAR, "Keep this layout with a keyboard") + rows(T_HOME, "Keyboard opens with Radar and drawer · portrait", "Keyboard opens with Radar and drawer · landscape")),
+                Section("Input", rows(T_RADAR, "Keep this layout with a keyboard", "Mic over keyboard with a headset") + rows(T_HOME, "Keyboard opens with Radar and drawer · portrait", "Keyboard opens with Radar and drawer · landscape")),
                 Section("Sources", rows(T_RADAR, "Web results", "Actions", "Files", "Deep results", "Semantic search", "Contacts", "Search folders", "Search providers from other apps")),
                 Section("Web", note = "Suggestions also send your typing to the Play Store.", rows = rows(T_RADAR, "Web engine", "Web suggestions")),
                 Section("Privacy", rows(T_RADAR, "Search history and aliases")),

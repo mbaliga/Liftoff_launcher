@@ -2675,6 +2675,18 @@ window.LIFTOFF_SCHEMA = {
       "advanced": true
     },
     {
+      "key": "radarMicOnHeadset",
+      "label": "Mic over keyboard with a headset",
+      "tab": "radar",
+      "group": "Input",
+      "row": "Radar/Mic over keyboard with a headset",
+      "type": "bool",
+      "scope": "settings",
+      "default": false,
+      "scene": "radar",
+      "advanced": true
+    },
+    {
       "key": "kbOpenP",
       "label": "Keyboard on open (portrait)",
       "tab": "radar",
@@ -3048,7 +3060,7 @@ window.LIFTOFF_SCHEMA = {
   "profileGroups": [
     {"id": "look", "label": "Look", "keys": ["themeMode", "accent", "uiFont", "iconShape", "iconTint", "iconPlate", "calmStyle", "calmRegular", "wpGlanceKind", "wpGlanceSolid", "wpGlanceFrom", "wpGlanceTo", "wpGlanceAngle"]},
     {"id": "home", "label": "Home behaviour", "keys": ["homePages", "glanceHotspots", "hotCornersOn", "hotCornerDwell", "cornerStyle", "clockStyle", "clockFormat", "glanceClockDate", "glanceClockSize", "alwaysKeyboard", "kbOpenP", "kbOpenL", "gestures.PinchIn", "gestures.PinchOut", "gestures.SwipeUp", "gestures.SwipeDown", "gestures.SwipeLeft", "gestures.SwipeRight", "gestures.DoubleTap", "gestures.LongPress", "gestures.Shake", "gestures.DoubleFlick", "gestures.DoubleFlip", "gestures.FaceDown", "dock.enabled", "dock.edge", "dock.mode"]},
-    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
+    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "radarMicOnHeadset", "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
     {"id": "side", "label": "Side panel and Comms", "keys": ["leftPage", "launchpadRail", "lpTheme", "rightSide", "recentsLimit", "recentsUsage"]},
     {"id": "sound", "label": "Sound and vibration", "keys": ["uiSounds", "uiSoundVolume", "hapticStrength"]}
   ],

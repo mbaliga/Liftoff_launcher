@@ -133,6 +133,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putString("wpPagesSlot1", next.pagesSlot1.id).putString("wpPagesSlot2", next.pagesSlot2.id)
             .also { WallpaperPictureKeys.write(it, "wpGlance", next.glancePicture, next.glanceSystemDim); WallpaperPictureKeys.write(it, "wpPages", next.pagesPicture, next.pagesSystemDim) }
             .putString("radarIntensity", next.radarIntensity.name).putString("radarSignalForce", next.radarSignalForce.name).putString("radarBackground", next.radarBackground.name)
+            .putBoolean("radarMicOnHeadset", next.radarMicOnHeadset)
             .putBoolean("searchActions", next.searchActions).putBoolean("searchDeep", next.searchDeep)
             .putBoolean("onboardingDone", next.onboardingDone)
             .putBoolean("alwaysKeyboard", next.alwaysKeyboard)
@@ -285,6 +286,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             radarIntensity = enumOr(sp.getString("radarIntensity", null), d.radarIntensity),
             radarSignalForce = enumOr(sp.getString("radarSignalForce", null), d.radarSignalForce),
             radarBackground = enumOr(sp.getString("radarBackground", null), d.radarBackground),
+            radarMicOnHeadset = sp.getBoolean("radarMicOnHeadset", d.radarMicOnHeadset),
             searchFiles = sp.getBoolean("searchFiles", d.searchFiles),
             searchActions = sp.getBoolean("searchActions", d.searchActions),
             searchDeep = sp.getBoolean("searchDeep", d.searchDeep),

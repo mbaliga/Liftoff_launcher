@@ -748,6 +748,8 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                 preview = { OneUiVisualChoice(com.bos.sphere.core.data.SearchLayout.entries, p.searchLayout, { v -> upd { it.copy(searchLayout = v) } }, { x(it.label) }, { SettingsArtHome.searchLayout.art(it) }, tag = "cfg.radarLayout") },
             ) { v -> upd { it.copy(searchLayout = v) } },
             SettingItem.Toggle(x("Keep this layout with a keyboard"), Glyphs.Apps, p.searchLayoutPinned, x("Off: flat list with a keyboard")) { v -> upd { it.copy(searchLayoutPinned = v) } },
+            // Wave 92 (owner): with a headset in, opening Radar skips the keyboard so voice is one tap away; never starts listening on its own.
+            SettingItem.Toggle(x("Mic over keyboard with a headset"), Glyphs.Mic, p.radarMicOnHeadset, x("Only while a headset is connected")) { v -> upd { it.copy(radarMicOnHeadset = v) } },
             SettingItem.Choice(x("Radar background"), Glyphs.Moon, com.bos.sphere.core.data.RadarBackground.entries, p.radarBackground, { x(it.label) }, hint = null) { v -> upd { it.copy(radarBackground = v) } }.asCards({ SettingsArtHome.radarBackground.art(it) }, "cfg.radarBackground"),
             SettingItem.Toggle(x("Keep moving"), Glyphs.Swipe, p.searchMotion, x("Filmstrip and Orbit drift slowly")) { v -> upd { it.copy(searchMotion = v) } },
             SettingItem.Choice(x("Web engine"), Glyphs.Globe, com.bos.sphere.core.data.WebEngine.entries, p.webEngine, { it.label }, hint = x("Gets only what you send")) { v -> upd { it.copy(webEngine = v) } }.asCards({ SettingsArtLook.webEngine.art(it) }, "cfg.webEngine"),

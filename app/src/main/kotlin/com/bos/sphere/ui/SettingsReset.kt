@@ -44,7 +44,7 @@ internal object SettingsReset {
         ),
         "Apps" to setOf("wheelGrouping", "wheelWorkOnly", "pageMode"),
         "Radar" to setOf(
-            "searchLayout", "searchLayoutPinned", "radarBackground", "radarIntensity", "searchMotion", "webEngine", "searchWeb", "webSuggestions",
+            "searchLayout", "searchLayoutPinned", "radarBackground", "radarIntensity", "radarMicOnHeadset", "searchMotion", "webEngine", "searchWeb", "webSuggestions",
             "semanticSearch", "searchActions", "searchFiles", "searchDeep", "searchContacts", "keyboardOnOpenPortrait", "keyboardOnOpenLandscape",
         ),
         "Side panel" to setOf("leftPage", "launchpadRail", "launchpadTheme", "rightSide", "recentsLimit", "recentsUseUsageAccess"),

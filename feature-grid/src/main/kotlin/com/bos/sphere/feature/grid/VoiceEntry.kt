@@ -149,6 +149,21 @@ class AndroidOnDeviceRecogniser(private val context: Context) : OnDeviceRecognis
 internal fun onDeviceSpeechAvailable(context: Context): Boolean =
     Build.VERSION.SDK_INT >= 33 && runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
 
+/** Wave 92 (owner): whether a mic-capable accessory (wired headset, a Bluetooth headset/earbuds, a USB headset) is
+ * connected right now, so Radar can default to voice instead of the keyboard when one is (a setting, never the default). */
+internal object AudioInputDetector {
+    private val MIC_TYPES = setOf(
+        android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+        android.media.AudioDeviceInfo.TYPE_USB_HEADSET,
+    )
+
+    fun hasExternalMicInput(context: Context): Boolean = runCatching {
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as? android.media.AudioManager ?: return false
+        am.getDevices(android.media.AudioManager.GET_DEVICES_INPUTS).any { it.type in MIC_TYPES }
+    }.getOrDefault(false)
+}
+
 /** Wave 23 (NFR-13): the English state words the mic exposes as its stateDescription (translated at the call). */
 object VoiceStates {
     const val READY = "Ready"
@@ -193,7 +208,7 @@ fun PushToTalkButton(onText: (String) -> Unit, modifier: Modifier = Modifier, av
         PushToTalk(
             recogniserOverride ?: AndroidOnDeviceRecogniser(context),
             hasPermission = { context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED },
-            askPermission = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Microphone) { runCatching { permission.launch(Manifest.permission.RECORD_AUDIO) } } }, // CFG-07: explanation first (wave 41: a launcher whose Radar closed meanwhile is unregistered; that is not a crash)
+            askPermission = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Microphone) { com.bos.sphere.core.design.SystemPromptGrace.markShowing(); runCatching { permission.launch(Manifest.permission.RECORD_AUDIO) } } }, // CFG-07: explanation first (wave 41: a launcher whose Radar closed meanwhile is unregistered; that is not a crash; wave 92: the grace window stops the system dialog's return from closing Radar)
             onText = { latestText(it) },
             onListening = { listening = it },
         )

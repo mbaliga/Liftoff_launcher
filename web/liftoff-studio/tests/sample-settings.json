@@ -60,6 +60,7 @@
     "iconSpacing": 0,
     "searchLayoutPinned": false,
     "glanceClockDate": true,
+    "radarMicOnHeadset": false,
     "motionSens": 0.5,
     "fontAppLabels": "space_grotesk",
     "lCols": 5,

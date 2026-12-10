@@ -265,6 +265,7 @@ class StudioSchemaW56Test {
             Fd("searchMotion", "Slow drift", "bool", scene = "radar", showWhen = "searchLayout" to listOf("Filmstrip", "Orbit")),
             Fd("radarBackground", "Background", "enum", options = byName<RadarBackground> { it.label }, scene = "radar"),
             Fd("radarIntensity", "Background items", "enum", options = byName<RadarIntensity> { it.label }, scene = "radar"),
+            Fd("radarMicOnHeadset", "Mic over keyboard with a headset", "bool", scene = "radar", advanced = true),
             Fd("searchWeb", "Web search", "bool", scene = "radar"),
             Fd("webEngine", "Web engine", "enum", options = WebEngine.entries.map { Opt(it.name, it.label) }, scene = "radar", showWhen = "searchWeb" to listOf("true")),
             Fd("webSuggestions", "Web suggestions", "bool", scene = "radar", showWhen = "searchWeb" to listOf("true")),
@@ -364,6 +365,7 @@ class StudioSchemaW56Test {
         // RADAR
         "searchLayout" to "Radar/Radar layout", "radarBackground" to "Radar/Radar background", "radarIntensity" to "Radar/Radar background", "searchMotion" to "Radar/Keep moving",
         "searchLayoutPinned" to "Radar/Keep this layout with a keyboard", "kbOpenP" to "Home/Keyboard opens with Radar and drawer · portrait", "kbOpenL" to "Home/Keyboard opens with Radar and drawer · landscape",
+        "radarMicOnHeadset" to "Radar/Mic over keyboard with a headset",
         "searchWeb" to "Radar/Web results", "searchActions" to "Radar/Actions", "searchFiles" to "Radar/Files", "searchDeep" to "Radar/Deep results", "searchContacts" to "Radar/Contacts",
         "webEngine" to "Radar/Web engine", "webSuggestions" to "Radar/Web suggestions", "semanticSearch" to "Radar/Semantic search",
         "radarSignalForce" to "Lab/*",

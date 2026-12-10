@@ -326,6 +326,10 @@ data class LauncherPrefs(
     val radarSignalForce: SignalForce = SignalForce.Live,
     /** Wave 30 (radarDim): Radar's own background, Dimmed wallpaper (default) or True black. */
     val radarBackground: RadarBackground = RadarBackground.Dimmed,
+    /** Wave 92 (owner): with a mic-capable accessory connected (wired headset, Bluetooth, USB), opening Radar skips
+     *  raising the keyboard so voice is the one tap in front of you; still never starts listening on its own -
+     *  conditional on the accessory being plugged in, never the default with no headset. Off by default. */
+    val radarMicOnHeadset: Boolean = false,
     val searchActions: Boolean = true,
     /** Ask installed Fylz / Fotoz for deep (text-in-image, content) matches. */
     val searchDeep: Boolean = true,
