@@ -16,6 +16,7 @@ Living handoff. See `README.md` for the module map and `HANDOFF.md`/`ARCHITECTUR
 - M5: desktop / DeX external-display layout + windowing.
 - Graduate the hub / settings UI out of `:app/ui` into `:feature-hub` / `:feature-settings` modules.
 - Resolve the tracked `core-design` Hyle-consumer debt (see registry) rather than ad-hoc patches.
+- Porting (plan only, nothing built; gated on the owner's product-shape ruling): see [`docs/PORTING_PLAN.md`](docs/PORTING_PLAN.md).
 
 - Round 2 (owner feedback): edge-to-edge pager, flush status strip, ring-wedge palettes, curved wheel
   labels, XMB settings with tap-to-configure, discreet default hint, light search overlay, spacing +

@@ -36,6 +36,8 @@ gated for capable devices. The product spec is `docs/Spec.md`; how far each requ
 Removed in wave 15 and later: the background gallery and its picture and wallpaper options, Radar's typed prefixes and `!bang`
 syntax, the bottom search field, and the full-screen portrait Comms.
 
+Multi-platform porting (plan only, nothing built): see [`docs/PORTING_PLAN.md`](docs/PORTING_PLAN.md).
+
 ## What works now
 
 - **Real home app:** manifest HOME + DEFAULT, `RoleManager.ROLE_HOME` request with a
