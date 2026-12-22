@@ -18,7 +18,7 @@ Item {
             findChild(s, "first.next").tapped(); shot("2-first-shape");
             s.change("onboarded", true);
             var inv = null;
-            for (var i = 0; i < s.data.length; i++) if (s.data[i].report !== undefined && s.data[i].rescan) inv = s.data[i];
+            for (var i = 0; i < s.data.length; i++) if (s.data[i].dirs !== undefined) inv = s.data[i];
             inv.apps = bench.many.map(function (n) { return { id: n, file: n + ".desktop", name: n, icon: "", path: "", keywords: "", system: true }; });
             findChild(s, "arc").pos = 6; shot("3-arc");
             s.change("view", "globe"); shot("4-globe");
