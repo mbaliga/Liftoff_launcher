@@ -48,7 +48,7 @@ class StudioProfilesW58Test {
         // Work: carries Radar with files on (its starter), its page 1 holds the suggested work apps, the calm centre shows them
         assertEquals(setOf("radar"), work.carries)
         assertEquals("true", work.settings["searchFiles"])
-        assertEquals("\"${SearchLayout.Filmstrip.name}\"", work.settings["searchLayout"])
+        assertEquals("untouched in Studio, so the default", "\"${SearchLayout.Orbit.name}\"", work.settings["searchLayout"])
         assertEquals(setOf("com.google.android.gm", "com.microsoft.office.outlook"), work.notificationApps)
         val page = HomeLayoutCodec.decode(JSONObject(work.homeArrangement!!).getString("pages"))
         assertEquals(listOf("com.google.android.gm/.ConversationListActivityGmail#0", "com.microsoft.office.outlook/.MainActivity#0"), page.single().keys)
