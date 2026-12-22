@@ -1,7 +1,6 @@
 package com.bos.sphere.core.data
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -39,10 +38,12 @@ class PackageIdentityTest {
         assertTrue(manifests.isNotEmpty())
         for (m in manifests) {
             val t = m.readText()
-            assertFalse("${m.path} declares an authority", t.contains("android:authorities"))
+            // Rhythm feed (rhythm-feed/1): its authority and permission follow the ID through the applicationId placeholder, so they move with it.
+            val authorities = Regex("""android:authorities="([^"]+)"""").findAll(t).map { it.groupValues[1] }.toSet()
+            assertTrue("${m.path} declares an authority: $authorities", authorities.all { it == "\${applicationId}.rhythmfeed" })
             // PAL-17: the one documented, app-ID-independent permission third-party providers guard with (a public contract; see docs/decisions/CFG-20.md).
             val declared = Regex("""<permission\b[^>]*android:name="([^"]+)"""").findAll(t).map { it.groupValues[1] }.toSet()
-            assertTrue("${m.path} declares a permission: $declared", declared.all { it == "com.bos.sphere.permission.READ_SEARCH" })
+            assertTrue("${m.path} declares a permission: $declared", declared.all { it == "com.bos.sphere.permission.READ_SEARCH" || it == "\${applicationId}.permission.READ_RHYTHM_FEED" })
         }
     }
 

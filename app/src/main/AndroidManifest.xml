@@ -18,6 +18,13 @@
     <!-- PAL-17: other apps guard a read-only search provider with this normal permission; Radar lists them and the user approves each. -->
     <permission android:name="com.bos.sphere.permission.READ_SEARCH" android:protectionLevel="normal" />
     <uses-permission android:name="com.bos.sphere.permission.READ_SEARCH" />
+    <!-- Rhythm feed (rhythm-feed/1, docs/RHYTHM_FEED.md in mbaliga/Shared-Libraries-asoc): a dangerous permission Liftoff defines and never
+         holds, so Android asks the person before another app (Ebbflow) can read the hourly counts below; it can be taken back in Settings. -->
+    <permission
+        android:name="${applicationId}.permission.READ_RHYTHM_FEED"
+        android:protectionLevel="dangerous"
+        android:label="@string/rhythm_feed_permission_label"
+        android:description="@string/rhythm_feed_permission_description" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- Network-aware dot grid -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -154,6 +161,15 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Listens to the accelerometer and gyroscope for user-configured motion gestures (shake, flick, flip) that toggle ringer mode, flashlight and shortcuts while the launcher is not in the foreground." />
         </service>
+
+        <!-- Rhythm feed: read-only, hourly totals of home returns, launches and searches (no names, no text); see RhythmFeedHooks. -->
+        <provider
+            android:name="com.asystemofcells.rhythmfeed.RhythmFeedProvider"
+            android:authorities="${applicationId}.rhythmfeed"
+            android:exported="true"
+            android:readPermission="${applicationId}.permission.READ_RHYTHM_FEED">
+            <meta-data android:name="com.asystemofcells.rhythm_feed" android:value="1" />
+        </provider>
     </application>
 
 </manifest>

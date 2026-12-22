@@ -166,11 +166,13 @@ class MainActivity : ComponentActivity() {
     // EXT-02: tell the desktop feature where this home activity runs, so the offer is skipped where the platform gives home.
     override fun onStart() {
         super.onStart()
+        RhythmFeedHooks.homeStarted() // rhythm feed: one more return to the home screen this hour
         com.bos.sphere.feature.desktop.DesktopSurfaces.homeStarted(this, runCatching { display?.displayId }.getOrNull() ?: 0) // a context not tied to a display (a headless host) reads as the default display
     }
 
     override fun onStop() {
         com.bos.sphere.feature.desktop.DesktopSurfaces.homeStopped(this)
+        RhythmFeedHooks.homeStopped(isChangingConfigurations)
         runCatching { StateService.get(this).saveKeyboardOverrides(LauncherInput.registry.export()) }
         super.onStop()
     }

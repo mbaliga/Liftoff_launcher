@@ -33,6 +33,7 @@ class LiftoffApplication : Application() {
             }.apply { name = "liftoff-signal-force-reset"; isDaemon = true }.start()
         }
         runCatching { wireCrashFreeLedger(File(filesDir, "crash-reports")) }
+        runCatching { RhythmFeedHooks.install(this) } // rhythm feed: hourly counts for a reader the person allows (README, "Sharing with Ebbflow")
     }
 
     companion object {

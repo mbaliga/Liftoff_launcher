@@ -323,6 +323,7 @@ internal fun SearchScreen(
         runCatching { focus.requestFocus(); keyboard?.show() }
     }
     if (!sandbox) DisposableEffect(Unit) { onDispose { runCatching { keyboard?.hide() } } }
+    if (!sandbox) LaunchedEffect(trimmed.isEmpty()) { if (trimmed.isNotEmpty()) RadarSearchEvents.searched() } // rhythm feed: a count, never the text
     var firstQuery by remember { mutableStateOf(true) } // wave 25: the scope Radar was opened on (initialCategory) survives the first, empty query
     LaunchedEffect(trimmed) {
         touched = false

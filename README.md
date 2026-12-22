@@ -100,6 +100,21 @@ in settings):
   items down, option pane at the side), with Orrery's console tones (`UiSound`, ported from
   `orrery-kit/sfx.js`).
 
+## Sharing with Ebbflow (rhythm feed)
+
+Liftoff can share three numbers about your own use of it with Ebbflow, so Ebbflow can show your rhythm alongside sleep, steps and
+the rest: how many times you came back to the home screen, how many apps you opened from Liftoff, and how many searches you started
+in Radar. Only a total for each clock hour is kept: no app names, no packages, no search text, nothing else.
+
+- **It stays on the phone.** The counts sit in Liftoff's own storage (excluded from cloud backup and device transfer) and are served
+  by a read-only content provider (`RhythmFeedProvider`). Liftoff uses no network for this, and there is no account or server.
+- **Nothing is read until you allow it.** The provider is guarded by `<applicationId>.permission.READ_RHYTHM_FEED`, a *dangerous*
+  permission, so Android asks you in a system dialog before Ebbflow (or any other app) can read it, and you can take it back in
+  Ebbflow's permissions in Android Settings at any time.
+- The format is rhythm-feed/1 (`docs/RHYTHM_FEED.md` in mbaliga/Shared-Libraries-asoc). The three Java files in
+  `app/src/main/java/com/asystemofcells/rhythmfeed/` are vendored from there and must stay in sync; the hooks are in
+  `app/src/main/kotlin/com/bos/sphere/RhythmFeedHooks.kt`.
+
 ## Building
 
 Requires the Android SDK (platform 35, build-tools 35.0.0). Point Gradle at it via

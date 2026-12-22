@@ -25,9 +25,15 @@ class LaunchExecutor(
 ) {
     private val notices = DropNotices()
 
+    companion object {
+        /** Told once per app this layer started (no name or package is passed); the app counts it for its rhythm feed. */
+        @Volatile var onAppStarted: (() -> Unit)? = null
+    }
+
     fun launch(req: LaunchRequest): LaunchResult {
         val res = LaunchResolver.resolve(req, caps())
         val ok = runCatching { start(req, res) }.isSuccess
+        if (ok) onAppStarted?.let { runCatching { it() } }
         return LaunchResult(ok, res)
     }
 
