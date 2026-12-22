@@ -244,6 +244,16 @@ internal object WheelGeometry {
         return BandNode(radialPx, (2.0 * inner * kotlin.math.tan(half) * 0.99).toFloat()) // 1 percent short of the sector edge: neighbours never even touch
     }
 
+    /** How wide the node of [seg] is, in degrees: the slice, or a quadrant of it when a big group's slice is wider than what is ever on screen. */
+    fun nodeWidth(seg: WheelSegment): Float = min(seg.width, QUADRANT)
+
+    /**
+     * Where that node's middle sits, in degrees from the start of the quadrant, for a ring turned by [shift] (rotation and ring copies). The middle of
+     * the slice; for a slice wider than the quadrant, the part of it that is on screen, so a big group is not a node far outside the window.
+     */
+    fun nodeCenter(seg: WheelSegment, shift: Float): Float =
+        if (seg.width <= QUADRANT) seg.center + shift else MID.coerceIn(seg.start + shift + MID, seg.end + shift - MID)
+
     fun subSpokes(count: Int, perSpoke: Int): Int {
         val per = perSpoke.coerceAtLeast(1)
         return ((count + per - 1) / per).coerceAtLeast(1)
@@ -1222,15 +1232,15 @@ private fun WheelContent(
                     val turn = slot.copy * layout.span
                     // Wave 33: the node is the slice's own piece of the band (tangent width = its arc at the band's middle, 48 dp deep radially),
                     // turned to lie along the band, so a neighbour's touch exploration never lands on it and the slices do not overlap.
-                    val node = WheelGeometry.bandNode(seg.width, metrics.bandMid, minNode)
+                    val node = WheelGeometry.bandNode(WheelGeometry.nodeWidth(seg), metrics.bandMid, minNode)
                     Box(
                         Modifier
                             .centeredAt {
-                                val pt = WheelGeometry.polarToScreen(anchor, w, h, metrics.bandMid, qs + seg.center + turn + rotation.value)
+                                val pt = WheelGeometry.polarToScreen(anchor, w, h, metrics.bandMid, qs + WheelGeometry.nodeCenter(seg, turn + rotation.value))
                                 Offset(pt.x, pt.y)
                             }
                             .size(width = with(density) { node.radialPx.toDp() }, height = with(density) { node.arcPx.toDp() })
-                            .graphicsLayer { rotationZ = qs + seg.center + turn + rotation.value }
+                            .graphicsLayer { rotationZ = qs + WheelGeometry.nodeCenter(seg, turn + rotation.value) }
                             .semantics {
                                 contentDescription = L10n.tr("Section %s", groups[i].label)
                                 role = Role.Button

@@ -95,14 +95,25 @@ class WheelDebtW33Test {
             while (rot <= 0f) {
                 val rects = WheelGeometry.visibleSegments(l, rot, 0f).map { slot ->
                     val seg = l.segments[slot.index]
-                    val node = WheelGeometry.bandNode(seg.width, m.bandMid, minNode)
-                    val ang = Math.toRadians((seg.center + slot.copy * l.span + rot).toDouble())
+                    val node = WheelGeometry.bandNode(WheelGeometry.nodeWidth(seg), m.bandMid, minNode)
+                    val ang = Math.toRadians(WheelGeometry.nodeCenter(seg, slot.copy * l.span + rot).toDouble())
                     Rect((m.bandMid * cos(ang)).toFloat(), (m.bandMid * sin(ang)).toFloat(), ang, node.radialPx, node.arcPx)
                 }
                 for (i in rects.indices) for (j in i + 1 until rects.size) assertFalse("${s.name} rotation $rot: nodes $i and $j overlap", overlap(rects[i], rects[j]))
                 rot += 1f
             }
         }
+    }
+
+    /** A group of thirty is several quadrants wide on a phone: its node used to sit in the middle of the slice, off screen, or reach over the whole wheel. */
+    @Test fun NFR_13_the_node_of_a_big_group_is_the_part_on_screen() {
+        val big = WheelSegment(100f, 380f, listOf(110f))
+        assertEquals(90f, WheelGeometry.nodeWidth(big), 0f)
+        assertEquals("the slice fills the quadrant", 45f, WheelGeometry.nodeCenter(big, -200f), 0.001f)
+        assertEquals("its start is coming in", 70f + 45f, WheelGeometry.nodeCenter(big, -30f), 0.001f)
+        assertEquals("its end is leaving", 20f - 45f, WheelGeometry.nodeCenter(big, -360f), 0.001f)
+        val small = WheelSegment(10f, 40f, listOf(25f))
+        assertEquals(30f, WheelGeometry.nodeWidth(small), 0f); assertEquals(20f, WheelGeometry.nodeCenter(small, -5f), 0.001f)
     }
 
     @Test fun NFR_13_w33_a_node_is_its_own_slice_and_reaches_48dp_where_the_slice_allows() {

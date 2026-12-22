@@ -8,7 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import com.bos.sphere.core.data.HomeStyle
+import com.bos.sphere.core.design.HyleTheme
+import com.bos.sphere.core.design.ThemeVariant
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,6 +25,9 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SettingsRailTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    /** The theme is one for the process: without this the cards wear whatever an earlier test left. */
+    @Before fun setUp() = HyleTheme.apply(ThemeVariant.Dark, 0xFF8E7BFF)
     private val outDir = File(System.getProperty("user.dir"), "build/screenshots").apply { mkdirs() }
 
     private fun categories() = listOf(
@@ -59,7 +65,7 @@ class SettingsRailTest {
     private fun run(initial: Int = 0): Bitmap {
         rule.mainClock.autoAdvance = false
         rule.setContent { SettingsSpace(visible = true, categories = categories(), initialCategory = initial, sounds = null, onClose = {}, modifier = Modifier.fillMaxSize()) }
-        return shoot("cfg18-settings-rail-" + System.nanoTime() % 1000)
+        return shoot("cfg18-settings-rail-" + rule.activity.resources.configuration.screenWidthDp)
     }
 
     @Test @Config(sdk = [34], qualifiers = "w411dp-h891dp-port-xhdpi")
