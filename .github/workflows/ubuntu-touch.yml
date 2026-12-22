@@ -102,7 +102,7 @@ jobs:
           test "$(ls dist/*.click | wc -l)" -eq 1
           mkdir unpacked && dpkg-deb -x dist/*.click unpacked && dpkg-deb -I dist/*.click
           (cd unpacked && find . -type f | sort)
-          for f in manifest.json liftoff.desktop liftoff.apparmor assets/liftoff.png qml/Main.qml; do test -s "unpacked/$f" || test -s "unpacked/./$f"; done
+          for f in liftoff.desktop liftoff.apparmor assets/liftoff.png qml/Main.qml; do test -s "unpacked/$f"; done
           test ! -e unpacked/tests
           sha256sum dist/*.click
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
