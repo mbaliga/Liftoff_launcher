@@ -18,12 +18,12 @@ for line in text.splitlines():
         found[-1].append(line.strip())
     elif re.search(r"\.click: (pass|FAIL)", line):
         section = ""
-expected = [f for f in found if "MANUAL REVIEW" in " ".join(f) and "unconfined" in " ".join(f)]
+expected = [f for f in found if f[0].startswith("security:template_valid") and "REVIEW) 'unconfined' not allowed" in " ".join(f)]
 other = [f for f in found if f not in expected]
 for f in other:
     print("FAIL " + " ".join(f))
 if len(expected) != 1:
-    print(f"FAIL expected exactly one manual-review note about 'unconfined', saw {len(expected)}")
+    print(f"FAIL expected exactly one review note about 'unconfined', saw {len(expected)}")
 if other or len(expected) != 1:
     sys.exit(1)
 print("click-review: only the expected manual review (unconfined)")

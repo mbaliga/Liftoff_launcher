@@ -105,13 +105,14 @@ Rectangle {
             anchors { top: parent.top; topMargin: (home.wide ? 20 : 56) * stage.unit; left: parent.left; right: parent.right }
             property date time: new Date()
             Timer { interval: 1000; repeat: true; running: Qt.application.state === Qt.ApplicationActive; triggeredOnStart: true; onTriggered: { var t = new Date(); if (Math.floor(t / 60000) !== Math.floor(clock.time / 60000)) clock.time = t; } }
-            readonly property string format: stage.memory.clock === "12" ? "h:mm ap" : stage.memory.clock === "24" ? "HH:mm" : ""
+            // Hours and minutes only: the clock turns once a minute, and am or pm would crowd it.
+            readonly property string format: stage.memory.clock === "12" ? "h:mm ap" : stage.memory.clock === "24" ? "HH:mm" : Qt.locale().timeFormat(Locale.ShortFormat).replace(/[:.]ss/, "")
             Text {
                 objectName: "clock"
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: parent.width - 48 * stage.unit; horizontalAlignment: Text.AlignHCenter
                 fontSizeMode: Text.HorizontalFit; minimumPixelSize: 24 * stage.unit
-                text: clock.format !== "" ? Qt.formatTime(clock.time, clock.format).replace(/\s?[ap]m$/i, "") : clock.time.toLocaleTimeString(Qt.locale(), Locale.ShortFormat).replace(/\s?[ap]\.?m\.?$/i, "")
+                text: Qt.formatTime(clock.time, clock.format).replace(/\s?[ap]\.?m\.?\s?/i, "")
                 color: stage.colours.ink; font.pixelSize: (home.wide ? 44 : 84) * stage.unit; font.weight: Font.Thin
             }
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: clock.time.toLocaleDateString(Qt.locale(), "dddd d MMMM"); color: stage.colours.dim; font.pixelSize: 17 * stage.unit }

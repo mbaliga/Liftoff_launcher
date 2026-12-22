@@ -63,7 +63,8 @@ Item {
                 matrix: {
                     if (!card.lay) return Qt.matrix4x4();
                     var m = SM.cardMatrixLocal(card.lay, card.x, card.y, card.width, card.height, arc.width, 2 * arc.centreY, SM.P.persp * arc.k);
-                    return Qt.matrix4x4(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]);
+                    // The third row is left out: Qt draws flat, and a depth of its own would cut the card where it turns away and let it show through screens above.
+                    return Qt.matrix4x4(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], 0, 0, 1, 0, m[12], m[13], m[14], m[15]);
                 }
             }
             Loader {
