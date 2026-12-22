@@ -393,7 +393,7 @@ class StudioSchemaW56Test {
         }
         error("unbalanced call in SettingsTabLayout.kt at $open")
     }
-    private fun literals(args: String) = Regex(""""((?:[^"\\]|\\.)*)"""").findAll(args).map { it.groupValues[1] }.toList()
+    private fun literals(args: String) = Regex(""""((?:[^"\\]++|\\.)*+)"""").findAll(args).map { it.groupValues[1] }.toList()
 
     /** The app's six tabs and their sections, read from the source of `SettingsTabLayout` (the app module is not a dependency of this one). */
     private fun appLayout(): List<AppTab> {

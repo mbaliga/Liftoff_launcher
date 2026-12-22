@@ -40,8 +40,22 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: gradle
+      # Robolectric's Android images are most of the download (about 0.5 GB) and the Gradle cache above may come from a job that does not
+      # need them; fetched by every job of every run, Maven Central answers "too many requests".
+      - id: android-images
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1/org.robolectric
+          key: robolectric-images-${{ hashFiles('*/build.gradle.kts') }}
+          restore-keys: robolectric-images-
       - name: Run the unit tests
         run: ./gradlew --console=plain --continue ${{ matrix.tasks }}
+      - uses: actions/cache/save@v4
+        # The app's tests use all three images, so this job's copy is the complete one.
+        if: always() && matrix.name == 'app' && steps.android-images.outputs.cache-hit != 'true'
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1/org.robolectric
+          key: robolectric-images-${{ hashFiles('*/build.gradle.kts') }}
       - name: Results
         if: always()
         run: python3 tools/ci_test_summary.py
