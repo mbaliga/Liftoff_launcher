@@ -1,0 +1,15 @@
+{
+    "name": "liftoff.mbaliga",
+    "title": "Liftoff",
+    "description": "Your apps on an arc or a globe, one search away",
+    "version": "0.2.0",
+    "maintainer": "A System of Cells <owner@example.invalid>",
+    "architecture": "@CLICK_ARCH@",
+    "framework": "@CLICK_FRAMEWORK@",
+    "hooks": {
+        "liftoff": {
+            "apparmor": "liftoff.apparmor",
+            "desktop": "liftoff.desktop"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Camera
+Icon=camera-app
+Exec=x
+X-Lomiri-Touch=true
