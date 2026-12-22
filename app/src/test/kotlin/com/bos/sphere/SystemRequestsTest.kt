@@ -52,6 +52,9 @@ class SystemRequestsTest {
         rule.waitForIdle()
     }
 
+    /** The role prompt, taken off both of the shadow's lists (it keeps a start for a result on each), so the next one is what came after it. */
+    private fun askedForTheRole() = shadow.nextStartedActivityForResult.also { assertEquals("android.app.role.action.REQUEST_ROLE", shadow.nextStartedActivity?.action) }
+
     /** Android's role prompt closes itself at once unless it is started for a result: it identifies the app by the calling activity. */
     @Test fun CFG_06_theHomeRoleIsAskedForAResultFromThisActivity() {
         homeButton(roleOffered = true)
@@ -65,7 +68,7 @@ class SystemRequestsTest {
 
     @Test fun CFG_06_whenAndroidRefusesWithoutAskingTheHomeAppPageOpens() {
         homeButton(roleOffered = true)
-        val started = shadow.nextStartedActivityForResult
+        val started = askedForTheRole()
         shadow.receiveResult(started.intent, Activity.RESULT_CANCELED, null)
         rule.waitForIdle()
         assertEquals(Settings.ACTION_HOME_SETTINGS, shadow.nextStartedActivity?.action)
@@ -73,7 +76,7 @@ class SystemRequestsTest {
 
     @Test fun CFG_06_aPersonWhoSaysNoIsLeftWhereTheyWere() {
         homeButton(roleOffered = true)
-        val started = shadow.nextStartedActivityForResult
+        val started = askedForTheRole()
         ShadowSystemClock.advanceBy(Duration.ofSeconds(4))
         shadow.receiveResult(started.intent, Activity.RESULT_CANCELED, null)
         rule.waitForIdle()
