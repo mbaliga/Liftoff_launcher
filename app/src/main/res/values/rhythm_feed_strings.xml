@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rhythm feed (rhythm-feed/1): what Android shows when an app such as Ebbflow asks to read Liftoff's hourly counts. -->
+<resources>
+    <string name="rhythm_feed_permission_label">read your activity in Liftoff</string>
+    <string name="rhythm_feed_permission_description">Lets an app you choose, such as Ebbflow, read how often you used Liftoff and when. Only hourly totals: no app names, no searches.</string>
+</resources>

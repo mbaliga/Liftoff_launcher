@@ -46,7 +46,7 @@ class MotionGestureService : Service() {
         runner = ActionRunner(
             this,
             onInternal = { id -> openHome(id) },
-            onAppLaunched = { stores.history.record(it) },
+            onAppLaunched = { stores.history.record(it); RhythmFeedHooks.appLaunched() },
             translate = { com.bos.sphere.core.design.L10n.tr(it) },
         )
         Torch.init(this)
