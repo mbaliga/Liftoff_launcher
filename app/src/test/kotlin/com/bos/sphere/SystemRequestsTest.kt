@@ -2,6 +2,9 @@ package com.bos.sphere
 
 import android.app.Activity
 import android.app.role.RoleManager
+import android.content.ComponentName
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -41,9 +44,22 @@ class SystemRequestsTest {
 
     private val shadow get() = shadowOf(rule.activity)
 
+    /** The phone as it is when someone presses the button: a second home app, and that one is the default. Alone, Liftoff would already be it. */
+    @Suppress("DEPRECATION")
+    private fun anotherHomeIsChosen() {
+        val pm = rule.activity.packageManager
+        val other = ComponentName("com.example.home", "com.example.home.Main")
+        val home = IntentFilter(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_HOME); addCategory(Intent.CATEGORY_DEFAULT) }
+        shadowOf(pm).addActivityIfNotPresent(other)
+        shadowOf(pm).addIntentFilterForActivity(other, home)
+        pm.addPreferredActivity(home, IntentFilter.MATCH_CATEGORY_EMPTY, arrayOf(other), other)
+        assertFalse(DefaultLauncher.isDefault(rule.activity))
+    }
+
     private fun homeButton(roleOffered: Boolean) {
         val roles = shadowOf(rule.activity.getSystemService(RoleManager::class.java))
         if (roleOffered) roles.addAvailableRole(RoleManager.ROLE_HOME)
+        anotherHomeIsChosen()
         rule.setContent {
             val ask = rememberDefaultHomeRequest()
             Text("Make it home", modifier = Modifier.clickable(onClick = ask))
