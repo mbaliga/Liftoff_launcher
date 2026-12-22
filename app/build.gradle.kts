@@ -63,7 +63,7 @@ android {
         minSdk = 31
         targetSdk = 36
         versionCode = liftoffVersionCode
-        versionName = "0.2.0"
+        versionName = "0.2.1"
         buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
         buildConfigField("String", "GIT_DATE", "\"$gitDate\"")
     }

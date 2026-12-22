@@ -217,7 +217,7 @@ abstract class LaunchpadGroupsCases(private val orientation: String) : Launchpad
     }
 
     @Test fun STR_13_rowAction_createAGroupFromTheSheet() {
-        rule.setContent { Themed(false) { Box(Modifier.fillMaxSize()) { GroupAssignContent(lpGColors(), feed[0], GroupsSettings.config.value, NoContacts, feed, {}, {}) } } }
+        rule.setContent { Themed(false) { Box(Modifier.fillMaxSize()) { GroupAssignContent(lpGColors(), feed[0], GroupsSettings.snapshot(), NoContacts, feed, {}, {}) } } }
         rule.onNodeWithTag("grp.newName").performScrollTo().performTextInput("Friends")
         rule.onNodeWithTag("grp.create").performScrollTo().performClick(); rule.waitForIdle()
         assertEquals(listOf("Friends"), GroupsSettings.snapshot().groups.map { it.name })

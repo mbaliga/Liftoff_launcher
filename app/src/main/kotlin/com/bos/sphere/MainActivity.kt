@@ -138,6 +138,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Controller buttons become arrows, Enter and Esc; registered shortcuts and focus keys are handled before Compose sees them (INP-04, INP-20). */
+    // Overriding Activity.dispatchKeyEvent is public API; lint sees androidx's own restricted override in between (a known false alarm).
+    @android.annotation.SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val e = LauncherInput.translate(event)
         if (LauncherInput.onKeyEvent(e)) return true

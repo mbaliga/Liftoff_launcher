@@ -14,6 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
@@ -95,7 +96,7 @@ class EditCardUiTest {
             val dir = if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
             CompositionLocalProvider(LocalLayoutDirection provides dir) {
                 val target = rememberEditCardTarget()
-                val state = mutableStateOf(progress)
+                val state = remember { mutableStateOf(progress) }
                 Box(Modifier.fillMaxSize().background(Color(0xFF0A0B10))) {
                     EditCardHost(
                         progress = state, reduced = false, target = target, pages = pages, current = { current }, appsByKey = byKey, prefs = LauncherPrefs(), isLandscape = landscape,

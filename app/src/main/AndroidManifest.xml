@@ -5,13 +5,13 @@
     <!-- Permissions -->
     <!-- Wave 43 (radarWeb, docs/decisions/radarWebSuggest.md): normal permission, no prompt. Used by exactly one class, core-data WebSuggestHttp.kt: Radar's live web and Play Store suggestions (the typed text to the chosen engine over HTTPS), switchable off in Ground Control > Radar > Web suggestions. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- A home app has to show, search and open every app; this is the use Play names for the permission (docs/store/play-console.md). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
     <!-- W25: ACTION_DELETE shows nothing on Android 9+ without this normal permission; it only lets the system confirmation dialog appear. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- HOM-17: usage access is a special access the user grants in system settings; read-only, never leaves the device. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
     <!-- Wave 58 (docs/decisions/defects58.md): the Health Connect reads and ACTIVITY_RECOGNITION are gone (the status strip that showed steps went in wave 38),
          and so are READ_MEDIA_IMAGES/VIDEO/AUDIO (never requested: file results come from the folders the user picks). PermissionConsumersW58AuditTest lists every
          permission below with the code that uses it. -->

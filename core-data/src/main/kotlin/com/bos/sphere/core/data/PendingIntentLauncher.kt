@@ -41,13 +41,13 @@ object PendingIntentLauncher {
 
     /** The sender's opt-in bundle on Android 14 and later, else null (the option does not exist before). */
     fun options(sdkInt: Int = Build.VERSION.SDK_INT, creatorMode: Boolean = true): Bundle? {
-        if (sdkInt < 34) return null
+        if (sdkInt < 34 || Build.VERSION.SDK_INT < 34) return null
         return runCatching {
             val o = ActivityOptions.makeBasic()
                 .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
             // W42: Android 15 also looks at the mode of the PendingIntent's creator; a trampoline (broadcast or service that starts the
             // activity) is started with the creator's mode, which must not default to blocking.
-            if (sdkInt >= 35 && creatorMode) runCatching { o.setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED) }
+            if (sdkInt >= 35 && Build.VERSION.SDK_INT >= 35 && creatorMode) runCatching { o.setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED) }
             o.toBundle()
         }.getOrNull()
     }
