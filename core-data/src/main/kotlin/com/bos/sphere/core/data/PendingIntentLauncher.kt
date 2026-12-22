@@ -40,14 +40,14 @@ object PendingIntentLauncher {
     }
 
     /** The sender's opt-in bundle on Android 14 and later, else null (the option does not exist before). */
-    fun options(sdkInt: Int = Build.VERSION.SDK_INT): Bundle? {
+    fun options(sdkInt: Int = Build.VERSION.SDK_INT, creatorMode: Boolean = true): Bundle? {
         if (sdkInt < 34) return null
         return runCatching {
             val o = ActivityOptions.makeBasic()
                 .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
             // W42: Android 15 also looks at the mode of the PendingIntent's creator; a trampoline (broadcast or service that starts the
             // activity) is started with the creator's mode, which must not default to blocking.
-            if (sdkInt >= 35) runCatching { o.setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED) }
+            if (sdkInt >= 35 && creatorMode) runCatching { o.setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED) }
             o.toBundle()
         }.getOrNull()
     }
@@ -56,7 +56,8 @@ object PendingIntentLauncher {
     fun fire(pi: PendingIntent?, context: Context? = null, fill: Intent? = null): Boolean {
         if (pi == null) return false
         return try {
-            sender.send(pi, context, fill, options())
+            // The creator's mode belongs to the creation of a PendingIntent; a system that refuses it on a send gets the documented sender option alone.
+            try { sender.send(pi, context, fill, options()) } catch (_: IllegalArgumentException) { sender.send(pi, context, fill, options(creatorMode = false)) }
             true
         } catch (_: PendingIntent.CanceledException) {
             false

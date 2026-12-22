@@ -84,7 +84,10 @@ writes a report through the public API and fails if they drift.
 ## Audits that changed (and why this is not a weakening)
 
 * NFR-19 "no legacy `onBackPressed`" now skips `CrashRecoveryActivity.kt` by name: the vendored screen is a plain `android.widget` Activity that
-  steps back between its two panes. With `enableOnBackInvokedCallback` the platform's default callback still reaches it.
+  steps back between its two panes. (Corrected in the release candidate, December 2026: this record used to say that the platform's default callback
+  still reaches it with `enableOnBackInvokedCallback`. It does not: with the callback on, or target API 36, Android never calls `onBackPressed`, so Back on the
+  report left the whole screen. The app's manifest opts that one activity out until the shared library moves to the back callback;
+  `NFR_19_theCrashScreenStillGetsItsBackPress` ties the two together.)
 * NFR-17 "nothing is logged or printed" skips `CrashReport.kt` and `CrashRecovery.kt` by name: the library writes its own capture to logcat. Logcat
   is device-local; no launcher text is added to it.
 * The two old NFR-17 tests about `CrashShare` and `CrashReportsPane` sharing became: the launcher keeps no report format or share code of its own, the

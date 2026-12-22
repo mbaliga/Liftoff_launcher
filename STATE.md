@@ -1,53 +1,18 @@
-# STATE — Sphere Launcher
+# State: Liftoff
 
-Living handoff. See `README.md` for the module map and `HANDOFF.md`/`ARCHITECTURE.md` for detail.
+Updated 22 December 2026.
 
-## Current state
-- M0–M4 done: daily-drivable landscape coverflow (set-as-default), all-apps globe, type-to-search,
-  pull-down hub, live surface settings, app management, **notifications** feed, and **voice**.
-- Version: `v0.1.0-m1`.
-- M5 (desktop / DeX large-screen mode) is pending.
-- **Pages home** (`:feature-grid`) is now the default style; see README "Pages home". Per-page layouts
-  (grid density / circle / coverflow), physical-corner slots with radial palettes, complications and peek
-  widgets, wheel drawer, touch + motion gestures, network-aware dot grid, XMB settings space with UI tones,
-  new launcher icon. Persisted in SharedPreferences via `LauncherStores` (core-data).
+- **Android**: in testing on Google Play as `com.asoc.liftoff` (the owner shared the testing link on 11 December 2026). The last uploaded bundle was built on 10 December from the working branch.
+- **Release candidate**: the branch `claude/liftoff-release-candidate` brings the working branch (#12), the badge and Android 16 fix (#13), the store texts, the checks on every pull request and a version code that only rises.
+- **Ubuntu Touch**: a separate app picker, not a home screen replacement; on its own branch and pull request.
+- **Studio** (`web/liftoff-studio/`): works from a local file, not published. The app shows no link to it until it is.
 
-## Next steps
-- M5: desktop / DeX external-display layout + windowing.
-- Graduate the hub / settings UI out of `:app/ui` into `:feature-hub` / `:feature-settings` modules.
-- Resolve the tracked `core-design` Hyle-consumer debt (see registry) rather than ad-hoc patches.
+## What is proven and by what
+Unit and Robolectric tests, lint, and an optimised release build, on every pull request. Nothing in this repository can prove how it feels, or what a particular phone maker does to a home app: that is [DEVICE_CHECKS.md](DEVICE_CHECKS.md), and the long lists it was drawn from, `docs/device-checklist.md` and `docs/device-checklist-launchpad.md`.
 
-- Round 2 (owner feedback): edge-to-edge pager, flush status strip, ring-wedge palettes, curved wheel
-  labels, XMB settings with tap-to-configure, discreet default hint, light search overlay, spacing +
-  pinch density, indicator effects, drawer space, theme / icon theming, UI languages, R8 release build.
+## Known and open
+- `docs/SPEC_STATUS.md` lists every requirement with its status. The rows marked partial mostly wait for a measurement on a device.
+- `:core-design` holds a Hyle-like palette of its own: tracked in the registry, not to be fixed here ad hoc.
+- `:feature-sphere` (the first prototype's coverflow and globe) is not part of the app.
 
-## Needs on-device verification (Pages home)
-- Gesture feel (drag-rearrange, pinch, palette slide-select, coverflow ↔ pager hand-off), motion-gesture
-  thresholds on real sensors, widget bind/config flows, background motion service on Android 14/15,
-  network-dot colours on cellular. JVM tests + Robolectric screenshots cover logic and rendering only.
-
-## Owner-verified (on-device behaviour)
-- The build env has no device — all runtime/gesture/render/launcher behaviour is **owner-verified on the phone**.
-- Set-as-default (`ROLE_HOME`), coverflow scrub/launch gestures, globe, search, hub, and voice are owner-confirmed on-device.
-
-## Round 4
-- Bubbles (Apple-Watch-style fisheye field) as a home style and a drawer view (`BubbleField`).
-- Backgrounds: Black / System / Solid / Gradient / Texture / Live (8 live scenes, incl. Ribbon and Bokeh with touch-scatter); `BackgroundLayer`.
-- Settings option panes open full screen with tappable breadcrumbs (`DetailScreen`) and visual, real-component previews (`SettingsPreviews`).
-- Search: contact rows with Call/SMS/Email/WhatsApp/Telegram/Signal, macOS-style refinement chips, web rows (DuckDuckGo default, Play Store; the query is sent as typed, no bang or prefix syntax of our own), `READ_CONTACTS` requested on demand.
-- Three-card onboarding.
-- Not verified on a device. Headless screenshots don't apply per-bubble layer transforms, so the bubble field has only unit tests (math) and no picture. New strings are English-only until translated.
-
-## Round 6
-- Launchpad (notifications centre, BB10-Hub style) as the left page: one swipe right of page one, or the unread strip; can be Off or any app widget full-screen. Grouping (time/app/sender/conversation/flat) and rules per app / sender / conversation / text (hide, mute, pin, auto-clear).
-- Search is now called Radar.
-- Settings sit on the dimmed wallpaper (or pitch black).
-- More wallpapers: 24 solids, 20 gradients, 15 textures, 13 live scenes, Horizon picture and your own photo.
-- Grid: separate across/down spacing, margins, label size, up to 10 columns.
-- Not verified on a device (swipe-to-open gesture, widget hosting on the left page, notification listener behaviour).
-
-## Round 7
-- New home styles: PSP (XMB cross media bar) and Nintendo DSi (3 across, continuous scroll; lengthwise in portrait, across in landscape).
-- Pages style can scroll continuously (Settings → Home screen → Scrolling).
-- Settings regrouped; clock on the corner icons' centre line; no phantom search suggestions.
-- Not verified on a device: gestures/fling in XMB and continuous homes, edge fades.
+Older handoffs and the first architecture notes: `HANDOFF.md` and `ARCHITECTURE.md` (June 2026, history).

@@ -103,7 +103,9 @@ class SettingsTabsW57ModelTest {
         // every name of the table is a real row in at least one state of the settings (no dead entries that would hide a lost row)
         val states = listOf(full, full.copy(spacingV = 0.3f), LauncherPrefs(), LauncherPrefs(homePages = HomePages.Continuous))
         val placed = states.flatMap { p -> SettingsTabLayout.place(buildSettingsTopics(model(p))).placedKeys.values.flatten() }.toSet()
-        val dead = keys.filter { it !in placed }
+        val unpublished = if (com.bos.sphere.ui.LiftoffStudio.PUBLISHED) emptySet() else keys.filter { it.endsWith("/Open Liftoff Studio") }.toSet()
+        assertEquals("only the Studio row waits for something outside the app", if (com.bos.sphere.ui.LiftoffStudio.PUBLISHED) 0 else 1, unpublished.size)
+        val dead = keys.filter { it !in placed && it !in unpublished }
         assertTrue("table rows that never exist: $dead", dead.isEmpty())
     }
 
@@ -116,7 +118,9 @@ class SettingsTabsW57ModelTest {
         // Wave 86 (semanticSearch): one new row (Semantic search toggle) added to Radar's Sources section.
         // Wave 86 (rightSideKinds): one new row (Choose widget, when Right side is set to a widget) added to Side panel's Right edge section.
         // Wave 88 (edgePeekStyle): one new row (Edge style) added to Home's Glance section.
-        assertEquals(mapOf("Home" to 81, "Look" to 25, "Apps" to 9, "Radar" to 18, "Side panel" to 21, "System" to 17), counts)
+        // Release candidate: the Liftoff Studio row is built only once Studio has a published address (System 17 with it).
+        val system = if (com.bos.sphere.ui.LiftoffStudio.PUBLISHED) 17 else 16
+        assertEquals(mapOf("Home" to 81, "Look" to 25, "Apps" to 9, "Radar" to 18, "Side panel" to 21, "System" to system), counts)
         // every tab has sections
         for (t in c) assertTrue("${t.title} has section headers", t.headers.size >= 2)
     }
@@ -146,7 +150,7 @@ class SettingsTabsW57ModelTest {
         assertEquals(listOf("Apps"), tabOf("Hidden apps"))
         assertEquals(listOf("System"), tabOf("Access and privacy"))
         assertEquals(listOf("System"), tabOf("Launcher vibration"))
-        assertEquals(listOf("System"), tabOf("Open Liftoff Studio"))
+        assertEquals("a row to Studio only when there is a Studio to open", if (com.bos.sphere.ui.LiftoffStudio.PUBLISHED) listOf("System") else emptyList(), tabOf("Open Liftoff Studio"))
         assertEquals("the Comms access page is merged into Access and privacy", emptyList<String?>(), tabOf("Access Liftoff asks for"))
     }
 
@@ -212,7 +216,7 @@ class SettingsTabsW57ModelTest {
         // the grants are one search away, inside Access and privacy
         assertTrue(idx.search("microphone").any { it.parent == "Access and privacy" })
         assertTrue(idx.search("do not disturb").any { it.parent == "Access and privacy" })
-        assertTrue(idx.search("studio").any { it.title == "Open Liftoff Studio" })
+        assertEquals(com.bos.sphere.ui.LiftoffStudio.PUBLISHED, idx.search("studio").any { it.title == "Open Liftoff Studio" })
     }
 
     @Test fun CFG_44_groundControlIsSettingsInTheUi() {

@@ -126,17 +126,13 @@
             </intent-filter>
         </activity>
 
-        <!-- Android 14+: Health Connect's "view permission usage" entry point -->
-        <activity-alias
-            android:name="ViewPermissionUsageActivity"
-            android:exported="true"
-            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
-                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
-            </intent-filter>
-        </activity-alias>
+        <!-- The shared crash screen (module :crash-recovery) steps back from its report with onBackPressed, which Android no longer
+             calls for an app that targets 36 or opts in to predictive back: Back left the screen instead. Opted out for this one
+             activity until the shared library moves to the back callback. -->
+        <activity
+            android:name="dev.aarso.crashrecovery.CrashRecoveryActivity"
+            android:enableOnBackInvokedCallback="false"
+            tools:targetApi="34" />
 
         <service
             android:name="com.bos.sphere.core.data.SphereNotificationListener"

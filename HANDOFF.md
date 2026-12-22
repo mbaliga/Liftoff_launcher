@@ -1,5 +1,8 @@
 # Sphere Launcher — Project Handoff
 
+> **History.** Written in June 2026, when the app was called Sphere, and kept as a record. It does not describe Liftoff as it is: see
+> [README.md](README.md) for the modules, [FEATURES.md](FEATURES.md) for what the app does and [STATE.md](STATE.md) for where it stands.
+
 **Date:** June 30, 2026 (Updated)  
 **Session:** https://claude.ai/code/session_01RGSNGtu69P7BGPWJ2H2eh3  
 **Latest Commit:** Add comprehensive feature and architecture documentation

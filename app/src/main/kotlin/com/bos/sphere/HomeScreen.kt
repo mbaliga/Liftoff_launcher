@@ -768,20 +768,23 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer); motion.stop() }
     }
     // The background service shows an ongoing notification; on Android 13+ that needs permission.
-    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val askNotifications = com.bos.sphere.feature.grid.rememberSystemPermission(android.Manifest.permission.POST_NOTIFICATIONS, openSettingsWhenBlocked = false) { granted ->
         if (!granted) {
             android.widget.Toast.makeText(context, com.bos.sphere.core.design.L10n.tr("Motion gestures still run; their notification is hidden"), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
     LaunchedEffect(prefs.motionEnabled, prefs.motionInBackground) {
         if (prefs.motionEnabled && prefs.motionInBackground) {
-            if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            // Asked once each time the background gestures are turned on, not again at every start of the launcher.
+            if (android.os.Build.VERSION.SDK_INT >= 33 && MotionNotificationAsk.due(context) &&
                 context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
             ) {
-                notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                MotionNotificationAsk.asked(context)
+                askNotifications()
             }
             MotionGestureService.start(context)
         } else {
+            MotionNotificationAsk.reset(context)
             MotionGestureService.stop(context)
         }
     }
@@ -850,7 +853,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     val filePermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.data?.let { runCatching { com.bos.sphere.feature.search.palette.FileGrants.persist(appCtx, it) } }
     }
-    val contactsPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val askContacts = com.bos.sphere.feature.grid.rememberSystemPermission(android.Manifest.permission.READ_CONTACTS) { }
+    val requestDefaultHome = rememberDefaultHomeRequest()
     // ---- density change: offer to fill the gaps it leaves
     var capSignature by remember { mutableStateOf<List<Int>?>(null) }
     LaunchedEffect(settingsOpen) {
@@ -1499,7 +1503,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             onLaunch = ::launch,
             onLongPressApp = { menuApp = it },
             onOpenIntent = { i -> runCatching { context.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
-            onRequestContactsPermission = { grantPrompter.ask(com.bos.sphere.core.design.GrantKind.Contacts) { contactsPermission.launch(android.Manifest.permission.READ_CONTACTS) } },
+            onRequestContactsPermission = { grantPrompter.ask(com.bos.sphere.core.design.GrantKind.Contacts) { askContacts() } },
             onDismiss = { searchOpen = false },
             modifier = Modifier.fillMaxSize(),
             settingsSource = settingsSource,
@@ -1697,10 +1701,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 portraitCorners = portraitCorners, landscapeCorners = landscapeCorners, rotation = rotation, // wave 59: the Hotspots editor
                 editCornerIn = { c, land -> editCornerLandscape = land; editCorner = c }, homeCapture = homeCapture,
                 system = SystemLinks(
-                    setDefaultHome = {
-                        val i = DefaultLauncher.requestRoleIntent(context) ?: DefaultLauncher.homeSettingsIntent()
-                        runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    },
+                    setDefaultHome = requestDefaultHome,
                     notificationAccess = {
                         com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Notifications) { // CFG-07
                             runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -2003,10 +2004,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             com.bos.sphere.ui.Onboarding(
                 prefs = prefs,
                 update = { f -> stores.prefs.update(f) },
-                setDefaultHome = {
-                    val i = DefaultLauncher.requestRoleIntent(context) ?: DefaultLauncher.homeSettingsIntent()
-                    runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                },
+                setDefaultHome = requestDefaultHome,
                 onDone = { stores.prefs.update { it.copy(onboardingDone = true) } },
             )
         }

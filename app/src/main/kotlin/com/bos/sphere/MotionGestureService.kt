@@ -84,7 +84,10 @@ class MotionGestureService : Service() {
         getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_HOME) == true
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        // Android 12 and later refuse a foreground start from the background (a START_STICKY restart while another app is the home app):
+        // the gestures then stay off until the launcher opens again, instead of crashing it.
+        val shown = runCatching { startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) }.isSuccess
+        if (!shown) { stopSelf(); return START_NOT_STICKY }
         if (getSystemService(PowerManager::class.java)?.isInteractive != false) sensors.start()
         return START_STICKY
     }
@@ -144,3 +147,13 @@ class MotionGestureService : Service() {
     }
 }
 
+
+/** Whether the notification permission of the background gestures is still to be asked: once per time they are turned on. */
+internal object MotionNotificationAsk {
+    private const val FILE = "grant_history"
+    private const val KEY = "MotionNotification"
+    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+    fun due(context: Context): Boolean = !prefs(context).getBoolean(KEY, false)
+    fun asked(context: Context) { prefs(context).edit().putBoolean(KEY, true).apply() }
+    fun reset(context: Context) { if (!due(context)) prefs(context).edit().remove(KEY).apply() }
+}

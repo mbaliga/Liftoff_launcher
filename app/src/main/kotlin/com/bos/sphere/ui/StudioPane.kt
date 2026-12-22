@@ -20,14 +20,14 @@ import com.bos.sphere.feature.grid.SettingItem
 /**
  * Wave 57 (CFG-43): Liftoff Studio (CFG-34) is the browser editor of a Liftoff setup: the same six sections on a computer, with a drawing of the
  * phone. It writes the files Settings > Backup and restore imports. The site is not published yet, so [URL] is a placeholder (the reserved
- * example.com host, so it can never open somebody else's page); the page says so.
+ * example.com host, so it can never open somebody else's page) and no row of Settings leads here until it is replaced ([PUBLISHED]).
  */
 object LiftoffStudio {
     /** The address used until Studio is published: the reserved example.com host, which can never be somebody else's page. */
     const val PLACEHOLDER_URL = "https://example.com/liftoff/studio/"
     /**
      * Wave 58 (CFG-74): THE address of Liftoff Studio, the one constant to change. Set when published: replace it with the published address
-     * (`<site>/liftoff/studio/`, see web/liftoff-studio/README.md); everything else (the row's "Not published yet", the page's note) follows from it.
+     * (`<site>/liftoff/studio/`, see web/liftoff-studio/README.md); everything else (the Settings row, its search entry, Import a Studio file) follows from it.
      */
     const val URL = PLACEHOLDER_URL
     /** Studio is published once [URL] is not the placeholder. */

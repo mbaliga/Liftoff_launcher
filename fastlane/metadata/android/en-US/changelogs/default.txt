@@ -1,0 +1,7 @@
+• New: choose how the music controls and the notification rail meet the edge of the screen, Notch or Peek.
+• New: set the size of the clock with a slider, and pick its style from drawings.
+• Radar keeps its layout while you type.
+• Fixed: answering a permission question no longer throws you back to the home screen.
+• Fixed: "Set as default" always opens Android's question, or its settings page.
+• Fixed: contact badges in Radar are no longer cut off.
+• Ready for Android 16.
