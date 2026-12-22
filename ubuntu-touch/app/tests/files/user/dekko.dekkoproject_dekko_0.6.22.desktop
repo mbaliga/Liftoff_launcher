@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dekko
+Icon=/nowhere/dekko.svg
+Exec=dekko
+X-Ubuntu-Touch=true
