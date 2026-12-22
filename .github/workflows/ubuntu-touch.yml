@@ -64,9 +64,10 @@ jobs:
           if grep -nE 'TypeError|ReferenceError|Binding loop|Unable to assign|Error compiling|shader compilation failed|Cannot read property' run.log; then exit 1; fi
         shell: bash
       - name: The same without a graphics driver
+        if: ${{ !cancelled() }}
         run: QML_XHR_ALLOW_FILE_READ=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software XDG_CONFIG_HOME="$(mktemp -d)" /usr/lib/qt5/bin/qmltestrunner -input ubuntu-touch/app/tests/tst_liftoff.qml
       - name: Pictures of the screens
-        if: matrix.runner == 'ubuntu-24.04'
+        if: ${{ !cancelled() && matrix.runner == 'ubuntu-24.04' }}
         run: |
           mkdir pics && cd pics
           QML_XHR_ALLOW_FILE_READ=1 LIBGL_ALWAYS_SOFTWARE=1 LANG=C.UTF-8 xvfb-run -a -s '-screen 0 1600x1200x24' /usr/lib/qt5/bin/qmltestrunner -input ../ubuntu-touch/app/tests/pictures.qml

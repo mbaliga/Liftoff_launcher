@@ -26,7 +26,12 @@ Item {
         }
         function past(s) { s.change("onboarded", true); tryVerify(function () { return findChild(s, "first.next") === null; }); return s; }
         function get(s, name) { var o = findChild(s, name); verify(o !== null, name + " is there"); return o; }
-        function tap(s, name) { var o = get(s, name); waitForRendering(s); mouseClick(o, o.width / 2, o.height / 2); }
+        function tap(s, name) {
+            var o = get(s, name);
+            tryVerify(function () { for (var p = o; p && p !== bench; p = p.parent) if (!p.visible || p.opacity < 1) return false; return true; }, 3000, name + " is on screen");
+            wait(20);
+            mouseClick(o, o.width / 2, o.height / 2);
+        }
         function names(list) { return list.map(function (a) { return a.name; }).join(", "); }
 
         function test_01_the_first_run_ends_with_the_choices_made() {
@@ -51,6 +56,12 @@ Item {
             compare(s.memory.onboarded, true);
             compare(s.memory.view, "arc");
             compare(s.entries.length, 6);
+        }
+        function test_02b_ground_control_is_out_of_the_way_from_the_first_moment() {
+            var s = createTemporaryObject(liftoff, bench);
+            compare(get(s, "control").visible, false);
+            s.width = 700;
+            compare(get(s, "control").visible, false);
         }
         function test_03_the_list_is_the_apps_on_the_phone() {
             var s = past(start());
@@ -151,6 +162,7 @@ Item {
             var s = past(start());
             tap(s, "home.control");
             compare(get(s, "control").open, true);
+            tryCompare(get(s, "control"), "x", 0);
             var before = String(s.colours.bottom);
             tap(get(s, "control.view"), "choice.globe");
             compare(get(s, "globe").visible, true);

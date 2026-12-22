@@ -20,10 +20,11 @@ Item {
     signal reset()
     signal closed()
 
-    visible: x < width
+    property real away: open ? 0 : 1   // a share of the width, so that turning the phone or starting up moves nothing
+    Behavior on away { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+    visible: away < 1
     width: parent ? parent.width : 0; height: parent ? parent.height : 0
-    x: open ? 0 : width
-    Behavior on x { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+    x: away * width
 
     MouseArea { anchors.fill: parent }
     Backdrop { anchors.fill: parent; colours: control.colours; unit: control.unit }

@@ -15,7 +15,7 @@ Item {
         id: image
         anchors.fill: parent
         source: icon.picture
-        sourceSize.width: Math.max(128, Math.ceil(icon.width * 2)); sourceSize.height: sourceSize.width
+        sourceSize: { var side = Math.max(128, Math.ceil(icon.width * 2)); return Qt.size(side, side); }
         fillMode: Image.PreserveAspectFit
         asynchronous: true; smooth: true; mipmap: true
         visible: icon.drawn

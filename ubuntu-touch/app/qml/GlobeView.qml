@@ -29,12 +29,12 @@ Item {
     function at(i) { return SM.globeProject(points[i], yaw, pitch, w, h, 1); }
     function nearest() {
         var best = 0, z = -2;
-        for (var i = 0; i < count; i++) { var p = at(i); if (p.pz > z) { z = p.pz; best = i; } }
+        for (var i = 0; i < points.length; i++) { var p = at(i); if (p.pz > z) { z = p.pz; best = i; } }
         return best;
     }
     function itemAt(x, y) {
         var best = -1, z = -2;
-        for (var i = 0; i < count; i++) {
+        for (var i = 0; i < points.length; i++) {
             var p = at(i);
             if (p.op > 0.35 && Math.abs(x - p.sx) <= side * p.sc / 2 && Math.abs(y - p.sy) <= side * p.sc / 2 && p.pz > z) { z = p.pz; best = i; }
         }
@@ -75,17 +75,18 @@ Item {
     Repeater {
         model: globe.count
         delegate: Item {
-            id: item
+            id: spot
             objectName: "point" + index
             readonly property var app: globe.apps[index] || null
-            readonly property var p: SM.globeProject(globe.points[index], globe.yaw, globe.pitch, globe.w, globe.h, 1)
+            // The number of apps can change a moment before their places do.
+            readonly property var p: index < globe.points.length ? SM.globeProject(globe.points[index], globe.yaw, globe.pitch, globe.w, globe.h, 1) : ({ sx: 0, sy: 0, pz: -1, sc: 1, op: 0, visible: false })
             visible: p.visible
             width: globe.side; height: width
             x: p.sx - width / 2; y: p.sy - height / 2; z: p.pz; scale: p.sc; opacity: p.op
             Loader {
                 anchors.fill: parent
-                active: item.visible || status === Loader.Ready
-                sourceComponent: AppIcon { app: item.app; themed: globe.themed; picture: item.app ? globe.pictureOf(item.app) : "" }
+                active: spot.visible || status === Loader.Ready
+                sourceComponent: AppIcon { app: spot.app; themed: globe.themed; picture: spot.app ? globe.pictureOf(spot.app) : "" }
             }
         }
     }

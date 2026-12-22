@@ -109,6 +109,8 @@ Rectangle {
             Text {
                 objectName: "clock"
                 anchors.horizontalCenter: parent.horizontalCenter
+                width: parent.width - 48 * stage.unit; horizontalAlignment: Text.AlignHCenter
+                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 24 * stage.unit
                 text: clock.format !== "" ? Qt.formatTime(clock.time, clock.format).replace(/\s?[ap]m$/i, "") : clock.time.toLocaleTimeString(Qt.locale(), Locale.ShortFormat).replace(/\s?[ap]\.?m\.?$/i, "")
                 color: stage.colours.ink; font.pixelSize: (home.wide ? 44 : 84) * stage.unit; font.weight: Font.Thin
             }

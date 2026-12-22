@@ -48,7 +48,9 @@ Item {
             inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
             enabled: radar.open
             Keys.onEscapePressed: radar.hide()
-            onAccepted: radar.enter()
+            // Taken here and not from onAccepted: an Enter that goes on from here would also open the app at the front of the home.
+            Keys.onReturnPressed: { Qt.inputMethod.commit(); radar.enter(); }
+            Keys.onEnterPressed: { Qt.inputMethod.commit(); radar.enter(); }
             Text { visible: field.text === "" && field.preeditText === ""; text: "Search"; color: radar.colours.dim; font: field.font }
         }
         Glyph { id: shut; objectName: "radar.close"; anchors { right: parent.right; verticalCenter: parent.verticalCenter } name: "close"; label: "Close search"; ink: radar.colours.ink; unit: radar.unit; onTapped: radar.hide() }
