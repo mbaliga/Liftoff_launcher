@@ -40,5 +40,5 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-12650502-i7")
+    robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-14663667-2-i7")
 }

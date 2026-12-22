@@ -15,11 +15,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 /** Wave 23 (CFG-17, NFR-05, NFR-12, NFR-13, SPK-01): the Device checks page is reachable from the Lab, remembers its state and uses public APIs only. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
 class DeviceChecksWiringTest {
     private fun text(path: String): String {
         val dirs = listOf(File("."), File(".."), File("../.."))

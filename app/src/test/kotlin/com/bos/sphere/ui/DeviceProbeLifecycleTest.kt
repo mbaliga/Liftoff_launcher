@@ -11,12 +11,10 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
-import org.robolectric.annotation.Config
 import java.time.Duration
 
 /** Wave 23 review (NFR-05): behaviour of the probe run, not a source scan: it starts after the lead-in, and a stopped activity discards it without a report. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35])
 class DeviceProbeLifecycleTest {
     private fun resumed(): ActivityController<ComponentActivity> = Robolectric.buildActivity(ComponentActivity::class.java).setup()
 

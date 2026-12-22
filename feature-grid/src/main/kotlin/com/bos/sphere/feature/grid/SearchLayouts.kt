@@ -523,7 +523,14 @@ internal fun Orbit(
                     Modifier.secondaryClick { actions.onSecondary(tile) }.radarDragOut(tile, pointer = false).orbitClick(tile, actions),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    androidx.compose.foundation.layout.Box(Modifier.radarSelectedRing(selectedKey == tile.key, androidx.compose.foundation.shape.CircleShape).clip(androidx.compose.foundation.shape.CircleShape)) { TileFace(tile, tileSize) }
+                    // W89 (owner screenshot, blue-circled): a contact's primary-channel badge (ContactFace) is deliberately drawn
+                    // straddling the avatar's own edge, mostly outside its circle - the same way it renders in the flat search
+                    // list, which has no outer clip. Re-clipping it here to the exact same circle sliced the badge down to a
+                    // thin crescent that read as a stray white wedge. Other tile kinds (AppIcon in particular) still need this
+                    // outer clip to force a circular silhouette regardless of the Icon shape setting, so it is skipped only for
+                    // Tile.Person, whose ContactFace already clips its own avatar internally.
+                    val faceClip = if (tile is Tile.Person) Modifier else Modifier.clip(androidx.compose.foundation.shape.CircleShape)
+                    androidx.compose.foundation.layout.Box(Modifier.radarSelectedRing(selectedKey == tile.key, androidx.compose.foundation.shape.CircleShape).then(faceClip)) { TileFace(tile, tileSize) }
                     Text(
                         tile.caption(), color = Color.White.copy(alpha = 0.85f), fontSize = (10 * z).sp, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp),
