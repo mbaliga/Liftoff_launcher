@@ -66,12 +66,12 @@ jobs:
       - name: The same without a graphics driver
         if: ${{ !cancelled() }}
         run: QML_XHR_ALLOW_FILE_READ=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software XDG_CONFIG_HOME="$(mktemp -d)" /usr/lib/qt5/bin/qmltestrunner -input ubuntu-touch/app/tests/tst_liftoff.qml
-      - name: Pictures of the screens
+      - name: Every screen can be drawn and saved (tests/pictures.qml)
         if: ${{ !cancelled() && matrix.runner == 'ubuntu-24.04' }}
         run: |
           mkdir pics && cd pics
           QML_XHR_ALLOW_FILE_READ=1 LIBGL_ALWAYS_SOFTWARE=1 LANG=C.UTF-8 xvfb-run -a -s '-screen 0 1600x1200x24' /usr/lib/qt5/bin/qmltestrunner -input ../ubuntu-touch/app/tests/pictures.qml
-          for f in *.png; do echo "BEGIN $f"; base64 -w 4000 "$f"; echo "END $f"; done
+          test "$(ls *.png | wc -l)" -eq 9 && ls -l
 
   click:
     needs: [logic, qml]

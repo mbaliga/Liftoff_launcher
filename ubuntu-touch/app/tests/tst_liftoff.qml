@@ -85,6 +85,7 @@ Item {
             compare(s.memory.launches["dekko.dekkoproject_dekko"].n, 1);
         }
         function test_04b_arc_a_turned_card_is_drawn_whole_and_never_over_another_screen() {
+            if (bench.GraphicsInfo.api === GraphicsInfo.Software) skip("this is about depth on a graphics chip; the software renderer has none and gives no picture back here");
             var s = past(start()), arc = get(s, "arc");
             arc.pos = 2; wait(300);
             var plain = grabImage(s), side = 86 * arc.k;
