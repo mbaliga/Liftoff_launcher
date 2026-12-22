@@ -1,5 +1,13 @@
 # testFlake (wave 60, CFG-67 / CFG-77): the app suite's rare "Compose did not get idle" flake, and the page editor's hotspots link
 
+## Solved (release candidate, 22 December)
+
+The cause is a Compose state write that nobody announced. Settings objects hold Compose state, and tests without any interface write it. In the app, Compose's global listener announces such writes from the main looper; in a test JVM there may be no listener yet, or its message was thrown away with the previous test's looper. The write stays pending in that Robolectric sandbox. A Compose rule waits for idle before the test's first line, a pending write counts as "not idle", and with Compose 1.7 the waiting itself does not announce it. Hence four million attempts in a minute and an exception with no reason in it.
+
+Why the victims looked random: tests share state only inside one sandbox (same SDK, same graphics mode). In the app module the only Compose classes in the SDK 34 sandbox without native graphics are `SettingsPolishW58PanesTest` and the new `SystemRequestsTest`; everything else there is a plain test that writes settings. On the first CI run of the whole module (run 51138244026) exactly those two classes failed, all twelve of their tests, and nothing else with that exception. Heap, forks and workers only changed who shared a JVM with whom.
+
+The fix: `TestLiftoffApplication` announces pending writes before every test of the module; `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. What follows is the earlier investigation, kept as it was written.
+
 ## 1. The flake (CFG-67's `SettingsPolishW58PanesTest`)
 
 Reported: `:app:testDebugUnitTest`'s three `SettingsPolishW58PanesTest` tests (`CFG_67_aThemesHitLightsItsRow`, `CFG_67_aDrawerShortcutsHitLightsThatSegmentOrTheReset`, `CFG_67_theRadarPanesLightTheirRows`) failed every time in the last two full-suite runs with `androidx.test.espresso.AppNotIdleException: Compose did not get idle after N attempts in 60 SECONDS`, but pass alone or with a handful of other classes.

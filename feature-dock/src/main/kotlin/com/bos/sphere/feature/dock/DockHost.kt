@@ -112,6 +112,8 @@ object SessionUse {
     private val used = LinkedHashSet<String>()
     @Synchronized fun mark(appKey: String) { used.add(appKey) }
     @Synchronized fun all(): Set<String> = used.toSet()
+    /** The process outlives a test, a session does not: a launch in one test must not read as "used this session" in the next. */
+    @Synchronized fun forget() { used.clear() }
 }
 
 /**
