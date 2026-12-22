@@ -86,7 +86,6 @@ Item {
         }
         function test_04b_arc_a_turned_card_is_drawn_whole_and_never_over_another_screen() {
             var s = past(start()), arc = get(s, "arc");
-            s.width = 1000; s.height = 600;
             arc.pos = 2; wait(300);
             var plain = grabImage(s), side = 86 * arc.k;
             arc.opacity = 0; wait(50);
@@ -97,7 +96,7 @@ Item {
                 return { x: Math.round(at.x), y: Math.round(at.y) };
             }
             function differs(a, b) { return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) > 0.15; }
-            var parts = [-0.42, -0.2, 0.2, 0.42];
+            var parts = [-0.45, -0.2, 0.2, 0.45];
             for (var i = 0; i < parts.length; i++) {
                 var p = edge(parts[i]);
                 verify(differs(plain.pixel(p.x, p.y), bare.pixel(p.x, p.y)), "drawn at " + parts[i] + ", " + p.x + " " + p.y);
@@ -105,11 +104,13 @@ Item {
             get(s, "control").open = true;
             tryCompare(get(s, "control"), "x", 0);
             wait(50);
-            var covered = grabImage(s), far = edge(-0.42);
-            s.change("view", "globe"); wait(50);
-            get(s, "control").open = true;
+            var covered = grabImage(s);
+            arc.opacity = 0; wait(50);
             var without = grabImage(s);
-            verify(!differs(covered.pixel(far.x, far.y), without.pixel(far.x, far.y)), "nothing of the card shows on top of Ground Control");
+            for (i = 0; i < parts.length; i++) {
+                p = edge(parts[i]);
+                verify(!differs(covered.pixel(p.x, p.y), without.pixel(p.x, p.y)), "nothing of the card shows on top of Ground Control at " + parts[i]);
+            }
         }
         function test_05_arc_a_drag_scrubs_and_settles_on_a_card() {
             var s = past(start()), arc = get(s, "arc"), y = arc.centreY;
