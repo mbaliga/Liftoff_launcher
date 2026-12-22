@@ -2,11 +2,13 @@
 
 ## Solved (release candidate, 22 December)
 
-The cause is a Compose state write that nobody announced. Settings objects hold Compose state, and tests without any interface write it. In the app, Compose's global listener announces such writes from the main looper; in a test JVM there may be no listener yet, or its message was thrown away with the previous test's looper. The write stays pending in that Robolectric sandbox. A Compose rule waits for idle before the test's first line, a pending write counts as "not idle", and with Compose 1.7 the waiting itself does not announce it. Hence four million attempts in a minute and an exception with no reason in it.
+The cause is Compose state that is written and never announced. Compose announces writes from a message on the main looper, and a Compose rule waits until none is pending. It sets that up once per process, with a flag that says a message is on its way. Settings objects hold Compose state, and many tests write one and end. Robolectric then empties the looper: the message is gone, the flag stays up, and Compose never posts another. From there on every Compose rule in the same Robolectric sandbox waits in vain, millions of attempts, and the exception names no reason.
 
 Why the victims looked random: tests share state only inside one sandbox (same SDK, same graphics mode). In the app module the only Compose classes in the SDK 34 sandbox without native graphics are `SettingsPolishW58PanesTest` and the new `SystemRequestsTest`; everything else there is a plain test that writes settings. On the first CI run of the whole module (run 51138244026) exactly those two classes failed, all twelve of their tests, and nothing else with that exception. Heap, forks and workers only changed who shared a JVM with whom.
 
-The fix: `TestLiftoffApplication` announces pending writes before every test of the module; `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. What follows is the earlier investigation, kept as it was written.
+A first fix only announced what was left over before each test. Run 51151596825 showed that this was half of it: the wait before a test's first line was gone, and the same tests then waited after `setContent`, since their own writes were not announced either.
+
+The fix: `TestLiftoffApplication` clears what is left and gives each test an announcer of its own. `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. The wave 48 finding, that one failed dialog test made every later one hang, is the same mechanism. What follows is the earlier investigation, kept as it was written.
 
 ## 1. The flake (CFG-67's `SettingsPolishW58PanesTest`)
 
