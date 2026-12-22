@@ -119,6 +119,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putBoolean("searchWeb", next.searchWeb).putBoolean("webSuggestions", next.webSuggestions).putBoolean("searchContacts", next.searchContacts)
             .putBoolean("semanticSearch", next.semanticSearch)
             .putString("leftPage", next.leftPage.name).putBoolean("launchpadRail", next.launchpadRail).putString("lpTheme", next.launchpadTheme.name)
+            .putString("edgePeekStyle", next.edgePeekStyle.name)
             .putString("settingsBackdrop", next.settingsBackdrop.name).putFloat("settingsDim", next.settingsDim)
             .putFloat("spacingV", next.spacingV).putFloat("gridBias", next.gridBias).putFloat("gridInsetX", next.gridInsetX).putFloat("gridInsetTop", next.gridInsetTop)
             .putFloat("gridInsetBottom", next.gridInsetBottom).putFloat("labelScale", next.labelScale)
@@ -132,6 +133,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putString("wpPagesSlot1", next.pagesSlot1.id).putString("wpPagesSlot2", next.pagesSlot2.id)
             .also { WallpaperPictureKeys.write(it, "wpGlance", next.glancePicture, next.glanceSystemDim); WallpaperPictureKeys.write(it, "wpPages", next.pagesPicture, next.pagesSystemDim) }
             .putString("radarIntensity", next.radarIntensity.name).putString("radarSignalForce", next.radarSignalForce.name).putString("radarBackground", next.radarBackground.name)
+            .putBoolean("radarMicOnHeadset", next.radarMicOnHeadset)
             .putBoolean("searchActions", next.searchActions).putBoolean("searchDeep", next.searchDeep)
             .putBoolean("onboardingDone", next.onboardingDone)
             .putBoolean("alwaysKeyboard", next.alwaysKeyboard)
@@ -268,6 +270,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             rightWidgetId = DeviceBound.rightWidgetOf(sp, device, d.rightWidgetId),
             launchpadRail = sp.getBoolean("launchpadRail", d.launchpadRail),
             launchpadTheme = enumOr(sp.getString("lpTheme", null), d.launchpadTheme),
+            edgePeekStyle = enumOr(sp.getString("edgePeekStyle", null), d.edgePeekStyle),
             settingsBackdrop = runCatching { SettingsBackdrop.valueOf(sp.getString("settingsBackdrop", null) ?: "") }.getOrDefault(d.settingsBackdrop),
             settingsDim = sp.getFloat("settingsDim", d.settingsDim),
             spacingV = sp.getFloat("spacingV", d.spacingV),
@@ -283,6 +286,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             radarIntensity = enumOr(sp.getString("radarIntensity", null), d.radarIntensity),
             radarSignalForce = enumOr(sp.getString("radarSignalForce", null), d.radarSignalForce),
             radarBackground = enumOr(sp.getString("radarBackground", null), d.radarBackground),
+            radarMicOnHeadset = sp.getBoolean("radarMicOnHeadset", d.radarMicOnHeadset),
             searchFiles = sp.getBoolean("searchFiles", d.searchFiles),
             searchActions = sp.getBoolean("searchActions", d.searchActions),
             searchDeep = sp.getBoolean("searchDeep", d.searchDeep),

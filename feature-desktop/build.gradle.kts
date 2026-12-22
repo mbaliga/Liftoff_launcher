@@ -13,7 +13,7 @@ val robolectricJars = tasks.register<Copy>("robolectricJars") {
 
 android {
     namespace = "com.bos.sphere.feature.desktop"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31

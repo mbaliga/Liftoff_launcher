@@ -318,7 +318,12 @@ internal fun SearchScreen(
     PaletteTraceEffects(query) // NFR-03 / NFR-04: trace sections for the macrobenchmarks
     // Wave 57 (previewAll): in the Settings Preview's sandbox Radar never takes the focus nor raises (or lowers) the keyboard.
     val sandbox = com.bos.sphere.core.design.LocalPreviewSandbox.current
-    if (!sandbox) LaunchedEffect(Unit) {
+    // Wave 92 (owner): a mic-capable accessory connected, with the setting on, means the keyboard would just be in the way of
+    // the one tap to speak - so Radar leaves it down. It never starts listening on its own; that still takes an explicit press.
+    val micInsteadOfKeyboard = remember(context, voiceOn, prefs.radarMicOnHeadset) {
+        voiceOn && prefs.radarMicOnHeadset && AudioInputDetector.hasExternalMicInput(context)
+    }
+    if (!sandbox && !micInsteadOfKeyboard) LaunchedEffect(Unit) {
         delay(60) // let the overlay draw its first frame before the IME animates
         runCatching { focus.requestFocus(); keyboard?.show() }
     }

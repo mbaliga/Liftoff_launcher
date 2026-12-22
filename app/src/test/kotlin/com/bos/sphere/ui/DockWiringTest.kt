@@ -29,6 +29,7 @@ import org.robolectric.annotation.GraphicsMode
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35])
 class DockWiringTest {
     @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
@@ -114,7 +115,8 @@ class DockWiringTest {
         assertEquals(listOf("dock"), order)
     }
 
-    @Test fun INP_05_theRealControllerKeepsTheFocusRequestPendingForTheRailThatAppearsAfterTheOverlayCloses() {
+    @Test @Config(sdk = [35])
+    fun INP_05_theRealControllerKeepsTheFocusRequestPendingForTheRailThatAppearsAfterTheOverlayCloses() {
         val controller = DockController()
         var overlay = true
         FocusDockRouting.focusDock(LauncherCommand.FocusDock, overlayOpen = overlay, closeOverlays = { overlay = false }, dock = controller::handle)

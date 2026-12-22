@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       applicationId:
-        description: "Override applicationId (-Pliftoff.applicationId=<id>); leave blank for the default (com.bos.sphere)"
+        description: "-Pliftoff.applicationId=<id>; the Play Console listing is com.asoc.liftoff, not the code's own com.bos.sphere namespace"
         required: false
-        default: ""
+        default: "com.asoc.liftoff"
 
 permissions:
   contents: read
@@ -20,7 +20,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Full history, not actions/checkout's default single-commit shallow clone: app/build.gradle.kts' versionCode is
+      # `git rev-list --count HEAD`, so a shallow checkout silently built every release as versionCode 1 (Play Console
+      # then refuses the upload as a duplicate of whatever version code it already has).
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:

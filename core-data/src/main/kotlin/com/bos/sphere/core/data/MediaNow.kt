@@ -28,6 +28,13 @@ data class MediaInfo(
     val canNext: Boolean,
     /** STR-06: album art or the player's display icon, scaled to [MediaLogic.ART_PX] at most; null when the player gives none. */
     val artwork: android.graphics.Bitmap? = null,
+    /** Wave 93 (the Peek edge style's media card, owner reference image): the session's own playback position/duration and the
+     *  clock basis for estimating how far it has moved on since, so a progress bar can read as live without polling the player. */
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+    /** [android.media.session.PlaybackState.getLastPositionUpdateTime]'s basis: elapsed-realtime millis, not wall-clock. */
+    val positionUpdateTime: Long = 0L,
+    val playbackSpeed: Float = 1f,
 )
 
 /** Android-free rules for mapping a playback state and choosing among sessions. */
@@ -97,6 +104,18 @@ object MediaLogic {
 
     /** Title shown when the player gives none. */
     fun displayTitle(title: String?, fallback: String): String = title?.takeIf { it.isNotBlank() } ?: fallback
+
+    /**
+     * Wave 93 (the Peek edge style's media card): 0..1 through the track, estimated forward from the session's last reported
+     * position by how long ago that was (elapsed-realtime, [PlaybackState.getLastPositionUpdateTime]'s own clock), at its
+     * reported speed, only while playing (paused/stopped positions do not move on their own). A duration of zero or less is
+     * unknown: 0f, never a divide-by-zero.
+     */
+    fun progressFraction(positionMs: Long, durationMs: Long, positionUpdateTime: Long, playbackSpeed: Float, playing: Boolean, nowElapsedRealtime: Long): Float {
+        if (durationMs <= 0L) return 0f
+        val moved = if (playing) (nowElapsedRealtime - positionUpdateTime).coerceAtLeast(0L) * playbackSpeed else 0f
+        return ((positionMs + moved) / durationMs.toFloat()).coerceIn(0f, 1f)
+    }
 }
 
 /**
@@ -112,6 +131,11 @@ interface MediaPort : MediaCommands.Target {
     val title: String?
     val artist: String?
     val artwork: android.graphics.Bitmap?
+    /** Wave 93: defaulted so the existing test fake need not implement them (a progress bar is Peek-only, see [MediaInfo]). */
+    val positionMs: Long get() = 0L
+    val durationMs: Long get() = 0L
+    val positionUpdateTime: Long get() = 0L
+    val playbackSpeed: Float get() = 1f
     val sessionActivity: PendingIntent?
     /** Calls [onChange] (main thread) on every playback-state or metadata change, and when the session is destroyed. */
     fun register(onChange: () -> Unit)
@@ -128,6 +152,10 @@ private class ControllerPort(val c: MediaController, private val handler: Handle
     override val artwork: android.graphics.Bitmap? get() = c.metadata?.let {
         it.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) ?: it.getBitmap(MediaMetadata.METADATA_KEY_ART) ?: it.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
     }
+    override val positionMs: Long get() = c.playbackState?.position?.coerceAtLeast(0L) ?: 0L
+    override val durationMs: Long get() = c.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.coerceAtLeast(0L) ?: 0L
+    override val positionUpdateTime: Long get() = c.playbackState?.lastPositionUpdateTime ?: 0L
+    override val playbackSpeed: Float get() = c.playbackState?.playbackSpeed ?: 1f
     override val sessionActivity: PendingIntent? get() = c.sessionActivity
     private var cb: MediaController.Callback? = null
 
@@ -394,6 +422,7 @@ object MediaNow {
             canPrev = MediaCommands.enabled(MediaCommands.Cmd.Previous, actions),
             canNext = MediaCommands.enabled(MediaCommands.Cmd.Next, actions),
             artwork = artworkOf(c.artwork),
+            positionMs = c.positionMs, durationMs = c.durationMs, positionUpdateTime = c.positionUpdateTime, playbackSpeed = c.playbackSpeed,
         )
     }
 

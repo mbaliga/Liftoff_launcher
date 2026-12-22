@@ -35,7 +35,7 @@ val releaseKeystorePath: String? = System.getenv("LIFTOFF_UPLOAD_KEYSTORE_PATH")
 
 android {
     namespace = "com.bos.sphere"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         // CFG-20: the application ID is an open owner decision (docs/decisions/CFG-20.md). The default is unchanged; a trial
@@ -43,7 +43,7 @@ android {
         // (it uses packageName), so the Kotlin namespace stays com.bos.sphere either way.
         applicationId = (findProperty("liftoff.applicationId") as String?)?.takeIf { it.isNotBlank() } ?: "com.bos.sphere"
         minSdk = 31
-        targetSdk = 35
+        targetSdk = 36
         versionCode = gitCount
         versionName = "0.2.0"
         buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
