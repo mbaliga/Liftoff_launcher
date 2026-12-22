@@ -8,10 +8,11 @@ name: Build signed release
 on:
   workflow_dispatch:
     inputs:
-      applicationId:
-        description: "-Pliftoff.applicationId=<id>; the Play Console listing is com.asoc.liftoff, not the code's own com.bos.sphere namespace"
+      lab:
+        description: "List the Lab (developer checks) in Ground Control; leave off for anything users get"
+        type: boolean
         required: false
-        default: "com.asoc.liftoff"
+        default: false
 
 permissions:
   contents: read
@@ -20,12 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Full history, not actions/checkout's default single-commit shallow clone: app/build.gradle.kts' versionCode is
-      # `git rev-list --count HEAD`, so a shallow checkout silently built every release as versionCode 1 (Play Console
-      # then refuses the upload as a duplicate of whatever version code it already has).
+      # The version code is the commit time (app/build.gradle.kts), so a shallow clone is enough.
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -43,11 +40,11 @@ jobs:
           LIFTOFF_UPLOAD_KEY_ALIAS: ${{ secrets.LIFTOFF_UPLOAD_KEY_ALIAS }}
           LIFTOFF_UPLOAD_KEY_PASSWORD: ${{ secrets.LIFTOFF_UPLOAD_KEY_PASSWORD }}
         run: |
-          APP_ID_ARG=""
-          if [ -n "${{ inputs.applicationId }}" ]; then
-            APP_ID_ARG="-Pliftoff.applicationId=${{ inputs.applicationId }}"
-          fi
-          ./gradlew :app:assembleRelease :app:bundleRelease $APP_ID_ARG
+          ./gradlew --console=plain :app:assembleRelease :app:bundleRelease -Pliftoff.lab="${{ inputs.lab }}"
+
+      # Fails, before anything is kept, when the bundle has the wrong application ID, an old version code or the debug key.
+      - name: What was built
+        run: python3 tools/aab_info.py app/build/outputs/bundle/release/app-release.aab --expect-id com.asoc.liftoff --above 636 --not-debug-key
 
       - name: Remove the decoded keystore
         if: always()

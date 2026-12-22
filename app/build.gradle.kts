@@ -12,11 +12,26 @@ fun git(vararg args: String): String = providers.exec {
 }.standardOutput.asText.get().trim()
 val gitSha = git("rev-parse", "--short", "HEAD").ifEmpty { "unknown" }
 val gitDate = git("show", "-s", "--format=%cs", "HEAD").ifEmpty { "unknown" }
-val gitCount = git("rev-list", "--count", "HEAD").toIntOrNull() ?: 1
 
-// CFG-17: whether the Lab category is listed in release builds. Default true while the project is alpha; the owner flips
-// the default before a public build, or a build passes -Pliftoff.lab=false.
-val labVisibleRelease: Boolean = (findProperty("liftoff.lab") as String?)?.trim()?.lowercase() != "false"
+// The Play version code. It used to be the commit count, which goes DOWN when a long branch is squash-merged (636 commits on
+// the branch the 10 December bundles came from, 14 on main after a squash), and is 1 in a shallow clone. It is now the
+// commit time: minutes since versionCodeEpochSeconds, above a fixed base that clears every code uploaded so far. A squash, merge
+// or rebase always makes a commit with a later committer time, so the code rises whatever the merge style, and the same
+// commit always builds the same code. tools/check_version_code.sh proves it on every pull request.
+val versionCodeBase = 1_000 // highest code ever built for Play before this scheme: 636 (7c55030c, 10 December 2026)
+val versionCodeEpochSeconds = 1_796_083_200L // 2026-12-01T00:00:00Z
+val gitTimeSeconds = git("show", "-s", "--format=%ct", "HEAD").toLongOrNull()
+val liftoffVersionCode: Int = versionCodeBase + (((gitTimeSeconds ?: versionCodeEpochSeconds) - versionCodeEpochSeconds) / 60L).coerceIn(0L, 2_000_000_000L).toInt()
+
+// CFG-20: the Play listing is com.asoc.liftoff. Every release build (APK and bundle) gets that ID by default; a trial APK can
+// use another with -Pliftoff.applicationId=<id>, but a bundle with any other ID is refused (checkPlayIdentity below).
+// Debug and benchmark builds keep com.bos.sphere, so they install beside the Play app.
+val playApplicationId = "com.asoc.liftoff"
+val trialApplicationId: String? = (findProperty("liftoff.applicationId") as String?)?.trim()?.takeIf { it.isNotBlank() }
+
+// CFG-17: whether the Lab category (spikes and developer checks) is listed in release builds. Hidden by default now that the
+// app is on Play; a build for a tester who runs the spikes passes -Pliftoff.lab=true. Debug builds always list it.
+val labVisibleRelease: Boolean = (findProperty("liftoff.lab") as String?)?.trim()?.lowercase() == "true"
 
 // INP-01, INP-05: the app module's own JVM + Robolectric test setup (same offline runtime jars as feature-grid).
 val robolectricRuntime14: Configuration by configurations.creating { isTransitive = false }
@@ -42,13 +57,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // CFG-20: the application ID is an open owner decision (docs/decisions/CFG-20.md). The default is unchanged; a trial
-        // build can use another one with -Pliftoff.applicationId=<id> without editing this file. Code never reads the literal
-        // (it uses packageName), so the Kotlin namespace stays com.bos.sphere either way.
-        applicationId = (findProperty("liftoff.applicationId") as String?)?.takeIf { it.isNotBlank() } ?: "com.bos.sphere"
+        // CFG-20: debug and benchmark builds. Release builds take the Play ID (androidComponents, below). Code never reads
+        // the literal (it uses packageName), and the Kotlin namespace stays com.bos.sphere either way.
+        applicationId = trialApplicationId ?: "com.bos.sphere"
         minSdk = 31
         targetSdk = 36
-        versionCode = gitCount
+        versionCode = liftoffVersionCode
         versionName = "0.2.0"
         buildConfigField("String", "GIT_SHA", "\"$gitSha\"")
         buildConfigField("String", "GIT_DATE", "\"$gitDate\"")
@@ -71,7 +85,7 @@ android {
             buildConfigField("boolean", "LAB_VISIBLE", "true")
         }
         release {
-            // CFG-17: alpha default is visible so spikes can run on the release APK; -Pliftoff.lab=false hides it (docs/decisions/CFG-17.md).
+            // CFG-17: hidden unless -Pliftoff.lab=true (docs/decisions/CFG-17.md).
             buildConfigField("boolean", "LAB_VISIBLE", labVisibleRelease.toString())
             // Optimised (R8) build for daily use. Signed with the real upload key when CI supplies one
             // (LIFTOFF_UPLOAD_KEYSTORE_* secrets, see .github/workflows/release-build.yml); otherwise falls
@@ -115,6 +129,38 @@ android {
             test.systemProperty("robolectric.dependency.dir", robolectricJarDir.get().asFile.absolutePath)
         }
     }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.applicationId.set(trialApplicationId ?: playApplicationId)
+    }
+}
+
+// CFG-20: a bundle is only ever built for Play, so it must carry the listing's ID and a real, rising version code.
+val checkPlayIdentity = tasks.register("checkPlayIdentity") {
+    group = "verification"
+    description = "Fails when a release bundle would carry the wrong application ID or a version code Play has already seen."
+    val id = trialApplicationId ?: playApplicationId
+    val expected = playApplicationId
+    val code = liftoffVersionCode
+    val base = versionCodeBase
+    val hasCommitTime = gitTimeSeconds != null
+    doLast {
+        println("Play identity: applicationId=$id versionCode=$code")
+        if (id != expected) throw GradleException("A release bundle must be built as $expected, not $id (-Pliftoff.applicationId is for trial APKs).")
+        if (!hasCommitTime || code <= base) throw GradleException("No usable commit time for the version code (got $code): build from a git checkout.")
+    }
+}
+tasks.matching { it.name == "packageReleaseBundle" || it.name == "bundleRelease" }.configureEach { dependsOn(checkPlayIdentity) }
+
+// Used by tools/check_version_code.sh and the workflows.
+tasks.register("printPlayIdentity") {
+    group = "help"
+    description = "Prints the release application ID and version code of this commit."
+    val id = trialApplicationId ?: playApplicationId
+    val code = liftoffVersionCode
+    doLast { println("applicationId=$id"); println("versionCode=$code") }
 }
 
 dependencies {
