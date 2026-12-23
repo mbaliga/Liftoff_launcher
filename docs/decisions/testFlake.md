@@ -8,7 +8,14 @@ Why the victims looked random: tests share state only inside one sandbox (same S
 
 A first fix only announced what was left over before each test. Run 51151596825 showed that this was half of it: the wait before a test's first line was gone, and the same tests then waited after `setContent`, since their own writes were not announced either.
 
-The fix: `TestLiftoffApplication` clears what is left and gives each test an announcer of its own. `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. The wave 48 finding, that one failed dialog test made every later one hang, fits the same mechanism. With the fix the module's tests take 154 seconds in CI instead of 861, and none ends in that exception (run 51168873204). What follows is the earlier investigation, kept as it was written.
+The fix: `TestLiftoffApplication` clears what is left and gives each test an announcer of its own. `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. The wave 48 finding, that one failed dialog test made every later one hang, fits the same mechanism. With the fix the module's tests take 154 seconds in CI instead of 861, and none ends in that exception (run 51168873204). 
+
+Three tests were left after that, each with a cause of its own (23 December):
+- `TourRecreateSmokeTest`, "the normal home after Carry on", failed only in a run at 22:16 UTC. A real defect: safe mode's two buttons sat in one row, the first one names the snapshot's date and time, and from 10 o'clock (one more digit) it took all the width of a 360 dp phone, so Carry on could not be tapped. The buttons wrap now; `StateScreensTest` holds it.
+- `SettingsRailTest` in landscape counted coloured samples over the whole screen and had always 135 of the 150 it wanted once an earlier test no longer lent it a louder theme: the cards have been neutral since wave 54. It looks into every card now.
+- `DockDialogsW24Test`'s session dialog waited 0.15 s of real time for a window to go; it uses the wait its neighbours use.
+
+What follows is the earlier investigation, kept as it was written.
 
 ## 1. The flake (CFG-67's `SettingsPolishW58PanesTest`)
 

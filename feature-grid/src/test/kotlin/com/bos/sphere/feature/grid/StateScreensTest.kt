@@ -6,12 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import com.bos.sphere.core.data.HomeStyle
 import com.bos.sphere.core.data.LauncherPrefs
 import com.bos.sphere.core.data.OnboardingFlow
@@ -165,6 +167,19 @@ class StateScreensTest {
         rule.onNodeWithText("Mango").performClick()
         assertEquals(1, restored); assertEquals(1, carried); assertEquals("Mango", opened)
         assertTrue(drawn(shoot("cfg09-safemode-dark")) > 400)
+    }
+
+    /** The label holds a date and a time: "10:16 PM" is one digit longer than "9:16 PM", and that digit used to take Carry on off a narrow phone. */
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h720dp-port-xhdpi")
+    fun CFG_09_aLongSnapshotDateLeavesCarryOnWholeAndTappableOnANarrowPhone() {
+        var carried = 0
+        safeMode("12/22/26, 10:16\u202FPM", carry = { carried++ })
+        rule.onNodeWithText("Restore last snapshot", substring = true).assertIsDisplayed()
+        val b = rule.onNodeWithText("Carry on").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("one line of text with its padding, got ${b.right - b.left} x ${b.bottom - b.top}", b.right - b.left > 70.dp && b.bottom - b.top < 48.dp && b.right <= 344.dp)
+        rule.onNodeWithText("Carry on").performClick()
+        assertEquals(1, carried)
+        assertTrue(drawn(shoot("cfg09-safemode-narrow-long-date")) > 400)
     }
 
     @Test fun CFG_09_withoutASnapshotItSaysSoAndOffersNoRestore() {

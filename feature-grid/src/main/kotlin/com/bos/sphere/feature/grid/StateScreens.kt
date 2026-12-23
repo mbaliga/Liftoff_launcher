@@ -6,6 +6,8 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -104,6 +106,7 @@ class SafeApp(val key: String, val label: String)
  * CFG-09: the minimal surface after a crash loop: alphabetical app names, no widgets, no wallpaper layers, no Radar. The
  * host ([com.bos.sphere.ui.SafeModeScreen]) supplies the apps and what the buttons do.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SafeModeView(
     apps: List<SafeApp>,
@@ -122,7 +125,8 @@ fun SafeModeView(
                 L10n.tr("Liftoff stopped twice in a row right after starting, so widgets and extras are off. Your apps still open from here."),
                 color = HyleColors.Ink, fontSize = 13.sp, modifier = Modifier.padding(vertical = 8.dp),
             )
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The buttons wrap: the snapshot's date and time make the first one wide, and in one row "10:16 PM" left no room for Carry on on a 360 dp phone.
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (restoreLabel != null) TextButtonPill(L10n.tr("Restore last snapshot (%s)", restoreLabel), primary = true, onClick = onRestore)
                 TextButtonPill(L10n.tr("Carry on"), onClick = onCarryOn)
             }

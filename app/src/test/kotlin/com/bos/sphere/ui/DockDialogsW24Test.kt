@@ -116,13 +116,6 @@ class DockDialogsW24Test {
     private fun settleDialogs() { val end = System.nanoTime() + 10_000_000_000L; while (showing().isNotEmpty() && System.nanoTime() < end) { Thread.sleep(25); idle(300) } }
     private fun top(): Dialog = showing().last()
 
-    /**
-     * True once no dialog window shows. Closing a Compose dialog leaves composition on one frame and the window's dismiss runs on a later
-     * pass of the looper, so a single idle right after the state change can still see the window (the old "dialog left showing" flake):
-     * idle in steps, up to a few seconds of looper time, until it is gone.
-     */
-    private fun noneShowing(): Boolean { repeat(10) { if (showing().isEmpty()) return true; idle(300) }; return showing().isEmpty() }
-
     private fun composeRoot(v: View): ViewRootForTest? {
         if (v is ViewRootForTest) return v
         if (v is ViewGroup) for (i in 0 until v.childCount) composeRoot(v.getChildAt(i))?.let { return it }
@@ -224,7 +217,8 @@ class DockDialogsW24Test {
         click(session, "Save")
         assertEquals("Study", saved)
         assertFalse(open)
-        assertTrue("Save closes the first window before the second opens", noneShowing())
+        settleDialogs() // removing the window waits for a real thread, not only for looper time: a busy machine needed more than the 0.15 s this gave it
+        assertTrue("Save closes the first window before the second opens", showing().isEmpty())
 
         saved = null
         androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { open = true }
