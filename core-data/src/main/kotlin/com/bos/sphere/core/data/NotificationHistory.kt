@@ -95,12 +95,15 @@ object NotificationHistoryCodec {
  *   one line per entry. Reading, appending and rewriting run on [io] (a background thread), never on the caller; [entries] changes at once.
  * - Ongoing and progress notifications (music, a running download) are not history; a repeat of the same text under the same key is not a new entry.
  * - Clearing the shade only flags entries dismissed. Entries leave history only through [delete] or [deleteAll] (the user's explicit Delete history).
+ * - With [keep] off nothing new is kept: a notification is listed while it is in the shade, is never written to the file and is gone from the list when it
+ *   leaves the shade. What was kept before stays until it is deleted.
  */
 class NotificationHistoryStore(
     private val file: File,
     private val io: Executor = SHARED_IO,
     private val max: Int = NotificationHistoryCodec.MAX,
     private val slack: Int = NotificationHistoryCodec.SLACK,
+    keep: Boolean = true,
 ) {
     private val lock = Any()
     private val map = LinkedHashMap<String, HistoryEntry>()
@@ -113,6 +116,22 @@ class NotificationHistoryStore(
     private val early = ArrayList<HistoryEntry>()
     private val unwritten = ArrayList<HistoryEntry>()
     private var rewritePending = false
+    /** Ids that are in memory only: they arrived while [keep] was off. */
+    private val unsaved = HashSet<String>()
+
+    @Volatile var keep: Boolean = keep
+        private set
+
+    /** Turned on again, what is in the shade now is kept from here on. */
+    fun keepNew(on: Boolean) {
+        synchronized(lock) {
+            if (keep == on) return
+            keep = on
+            if (!on || unsaved.isEmpty()) return
+            unsaved.clear()
+        }
+        write(emptyList(), rewrite = true)
+    }
 
     init { io.execute { load() } }
 
@@ -140,13 +159,14 @@ class NotificationHistoryStore(
         if (map.size <= max) return
         val keep = NotificationHistoryCodec.bound(map.values, max)
         map.clear(); keep.forEach { map[it.id] = it }
+        unsaved.retainAll(map.keys)
     }
 
     private fun write(changed: List<HistoryEntry>, rewrite: Boolean = false) {
         synchronized(lock) {
             publish()
             if (!loaded) return
-            if (rewrite) rewritePending = true else unwritten += changed
+            if (rewrite) rewritePending = true else unwritten += changed.filter { it.id !in unsaved }
         }
         io.execute {
             synchronized(lock) {
@@ -167,9 +187,10 @@ class NotificationHistoryStore(
         runCatching {
             file.parentFile?.mkdirs()
             val tmp = File(file.parentFile, file.name + ".tmp")
-            tmp.writeText(map.values.sortedBy { it.timeMillis }.joinToString("") { NotificationHistoryCodec.encode(it) + "\n" })
+            val kept = map.values.filter { it.id !in unsaved }.sortedBy { it.timeMillis }
+            tmp.writeText(kept.joinToString("") { NotificationHistoryCodec.encode(it) + "\n" })
             if (!tmp.renameTo(file)) { file.writeText(tmp.readText()); tmp.delete() }
-            lines = map.size
+            lines = kept.size
         }
     }
 
@@ -179,6 +200,7 @@ class NotificationHistoryStore(
      */
     fun observe(feed: List<HubNotification>) {
         val changed = ArrayList<HistoryEntry>()
+        var dropped = false
         synchronized(lock) {
             val live = HashSet<String>()
             for (n in feed) {
@@ -196,11 +218,16 @@ class NotificationHistoryStore(
                         shortcutId = n.shortcutId.orEmpty(), userId = n.profileId,
                         category = n.category ?: if (n.isMessaging) "msg" else "", priority = n.priority,
                     )
+                    // An older text of a notification that is not kept goes when a newer one replaces it.
+                    if (newest != null && unsaved.remove(newest.id)) { map.remove(newest.id); dropped = true }
+                    if (!keep) unsaved += e.id
                     map[e.id] = e; changed += e
                 }
             }
-            for (e in map.values.toList()) if (!e.dismissed && e.key !in live) { val u = e.copy(dismissed = true); map[u.id] = u; changed += u }
-            if (changed.isEmpty()) return
+            for (e in map.values.toList()) if (!e.dismissed && e.key !in live) {
+                if (unsaved.remove(e.id)) { map.remove(e.id); dropped = true } else { val u = e.copy(dismissed = true); map[u.id] = u; changed += u }
+            }
+            if (changed.isEmpty() && !dropped) return
             boundMap()
         }
         write(changed)
@@ -231,13 +258,13 @@ class NotificationHistoryStore(
 
     /** The user's explicit "delete" of single entries (a rewrite of the file). */
     fun delete(ids: Collection<String>) {
-        synchronized(lock) { val set = ids.toSet(); if (set.none { it in map }) return; set.forEach { map.remove(it) } }
+        synchronized(lock) { val set = ids.toSet(); if (set.none { it in map }) return; set.forEach { map.remove(it); unsaved.remove(it) } }
         write(emptyList(), rewrite = true)
     }
 
     /** The user's explicit "Delete history" (after a confirmation). */
     fun deleteAll() {
-        synchronized(lock) { if (map.isEmpty()) return; map.clear() }
+        synchronized(lock) { if (map.isEmpty()) return; map.clear(); unsaved.clear() }
         write(emptyList(), rewrite = true)
     }
 
@@ -252,7 +279,13 @@ object NotificationHistory {
     @Volatile private var store: NotificationHistoryStore? = null
 
     fun init(context: Context): NotificationHistoryStore =
-        store ?: synchronized(this) { store ?: NotificationHistoryStore(File(context.applicationContext.filesDir, NotificationHistoryStore.RELATIVE_PATH)).also { store = it } }
+        store ?: synchronized(this) { store ?: NotificationHistoryStore(File(context.applicationContext.filesDir, NotificationHistoryStore.RELATIVE_PATH), keep = keepPref(context)).also { store = it } }
+
+    /** The "Keep notification history" switch, stored with the other Comms options; the listener can start before any screen has. */
+    const val KEEP_FILE = "launchpad_hub"
+    const val KEEP_KEY = "keepHistory"
+    fun keepPref(context: Context): Boolean = TolerantPrefs.of(context.applicationContext, KEEP_FILE).getBoolean(KEEP_KEY, true)
+    fun setKeep(on: Boolean) { store?.keepNew(on) }
 
     /** Null before [init]. */
     fun get(): NotificationHistoryStore? = store

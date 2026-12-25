@@ -92,6 +92,16 @@ enum class PageTransition(val label: String) { Slide("Slide"), Fade("Fade"), Zoo
 /** Light or dark Launchpad (System follows the phone). */
 enum class LaunchpadTheme(val label: String) { Dark("Dark"), Light("Light"), System("Follow the phone") }
 
+/**
+ * Wave 88 (owner, with a side-by-side reference image of a notch-style and a "peek"-style phone status area):
+ * Notch = the current organic bulge/cutout that tapers down to zero width at the screen edge (EdgeBulgeShape /
+ * NotchShape). Peek = a flat-sided panel flush with the edge instead, as if the screen had shrunk away a little to
+ * reveal it - no taper, so content never sits in a near-zero-width zone (see launchpadRailEdgeBulge4.md for why
+ * that taper caused real spillage under Notch). Applies to both the Glance music controls (top) and the
+ * Launchpad rail (left) together - one shared setting, not independent per element.
+ */
+enum class EdgePeekStyle(val label: String) { Notch("Notch"), Peek("Peek") }
+
 enum class SettingsBackdrop(val label: String) { Wallpaper("Background, dimmed"), Black("Pitch black") }
 
 /**
@@ -286,6 +296,10 @@ data class LauncherPrefs(
     /** The narrow strip of unread counts at the left edge of page one. */
     val launchpadRail: Boolean = true,
     val launchpadTheme: LaunchpadTheme = LaunchpadTheme.Dark,
+    /** Wave 88: the look of the music controls and the Launchpad rail where they meet the screen edge - the
+     *  current organic bulge that tapers to the edge (Notch), or a flat panel flush with the edge (Peek), as
+     *  if the home content itself had shrunk away to reveal it. One shared setting for both. */
+    val edgePeekStyle: EdgePeekStyle = EdgePeekStyle.Notch,
     val settingsBackdrop: SettingsBackdrop = SettingsBackdrop.Wallpaper,
     /** How much the wallpaper is dimmed behind Settings, 0..1. */
     val settingsDim: Float = 0.7f,
@@ -299,7 +313,7 @@ data class LauncherPrefs(
     val gridInsetBottom: Float = 0f,
     /** App label text scale. */
     val labelScale: Float = 1f,
-    val searchLayout: SearchLayout = SearchLayout.Filmstrip,
+    val searchLayout: SearchLayout = SearchLayout.Orbit,
     /** The page the Home button returns to. */
     val homePage: Int = 0,
     val pageTransition: PageTransition = PageTransition.Slide,
@@ -312,6 +326,10 @@ data class LauncherPrefs(
     val radarSignalForce: SignalForce = SignalForce.Live,
     /** Wave 30 (radarDim): Radar's own background, Dimmed wallpaper (default) or True black. */
     val radarBackground: RadarBackground = RadarBackground.Dimmed,
+    /** Wave 92 (owner): with a mic-capable accessory connected (wired headset, Bluetooth, USB), opening Radar skips
+     *  raising the keyboard so voice is the one tap in front of you; still never starts listening on its own -
+     *  conditional on the accessory being plugged in, never the default with no headset. Off by default. */
+    val radarMicOnHeadset: Boolean = false,
     val searchActions: Boolean = true,
     /** Ask installed Fylz / Fotoz for deep (text-in-image, content) matches. */
     val searchDeep: Boolean = true,

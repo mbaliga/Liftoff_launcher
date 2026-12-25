@@ -1,6 +1,16 @@
 # Decision: CFG-20, package identity (application ID)
 
-**Status: open (owner decision). CFG-20 is not met.** The application ID is still `com.bos.sphere`. Nothing in this stream changes it. The requirement says the ID is decided before any public or store build; that decision is the owner's, so the acceptance criterion cannot be ticked from code.
+**Status: decided.** The owner created the Play listing as `com.asoc.liftoff` and the signed bundles of 10 December 2026 carry it, so that is Liftoff's application ID for good (option B below). The Kotlin namespace stays `com.bos.sphere`.
+
+How the build keeps to it (`app/build.gradle.kts`):
+
+- **Release builds are `com.asoc.liftoff`** without any flag. Debug and benchmark builds stay `com.bos.sphere`, so a developer build updates the developer build already on a phone instead of touching the Play one.
+- **A bundle with another ID cannot be built.** `checkPlayIdentity` runs before the bundle is packaged and fails for any other ID; `-Pliftoff.applicationId=<id>` still works for a trial APK. The signed-release workflow then reads the ID back out of the finished bundle (`tools/aab_info.py`).
+- **The version code only rises.** It was the commit count, which falls when a long branch is squash-merged (636 commits on the branch the last bundles came from, 14 on main), and Play refuses a lower code. It is now 1000 plus the minutes between 1 December 2026 and the commit's time. `tools/check_version_code.sh` proves on every pull request that a squash, a merge and a rebase all give a code at least as high as the branch's.
+
+One consequence for a phone that still has an old `com.bos.sphere` build signed with another key: both declare the permission `com.bos.sphere.permission.READ_SEARCH`, and Android refuses the second app when the two signatures differ. Uninstall the old build first.
+
+The rest of this record is the audit and the options as they stood before the decision.
 
 ## Why it matters
 
@@ -16,7 +26,7 @@ Changing the application ID later makes Android treat the new build as a differe
 
 ## Scaffolding added (non-breaking)
 
-- `app/build.gradle.kts` reads `-Pliftoff.applicationId=<id>`; with no property the ID is exactly `com.bos.sphere`. This lets a trial build with the candidate ID be installed beside the current one to check that nothing depends on the literal. Test: `CFG_20_defaultApplicationIdIsUnchangedAndOverridableByProperty`.
+- `app/build.gradle.kts` reads `-Pliftoff.applicationId=<id>`; with no property the ID was exactly `com.bos.sphere` (now: `com.asoc.liftoff` for release builds). This lets a trial build with the candidate ID be installed beside the current one to check that nothing depends on the literal. Test: `CFG_20_releaseBuildsCarryThePlayIdAndABundleCannotCarryAnother`.
 - Guard tests (`CFG_20_*` in `core-data`) fail if a literal `ComponentName("com.bos...")` or a literal package is introduced in main code, so the audit above stays true.
 
 ## Product flavours (`core` / `elevated`): not added, on purpose
@@ -36,8 +46,6 @@ Section 5 names two flavours. Adding `productFlavors` now would change task name
 
 Decide before the closed beta. If the name Liftoff is staying, take B now: the only users affected are alpha testers, the state export already carries everything that is theirs, and the cost only grows. If the name is not settled (section 16 also lists a trademark check), take A and revisit before any store listing, accepting a one-time migration for alpha testers then.
 
-## To close this item
+## Closed
 
-1. Owner picks A, B, C or D.
-2. If B or D: set `applicationId` (the default in `app/build.gradle.kts`), update the three benchmark files, decide on the automation action strings, and (for D) add the flavour dimension together with the `checkReleaseApkSize` path change.
-3. Install over the previous build on a device to confirm what the user sees (not possible without a device here).
+Option B, with the ID `com.asoc.liftoff`. The benchmark files still target `com.bos.sphere`, which is right: the benchmark build type keeps that ID. The automation action strings (`com.bos.sphere.action.*`) are unchanged on purpose, so automations keep working.

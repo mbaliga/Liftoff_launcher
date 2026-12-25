@@ -44,6 +44,13 @@ class IconOverrideStore(context: Context) {
         _pack.value = packageName
         sp.edit().putString("pack", packageName).apply()
     }
+
+    /** Reads the file again after an import or a restore wrote it (CFG-02). */
+    fun reload() {
+        _overrides.value = IconOverrideCodec.decode(sp.getString("overrides", "") ?: "")
+        _pack.value = sp.getString("pack", null)
+        _themed.value = sp.getBoolean("themed", false)
+    }
 }
 
 /** Badge display options (HOM-09): dots only, or dots with a count. */

@@ -44,6 +44,6 @@ fun Modifier.trackedForLaunchpad(trail: LaunchpadFocusTrail, requester: FocusReq
 @androidx.compose.runtime.Composable
 fun RestoreFocusOnExit() {
     val trail = LocalLaunchpadFocusTrail.current
-    androidx.compose.runtime.remember(trail) { trail?.capture() }
+    androidx.compose.runtime.remember(trail) { trail?.also { it.capture() } } // during composition, before the leaving element loses its focus
     DisposableEffect(trail) { onDispose { trail?.restore() } }
 }

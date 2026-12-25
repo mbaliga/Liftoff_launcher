@@ -98,7 +98,7 @@ class DockSheetW55Test {
     private lateinit var manager: WorkspaceManager
 
     @Before fun setUp() {
-        L10n.setLanguage("en"); DockInput.dialogHook = {}; log.clear()
+        L10n.setLanguage("en"); DockInput.dialogHook = {}; log.clear(); SessionUse.forget()
         ReducedMotionTesting.force(MotionPrefs(0f, 0f, 0f)) // snap: the geometry is asserted at rest; one test turns motion on
         manager = WorkspaceRepository.get(context)
         manager.setDock { DockSettings(enabled = true) }

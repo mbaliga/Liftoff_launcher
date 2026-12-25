@@ -768,20 +768,23 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer); motion.stop() }
     }
     // The background service shows an ongoing notification; on Android 13+ that needs permission.
-    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val askNotifications = com.bos.sphere.feature.grid.rememberSystemPermission(android.Manifest.permission.POST_NOTIFICATIONS, openSettingsWhenBlocked = false) { granted ->
         if (!granted) {
             android.widget.Toast.makeText(context, com.bos.sphere.core.design.L10n.tr("Motion gestures still run; their notification is hidden"), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
     LaunchedEffect(prefs.motionEnabled, prefs.motionInBackground) {
         if (prefs.motionEnabled && prefs.motionInBackground) {
-            if (android.os.Build.VERSION.SDK_INT >= 33 &&
+            // Asked once each time the background gestures are turned on, not again at every start of the launcher.
+            if (android.os.Build.VERSION.SDK_INT >= 33 && MotionNotificationAsk.due(context) &&
                 context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
             ) {
-                notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                MotionNotificationAsk.asked(context)
+                askNotifications()
             }
             MotionGestureService.start(context)
         } else {
+            MotionNotificationAsk.reset(context)
             MotionGestureService.stop(context)
         }
     }
@@ -850,7 +853,8 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     val filePermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.data?.let { runCatching { com.bos.sphere.feature.search.palette.FileGrants.persist(appCtx, it) } }
     }
-    val contactsPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val askContacts = com.bos.sphere.feature.grid.rememberSystemPermission(android.Manifest.permission.READ_CONTACTS) { }
+    val requestDefaultHome = rememberDefaultHomeRequest()
     // ---- density change: offer to fill the gaps it leaves
     var capSignature by remember { mutableStateOf<List<Int>?>(null) }
     LaunchedEffect(settingsOpen) {
@@ -1313,6 +1317,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                     topLeftHotspot = com.bos.sphere.core.data.Corner.TopLeft in glanceDrawn, topRightHotspot = com.bos.sphere.core.data.Corner.TopRight in glanceDrawn,
                     musicWidth = prefs.musicLineWidth, // wave 59: Fit around corners or Full width
                     regular = if (regularShown) signalReading to batteryReading else null, low = prefs.indicatorLow, // wave 55: the regular battery and signal indicators
+                    edgePeekStyle = prefs.edgePeekStyle, // wave 88: Notch (default) or Peek
                 )
                 if (glanceClockEditing) com.bos.sphere.feature.grid.GlanceClockEditShield() // wave 50: dimmed like the home editor does, and inert
             }
@@ -1387,7 +1392,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         // Wave 22 (tour): also not while the Recents panel is open: the pushed-aside home card's sliver sits on the left edge, and the handle drawn over it opened Launchpad instead of returning home.
         if (!leftOpen && !rightOpen && !homeEdit.active && HomeChromeRules.shows(landing, ChromeElement.LeftHandle, chromeSettings)) { // W45: the left notification tray (and the handles) are hidden while editing
             if (HomeChromeRules.shows(landing, ChromeElement.Rail, chromeSettings)) {
-                com.bos.sphere.ui.LaunchpadRail(onOpen = { leftOpen = true }, modifier = Modifier.align(leftEdge))
+                com.bos.sphere.ui.LaunchpadRail(onOpen = { leftOpen = true }, modifier = Modifier.align(leftEdge), peekStyle = prefs.edgePeekStyle)
             }
             if (HomeChromeRules.shows(landing, ChromeElement.WaitingIndicator, chromeSettings)) {
                 if (quietLeft) com.bos.sphere.ui.LaunchpadWaitingIndicator(onOpen = { leftOpen = true }, quiet = true, modifier = Modifier.align(leftEdge).offset(y = (-(HomeChromeRules.HANDLE_HEIGHT_DP / 2f + 20f)).dp))
@@ -1498,7 +1503,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             onLaunch = ::launch,
             onLongPressApp = { menuApp = it },
             onOpenIntent = { i -> runCatching { context.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } },
-            onRequestContactsPermission = { grantPrompter.ask(com.bos.sphere.core.design.GrantKind.Contacts) { contactsPermission.launch(android.Manifest.permission.READ_CONTACTS) } },
+            onRequestContactsPermission = { grantPrompter.ask(com.bos.sphere.core.design.GrantKind.Contacts) { askContacts() } },
             onDismiss = { searchOpen = false },
             modifier = Modifier.fillMaxSize(),
             settingsSource = settingsSource,
@@ -1615,6 +1620,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         remember(context) { com.bos.sphere.core.data.CommsScaleSettings.init(context); com.bos.sphere.ui.CommsOptions.init(context); true }
         val commsDefaultView by com.bos.sphere.ui.CommsOptions.defaultView.collectAsState() // wave 29: the Default view row shows the live value
         val commsClearShade by com.bos.sphere.ui.CommsOptions.clearFromShade.collectAsState() // W42: the shade toggle shows the live value
+        val commsKeepHistory by com.bos.sphere.ui.CommsOptions.keepHistory.collectAsState()
         val commsWidgetsOn by com.bos.sphere.ui.CommsOptions.widgetsSection.collectAsState() // W52: the Widgets section switch and its place show the live values
         val commsWidgetsSlot by com.bos.sphere.ui.CommsOptions.widgetsSlot.collectAsState()
         val commsScalePct by com.bos.sphere.core.data.CommsScaleSettings.percent.collectAsState() // wave 28: the Comms size row shows the live value
@@ -1636,7 +1642,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 com.bos.sphere.feature.search.palette.ThirdPartyProviders.discover(context, com.bos.sphere.feature.search.palette.PaletteHost.get(context).prefs.approvedSources()).map { it.packageName to it.label }
             }.getOrDefault(emptyList())
         }
-        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, rightWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
+        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, rightWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsKeepHistory, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
             buildSettingsCategories(
             SettingsModel(
                 setup = setupState,
@@ -1696,10 +1702,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 portraitCorners = portraitCorners, landscapeCorners = landscapeCorners, rotation = rotation, // wave 59: the Hotspots editor
                 editCornerIn = { c, land -> editCornerLandscape = land; editCorner = c }, homeCapture = homeCapture,
                 system = SystemLinks(
-                    setDefaultHome = {
-                        val i = DefaultLauncher.requestRoleIntent(context) ?: DefaultLauncher.homeSettingsIntent()
-                        runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    },
+                    setDefaultHome = requestDefaultHome,
                     notificationAccess = {
                         com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Notifications) { // CFG-07
                             runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -2002,10 +2005,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             com.bos.sphere.ui.Onboarding(
                 prefs = prefs,
                 update = { f -> stores.prefs.update(f) },
-                setDefaultHome = {
-                    val i = DefaultLauncher.requestRoleIntent(context) ?: DefaultLauncher.homeSettingsIntent()
-                    runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                },
+                setDefaultHome = requestDefaultHome,
                 onDone = { stores.prefs.update { it.copy(onboardingDone = true) } },
             )
         }

@@ -4,7 +4,9 @@ Owner (wave 18): "the first circle should have apps most frequently searched for
 
 ## Reading of PAL-18
 
-PAL-18 says: "When the active input is keyboard or pointer, results default to Flat unless the user has pinned a layout." That rule is kept as written. `RadarLayoutPolicy.effective` still turns the layout into Flat for a hardware keyboard or pointer that is not pinned, and the wave 20 change (`RadarLayoutPolicy.showsFlatList`) only decides what an Orbit or Filmstrip layout does while typing. So: touch users on Orbit keep the rings; people with a keyboard get Flat unless they pinned Orbit (then they get the typed Orbit, walked with the arrows, PAL-07). The Filmstrip still gives way to the typed list (not asked to change).
+PAL-18 says: "When the active input is keyboard or pointer, results default to Flat unless the user has pinned a layout." That rule is kept as written. `RadarLayoutPolicy.effective` still turns the layout into Flat for a hardware keyboard or pointer that is not pinned, and the wave 20 change (`RadarLayoutPolicy.showsFlatList`) only decides what an Orbit or Filmstrip layout does while typing. So: touch users on Orbit or Filmstrip keep their own look; people with a keyboard get Flat unless they pinned Orbit or Filmstrip (then they get the typed layout, walked with the arrows, PAL-07).
+
+Wave 89 (owner: "the Filmstrip option does nothing"): the Filmstrip used to give way to the plain Flat list the moment a query was typed, which made it indistinguishable from choosing Flat outright for anything but the empty-query browsing state. `showsFlatList` now only returns true for the Flat layout itself, so the Filmstrip carousel stays up and keeps filtering as you type, the same way the Orbit's rings do.
 
 ## Typed Orbit
 

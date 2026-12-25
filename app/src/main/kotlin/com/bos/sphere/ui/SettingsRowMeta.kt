@@ -190,13 +190,13 @@ internal object SettingsRowMeta {
 
     /** The English titles of the panes and the rows each one holds; the row titles are translated here. */
     private fun paneEntries(): Map<String, List<PaneEntry>> = mapOf(
-        "Export, import and restore" to listOf(
+        "Export, import and restore" to listOfNotNull(
             PaneEntry(PaneIds.BACKUP_EXPORT, L10n.tr("Export setup…"), listOf("backup", "save", "file", "download")),
             PaneEntry(PaneIds.BACKUP_EXPORT_SETTINGS, L10n.tr("Export settings only…"), listOf("backup", "save", "file")),
             PaneEntry(PaneIds.BACKUP_IMPORT, L10n.tr("Import setup…"), listOf("restore", "load", "file", "open")),
             PaneEntry(PaneIds.BACKUP_IMPORT_LAYOUT, L10n.tr("Import layout from another launcher…"), listOf("migrate", "launcher3", "move", "switch launcher")),
             PaneEntry(PaneIds.BACKUP_SNAPSHOT, L10n.tr("Take a snapshot now"), listOf("restore point", "backup", "undo", "history")),
-            PaneEntry(PaneIds.BACKUP_IMPORT_STUDIO, L10n.tr("Import a Studio file…"), listOf("studio", "browser", "web editor", "configurator")),
+            if (LiftoffStudio.PUBLISHED) PaneEntry(PaneIds.BACKUP_IMPORT_STUDIO, L10n.tr("Import a Studio file…"), listOf("studio", "browser", "web editor", "configurator")) else null,
         ),
         "Access and privacy" to GrantKind.entries.map { k ->
             PaneEntry(PaneIds.access(k), L10n.tr(GrantGateLogic.copy(k).title), ACCESS_WORDS[k].orEmpty(), L10n.tr(GrantGateLogic.copy(k).button))

@@ -211,7 +211,7 @@ internal fun PreviewStageContent(capture: HomeCapture, subject: PreviewSubject, 
                         PreviewSandbox(hw, hh) {
                             FixedHomeChrome(
                                 media = PreviewSamples.MUSIC, showMusic = true, controlsSeconds = prefs.glanceControlsSeconds, onPrevious = {}, onPlayPause = {}, onNext = {},
-                                topLeftHotspot = tl, topRightHotspot = tr, musicWidth = prefs.musicLineWidth,
+                                topLeftHotspot = tl, topRightHotspot = tr, musicWidth = prefs.musicLineWidth, edgePeekStyle = prefs.edgePeekStyle,
                             )
                         }
                         Badge(L10n.tr("Sample"), Modifier.align(Alignment.TopEnd))

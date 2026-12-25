@@ -62,6 +62,8 @@ enum class GrantStage {
 object GrantGateLogic {
     const val NOT_NOW = "Not now"
     const val STAYS_ON_DEVICE = "Stays on this device. Nothing is sent anywhere."
+    /** Notifications are also kept (NotificationHistory), so their explanation says so before the access is asked for. */
+    const val STAYS_WITH_HISTORY = "Stays on this device. Comms keeps a history here until you delete it. Nothing is sent anywhere."
 
     fun stage(granted: Boolean, askedBefore: Boolean): GrantStage = when {
         granted -> GrantStage.Granted
@@ -76,7 +78,7 @@ object GrantGateLogic {
         GrantKind.Notifications -> GrantCopy(
             "Show notifications here",
             "Reads the title, text and actions of your notifications, and which media is playing, so Comms and the media strip can show them.",
-            STAYS_ON_DEVICE, "Allow notification access",
+            STAYS_WITH_HISTORY, "Allow notification access",
             "Notification access is still off, so Comms and the media strip stay empty.",
         )
         GrantKind.UsageAccess -> GrantCopy(

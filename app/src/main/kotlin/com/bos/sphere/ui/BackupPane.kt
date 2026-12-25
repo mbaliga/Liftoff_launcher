@@ -56,9 +56,9 @@ fun backupCategory(resetAll: (() -> Unit)? = null): SettingCategory = SettingCat
     L10n.tr("Backup"),
     Glyphs.Info,
     listOfNotNull(
-        SettingItem.Pane(L10n.tr("Export, import and restore"), Glyphs.Info, L10n.tr("One file or five snapshots")) { BackupPane { reloadAfterStateChange(it) } },
+        SettingItem.Pane(L10n.tr("Export, import and restore"), Glyphs.Info, L10n.tr("One file or five snapshots")) { BackupPane(studio = LiftoffStudio.PUBLISHED) { reloadAfterStateChange(it) } },
         crashReportsItem(),
-        studioSettingItem(), // wave 57 (CFG-43): Liftoff Studio, the browser editor
+        if (LiftoffStudio.PUBLISHED) studioSettingItem() else null, // wave 57 (CFG-43): Liftoff Studio, the browser editor; no row leads to a page that does not exist yet
         // Wave 56 (CFG-30): every preference back to its default; the host takes a snapshot first and offers Undo. User data (layout, hidden apps, shortcuts, rules) stays.
         resetAll?.let { r ->
             SettingItem.Action(SettingsResetFlow.ALL_TITLE, Glyphs.Sliders, "", confirm = SettingsResetFlow.ALL_BODY, confirmLabel = SettingsResetFlow.CONFIRM, onClick = r)

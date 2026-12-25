@@ -19,6 +19,7 @@ import com.bos.sphere.core.design.GrantKind
 import com.bos.sphere.core.design.HyleColors
 import com.bos.sphere.core.design.L10n
 import com.bos.sphere.feature.grid.ActionRow
+import com.bos.sphere.feature.grid.rememberSystemPermission
 import com.bos.sphere.feature.search.palette.FileGrants
 
 /**
@@ -30,8 +31,8 @@ fun AccessPane() {
     val ctx = LocalContext.current
     val prompter = rememberGrantPrompter()
     var tick by remember { mutableIntStateOf(0) }
-    val contacts = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
-    val mic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { tick++ }
+    val askContacts = rememberSystemPermission(android.Manifest.permission.READ_CONTACTS) { tick++ }
+    val askMicrophone = rememberSystemPermission(android.Manifest.permission.RECORD_AUDIO) { tick++ }
     val folder = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         r.data?.data?.let { runCatching { FileGrants.persist(ctx, it) } }
         tick++
@@ -46,8 +47,8 @@ fun AccessPane() {
                 prompter.ask(row.kind) {
                     GrantSupport.markAsked(ctx, row.kind)
                     when (row.kind) {
-                        GrantKind.Contacts -> contacts.launch(android.Manifest.permission.READ_CONTACTS)
-                        GrantKind.Microphone -> mic.launch(android.Manifest.permission.RECORD_AUDIO)
+                        GrantKind.Contacts -> askContacts()
+                        GrantKind.Microphone -> askMicrophone()
                         GrantKind.Folders -> folder.launch(FileGrants.pickerIntent())
                         else -> GrantSupport.request(ctx, row.kind)
                     }

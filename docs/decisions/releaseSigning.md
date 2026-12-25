@@ -61,3 +61,7 @@ references the existing secrets by name, resolved by GitHub Actions itself at ru
   the resulting artifacts.
 - No automatic trigger (e.g. on a version tag) was added; the workflow only runs when started by hand, matching
   how the only other existing workflow in this repo behaves.
+
+## Later
+
+The bundles of 10 December 2026 were built by this workflow and uploaded. Since then the workflow no longer asks for an application ID (a release build is always `com.asoc.liftoff`, see [CFG-20.md](CFG-20.md)) and it reads the ID, the version code and the signing certificate back out of the finished bundle, failing the run before anything is kept if one of them is wrong.

@@ -1,0 +1,112 @@
+# Checks for every pull request and for main: lint, unit tests, a debug build, an optimised release build (debug key), the Play
+# identity (application ID and version code) and the Studio page's own tests.
+# Read-only: no secrets, nothing is published, signed with the real key or uploaded anywhere.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Unit tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: app
+            tasks: ":app:testDebugUnitTest"
+          - name: feature-grid
+            tasks: ":feature-grid:testDebugUnitTest"
+          - name: feature-launchpad, dock, desktop, search, sphere
+            tasks: ":feature-launchpad:testDebugUnitTest :feature-dock:testDebugUnitTest :feature-desktop:testDebugUnitTest :feature-search:testDebugUnitTest :feature-sphere:testDebugUnitTest"
+          - name: core, search-engine, crash-recovery
+            tasks: ":core-data:testDebugUnitTest :core-design:testDebugUnitTest :core-quality:testDebugUnitTest :core-catalog:testDebugUnitTest :core-capabilities:testDebugUnitTest :core-input:testDebugUnitTest :core-launch:testDebugUnitTest :core-signals:testDebugUnitTest :crash-recovery:testDebugUnitTest :search-engine:test"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      # Robolectric's Android images are most of the download (about 0.5 GB) and the Gradle cache above may come from a job that does not
+      # need them; fetched by every job of every run, Maven Central answers "too many requests".
+      - id: android-images
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1/org.robolectric
+          key: robolectric-images-${{ hashFiles('*/build.gradle.kts') }}
+          restore-keys: robolectric-images-
+      - name: Run the unit tests
+        run: ./gradlew --console=plain --continue ${{ matrix.tasks }}
+      - uses: actions/cache/save@v4
+        # The app's tests use all three images, so this job's copy is the complete one.
+        if: always() && matrix.name == 'app' && steps.android-images.outputs.cache-hit != 'true'
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1/org.robolectric
+          key: robolectric-images-${{ hashFiles('*/build.gradle.kts') }}
+      - name: Results
+        if: always()
+        run: python3 tools/ci_test_summary.py
+
+  build-and-lint:
+    name: Lint and debug build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Debug build
+        run: ./gradlew --console=plain :app:assembleDebug
+      - name: Lint
+        run: ./gradlew --console=plain --continue lintDebug
+      - name: Lint findings
+        if: always()
+        run: find . -path '*/build/reports/lint-results-debug.txt' -print -exec cat {} \;
+
+  release-build:
+    name: Release build and Play identity
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: The version code rises whatever the merge style
+        run: tools/check_version_code.sh "origin/${{ github.base_ref || 'main' }}"
+      # No keystore here, so this is signed with the runner's debug key: it proves R8, resource shrinking and packaging.
+      - name: Release APK and bundle (debug key)
+        run: ./gradlew --console=plain :app:checkReleaseApkSize :app:bundleRelease
+      - name: What was built
+        run: python3 tools/aab_info.py app/build/outputs/bundle/release/app-release.aab --expect-id com.asoc.liftoff --above 636
+
+  studio:
+    name: Studio page tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test web/liftoff-studio/tests/studio.test.js

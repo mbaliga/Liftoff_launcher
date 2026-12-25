@@ -15,7 +15,7 @@ plugins {
 
 android {
     namespace = "dev.aarso.crashrecovery"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31

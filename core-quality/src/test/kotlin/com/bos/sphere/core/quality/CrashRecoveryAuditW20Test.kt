@@ -17,7 +17,13 @@ class CrashRecoveryAuditW20Test {
         assertFalse("it stays in the launcher's task so Continue returns to a fresh start", lib.contains("taskAffinity"))
         assertFalse(lib.contains("launchMode"))
         val app = text("app/src/main/AndroidManifest.xml")
-        assertFalse("the app manifest does not re-declare (and so cannot export) the library activity", app.contains("CrashRecoveryActivity"))
+        // Release candidate: the one mention is the opt-out from predictive back (docs/decisions/crashRecovery.md); it sets nothing else, so it cannot export the activity.
+        val mentions = Regex("""<activity\b[^>]*CrashRecoveryActivity"[^>]*>""").findAll(app).map { it.value }.toList()
+        assertEquals("one element", 1, mentions.size)
+        assertEquals(
+            listOf("android:enableOnBackInvokedCallback", "android:name", "tools:targetApi"),
+            Regex("""([a-z]+:[A-Za-z]+)=""").findAll(mentions.single()).map { it.groupValues[1] }.sorted().toList(),
+        )
     }
 
     @Test fun NFR_18_allFourLibraryFilesAndOurCopyAreExcludedFromEveryBackupPath() {

@@ -59,6 +59,30 @@ fun <T> OneUiRadioPage(
 }
 
 /**
+ * Single choice as a full page, shown as the drawn preview cards ([OneUiVisualChoice]) instead of plain radio rows: for a choice whose
+ * options are easiest to tell apart by how they look (the Glance clock's style), not by name alone. Picking a card applies it and returns,
+ * the same as [OneUiRadioPage].
+ */
+@Composable
+fun <T> OneUiVisualRadioPage(
+    title: String,
+    options: List<T>,
+    selected: T,
+    label: (T) -> String,
+    art: (T) -> VisualArt,
+    onSelect: (T) -> Unit,
+    onDismiss: () -> Unit,
+    tag: String,
+    body: String? = null,
+) = OneUiFullPage(onDismiss) {
+    OneUiPageFrame(title, onDismiss, subtitle = body, tag = OneUiDialogTags.PAGE) {
+        item(key = "options") {
+            OneUiVisualChoice(options, selected, { onSelect(it); onDismiss() }, label, art, tag)
+        }
+    }
+}
+
+/**
  * Multiple choice as a full page: checkbox rows in one flat list and a Done button under it; the back arrow leaves without applying.
  * [min] and [max] bound the count: Done is off outside them.
  */

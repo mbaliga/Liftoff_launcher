@@ -760,7 +760,8 @@ fun rememberHomeItems(
     val groupManager = remember { com.bos.sphere.feature.dock.WorkspaceRepository.get(context) }
     val groupState by groupManager.state.collectAsStateWithLifecycle()
     LaunchedEffect(groupState.groups, state.items) {
-        if (groupManager.groupsReliable) items.syncGroups(groupState.groups.map { it.id to it.name })
+        // The manager's own value, not the composed one: an import changes both, and the tiles must never be judged by the groups from before it.
+        if (groupManager.groupsReliable) items.syncGroups(groupManager.current.groups.map { it.id to it.name })
     }
     // HOM-17: the Usage tile's bar; refreshed when the tile appears and each time the launcher is resumed.
     val usageTileOn = com.bos.sphere.core.catalog.HomePanelLinks.placed(state).contains(com.bos.sphere.core.catalog.PanelTab.Usage)

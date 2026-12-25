@@ -46,6 +46,9 @@ Next start, in order:
 3. The user chooses on the recovery screen. **Continue** deletes the pending report, keeps the streak, and relaunches `MainActivity`. **Discard**
    deletes the report and continues. Copy, Save file, Email and WhatsApp act on the user's tap and leave the report in place. **Reset Liftoff's data** is
    offered only when the library's streak is 2 or more.
+   December 2026: a crash that came back (streak 2 or more, still recent) with a good snapshot to go back to skips this screen. `CrashRecoveryHost.onProcessStart` puts the
+   report aside, so the start lands in safe mode, whose first button restores that setup and whose "View crash report" opens this screen. With no such snapshot nothing changes.
+   "Good" leaves out the snapshot a restore takes of what it replaced (`SafeMode.BEFORE_RESTORE`): after a failed restore that is the state that crashed.
 4. The relaunched `MainActivity` finds no report, so it runs on. After `CrashLoopGuard.onStart` it asks `RecoveryDecision.screen(false, guardSaysSafe, streak)`
    (pure, in core-data). Safe mode when `CrashLoopGuard.safeMode` (wave 19: two counted crashes, the second within 30 s of its start; before wave 19 it was two rapid starts, see `startupCrashes.md`) OR the library's
    `consecutiveCount` is at least 2 (the app crashed again within a minute of the previous crash, after the user had the recovery screen).
@@ -84,7 +87,10 @@ writes a report through the public API and fails if they drift.
 ## Audits that changed (and why this is not a weakening)
 
 * NFR-19 "no legacy `onBackPressed`" now skips `CrashRecoveryActivity.kt` by name: the vendored screen is a plain `android.widget` Activity that
-  steps back between its two panes. With `enableOnBackInvokedCallback` the platform's default callback still reaches it.
+  steps back between its two panes. (Corrected in the release candidate, December 2026: this record used to say that the platform's default callback
+  still reaches it with `enableOnBackInvokedCallback`. It does not: with the callback on, or target API 36, Android never calls `onBackPressed`, so Back on the
+  report left the whole screen. The app's manifest opts that one activity out until the shared library moves to the back callback;
+  `NFR_19_theCrashScreenStillGetsItsBackPress` ties the two together.)
 * NFR-17 "nothing is logged or printed" skips `CrashReport.kt` and `CrashRecovery.kt` by name: the library writes its own capture to logcat. Logcat
   is device-local; no launcher text is added to it.
 * The two old NFR-17 tests about `CrashShare` and `CrashReportsPane` sharing became: the launcher keeps no report format or share code of its own, the

@@ -140,7 +140,7 @@ class PageEditorUiTest {
                 val layout = rememberPageEditorLayout(continuous, orderRtl)
                 layoutNow = layout
                 inputModes = androidx.compose.ui.platform.LocalInputModeManager.current
-                val state = mutableStateOf(1f)
+                val state = remember { mutableStateOf(1f) }
                 Box(Modifier.fillMaxSize().background(Color(0xFF0A0B10))) {
                     PageEditorHost(
                         progress = state, reduced = reduced, layout = layout, continuous = continuous, pages = pages, current = current, glanceOn = glanceOn, glanceFocus = glanceFocus,

@@ -255,7 +255,9 @@ class SettingsPagesW46Test {
     @Test fun CFG_21_w46_screenshotRootDarkPortrait() { show(); shoot("w46-root-dark-portrait") }
     @Test fun CFG_21_w46_screenshotCommsDarkPortrait() { show(initial = 1); shoot("w46-comms-dark-portrait") }
     @Test fun CFG_21_w46_screenshotChoicePageDarkPortrait() {
-        show(initial = 1); rule.onNode(hasContentDescription("Icon shape, Rounded")).performClick(); rule.mainClock.advanceTimeBy(600); shoot("w46-choice-page-dark-portrait")
+        show(initial = 1)
+        toIconShape()
+        rule.onNode(hasContentDescription("Icon shape, Rounded")).performClick(); rule.mainClock.advanceTimeBy(600); shoot("w46-choice-page-dark-portrait")
     }
     @Test @Config(sdk = [34], qualifiers = "w891dp-h411dp-land-xhdpi")
     fun CFG_21_w46_screenshotTwoPaneDarkLandscape() { show(initial = 1); shoot("w46-twopane-dark-landscape") }

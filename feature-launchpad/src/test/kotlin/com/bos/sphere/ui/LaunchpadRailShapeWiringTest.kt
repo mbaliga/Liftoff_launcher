@@ -37,7 +37,14 @@ class LaunchpadRailShapeWiringTest {
         )
         assertTrue(
             "the bulge shape is painted via background(color, shape)",
-            body.contains("Color(0xE60B0D14), EdgeBulgeShape(flare = 32f, corner = 18f)"),
+            body.contains(".background(") && body.contains("Color(0xE60B0D14)"),
+        )
+        // W88 (edgePeekStyle): the shape itself now branches on peekStyle (Peek draws a flat panel instead), so the
+        // fill colour and the Notch-mode EdgeBulgeShape tuning are checked separately rather than as one contiguous
+        // literal.
+        assertTrue(
+            "Notch mode still uses the tuned EdgeBulgeShape(flare = 32f, corner = 18f)",
+            body.contains("EdgeBulgeShape(flare = 32f, corner = 18f)"),
         )
     }
 }

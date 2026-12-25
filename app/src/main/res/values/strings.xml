@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Liftoff Launcher</string>
-    <string name="set_default_launcher">Set Liftoff as your home app</string>
-    <string name="set_default_cta">Set as default</string>
+    <string name="app_name">Liftoff</string>
 </resources>

@@ -1,5 +1,8 @@
 # Sphere Launcher — Architecture & Code Organization
 
+> **History.** Written in June 2026, when the app was called Sphere, and kept as a record. It does not describe Liftoff as it is: see
+> [README.md](README.md) for the modules, [FEATURES.md](FEATURES.md) for what the app does and [STATE.md](STATE.md) for where it stands.
+
 High-level design overview and module responsibilities.
 
 ---

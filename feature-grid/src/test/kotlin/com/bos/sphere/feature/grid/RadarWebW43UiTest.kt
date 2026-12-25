@@ -65,13 +65,13 @@ class RadarWebW43UiTest {
     private fun open(
         query: String, scope: SearchCategory?, fetch: Fake = Fake(), layout: SearchLayout = SearchLayout.Flat,
         prefs: LauncherPrefs = LauncherPrefs(searchMotion = false, searchLayout = layout, searchLayoutPinned = true, webEngine = WebEngine.Google),
-        noteAlreadySeen: Boolean? = null,
+        noteAlreadySeen: Boolean? = null, contacts: com.bos.sphere.core.data.ContactSource? = null,
     ) {
         if (noteAlreadySeen != null) noteSeen = noteAlreadySeen
         rule.mainClock.autoAdvance = false
         rule.setContent {
             SearchScreen(
-                apps = apps, recent = apps, prefs = prefs, contacts = null,
+                apps = apps, recent = apps, prefs = prefs, contacts = contacts,
                 onLaunch = {}, onLongPressApp = {}, onOpenIntent = { opened += it }, onRequestContactsPermission = {}, onDismiss = {},
                 hub = null, onOpenHit = null, onRunAction = {}, onRequestFilePermission = {}, sounds = null, initialQuery = query, initialCategory = scope,
                 learnedOverride = emptyMap(), nowMillis = { RadarTestHabits.NOW },
@@ -183,7 +183,7 @@ class RadarWebW43UiTest {
         assertEquals(1, f.urls.size)
         rule.onNodeWithText("Search Google for “spider”").assertExists()
         assertEquals(0, rule.onAllNodesWithText("error", substring = true, ignoreCase = true).fetchSemanticsNodes().size)
-        assertEquals(0, rule.onAllNodesWithText("Suggestions come from", substring = true).fetchSemanticsNodes().size)
+        assertEquals("the text went out, so the line is there even though nothing came back", 1, notes())
     }
 
     @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theSwitchOffMeansNoRequestAtAllAndOnlyTheSearchRow() {
@@ -193,6 +193,7 @@ class RadarWebW43UiTest {
         assertEquals(emptyList<String>(), f.urls)
         rule.onNodeWithText("Search Google for “spider”").assertExists()
         assertEquals(0, rule.onAllNodesWithText("spider man").fetchSemanticsNodes().size)
+        assertEquals("nothing is sent, so nothing is said", 0, notes()); assertFalse(noteSeen)
         go(); assertEquals("https://www.google.com/search?q=spider", opened.single().dataString)
     }
 
@@ -248,14 +249,82 @@ class RadarWebW43UiTest {
 
     @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theFirstUseNoteNamesTheEngineAndShowsOnlyOnce() {
         open("spider", SearchCategory.Web, noteAlreadySeen = false); afterDebounce()
-        rule.onNodeWithText("Suggestions come from Google. Turn off in settings.").assertExists()
+        rule.onNodeWithText("What you type goes to Google and Google Play. Turn off in settings.").assertExists()
         assertTrue(noteSeen)
     }
 
     @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theNoteIsNotShownAgainOnTheNextVisit() {
         open("spider", SearchCategory.Web, noteAlreadySeen = true); afterDebounce()
         rule.onNodeWithText("spider man").assertExists()
-        assertEquals(0, rule.onAllNodesWithText("Suggestions come from", substring = true).fetchSemanticsNodes().size)
+        assertEquals(0, notes())
+    }
+
+    private fun notes() = rule.onAllNodesWithText("What you type goes to", substring = true).fetchSemanticsNodes().size
+
+    /** The line is up before the first request leaves, in every scope that sends one and in every layout. */
+    private fun noteComesFirst(scope: SearchCategory?, layout: SearchLayout) {
+        val f = Fake(); open("spider", scope, f, layout = layout, noteAlreadySeen = false)
+        rule.mainClock.advanceTimeBy(300)
+        assertEquals(emptyList<String>(), f.urls)
+        assertEquals("$scope $layout", 1, notes()); assertTrue(noteSeen)
+        afterDebounce(); assertTrue(f.urls.isNotEmpty())
+    }
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theNoteComesFirstInEverythingInTheList() = noteComesFirst(null, SearchLayout.Flat)
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theNoteComesFirstInTheAppsScopeInTheList() = noteComesFirst(SearchCategory.Apps, SearchLayout.Flat)
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theNoteComesFirstInEverythingInTheOrbit() = noteComesFirst(null, SearchLayout.Orbit)
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_theNoteComesFirstInEverythingInTheFilmstrip() = noteComesFirst(null, SearchLayout.Filmstrip)
+    @Test @Config(sdk = [35], qualifiers = "w891dp-h411dp-land-xhdpi") fun PAL_06_theNoteComesFirstInTheFilmstripOnItsSide() = noteComesFirst(null, SearchLayout.Filmstrip)
+
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_anEngineWithoutSuggestionsIsNotNamed() {
+        open("spider", null, prefs = LauncherPrefs(searchMotion = false, searchLayout = SearchLayout.Flat, searchLayoutPinned = true, webEngine = WebEngine.Ecosia), noteAlreadySeen = false)
+        rule.onNodeWithText("What you type goes to Google Play. Turn off in settings.").assertExists()
+    }
+
+    // ---- a name in the contacts stays on the phone, in every scope
+    /** The phone's contacts: one person, Anna, found by the start of the name. */
+    class OneContact : android.content.ContentProvider() {
+        override fun onCreate() = true
+        override fun query(uri: android.net.Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?, sortOrder: String?): android.database.Cursor {
+            val c = android.database.MatrixCursor(projection)
+            if ("filter" in uri.pathSegments && uri.pathSegments.first() == "contacts" && "anna".startsWith(uri.lastPathSegment.orEmpty().lowercase())) c.addRow(arrayOf<Any>(7L, "anna-key", "Anna"))
+            looked.incrementAndGet()
+            return c
+        }
+        override fun getType(uri: android.net.Uri): String? = null
+        override fun insert(uri: android.net.Uri, values: android.content.ContentValues?): android.net.Uri? = null
+        override fun delete(uri: android.net.Uri, selection: String?, selectionArgs: Array<String>?) = 0
+        override fun update(uri: android.net.Uri, values: android.content.ContentValues?, selection: String?, selectionArgs: Array<String>?) = 0
+        companion object { val looked = java.util.concurrent.atomic.AtomicInteger() }
+    }
+
+    private fun contacts(): com.bos.sphere.core.data.ContactSource {
+        OneContact.looked.set(0)
+        org.robolectric.Robolectric.buildContentProvider(OneContact::class.java).create(android.provider.ContactsContract.AUTHORITY)
+        org.robolectric.Shadows.shadowOf(rule.activity.application).grantPermissions(android.Manifest.permission.READ_CONTACTS)
+        return com.bos.sphere.core.data.ContactSource(rule.activity)
+    }
+
+    /** The lookup runs on a real background thread; the debounce runs on the test clock. Lets both pass until [done] or a good while longer than either takes. */
+    private fun letItRun(done: () -> Boolean) {
+        var i = 0
+        while (i++ < 60 && !done()) { Thread.sleep(20); org.robolectric.shadows.ShadowLooper.idleMainLooper(); rule.mainClock.advanceTimeBy(100) }
+    }
+
+    private fun nameStays(scope: SearchCategory?) {
+        val f = Fake(); open("Anna", scope, f, noteAlreadySeen = false, contacts = contacts())
+        letItRun { false }
+        assertTrue("the contacts were asked", OneContact.looked.get() > 0)
+        assertEquals("$scope", emptyList<String>(), f.urls)
+        assertEquals(0, notes())
+    }
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun NFR_16_aContactsNameIsNotSentFromEverything() = nameStays(null)
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun NFR_16_aContactsNameIsNotSentFromTheWebScope() = nameStays(SearchCategory.Web)
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun NFR_16_aContactsNameIsNotSentFromTheAppsScope() = nameStays(SearchCategory.Apps)
+
+    @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi") fun PAL_06_textThatIsNobodysNameStillGetsItsSuggestions() {
+        val f = Fake(); open("spider", SearchCategory.Web, f, contacts = contacts())
+        letItRun { f.urls.isNotEmpty() }
+        assertEquals(1, f.urls.size); assertTrue(OneContact.looked.get() > 0)
     }
 
     // ---- every layout

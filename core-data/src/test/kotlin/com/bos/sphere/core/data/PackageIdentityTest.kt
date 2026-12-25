@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** CFG-20: the application ID is an open decision; these tests pin what is safe while it is open. */
+/** CFG-20: the Play listing is com.asoc.liftoff; these tests pin which build carries which ID and that no code depends on the literal. */
 class PackageIdentityTest {
     private fun root(): File {
         var d: File? = File("").absoluteFile
@@ -14,10 +14,13 @@ class PackageIdentityTest {
         return d!!
     }
 
-    @Test fun CFG_20_defaultApplicationIdIsUnchangedAndOverridableByProperty() {
+    @Test fun CFG_20_releaseBuildsCarryThePlayIdAndABundleCannotCarryAnother() {
         val gradle = File(root(), "app/build.gradle.kts").readText()
-        assertTrue(gradle.contains("""?: "com.bos.sphere""""))
-        assertTrue(gradle.contains("liftoff.applicationId"))
+        assertTrue(gradle.contains("""val playApplicationId = "com.asoc.liftoff""""))
+        assertTrue("debug and benchmark builds keep the old ID", gradle.contains("""applicationId = trialApplicationId ?: "com.bos.sphere""""))
+        assertTrue("release builds take the Play ID", Regex("""withBuildType\("release"\)\) \{ variant ->\s+variant\.applicationId\.set\(trialApplicationId \?: playApplicationId\)""").containsMatchIn(gradle))
+        assertTrue("a trial ID is still possible for an APK", gradle.contains("liftoff.applicationId"))
+        assertTrue("a bundle is checked before it is packaged", gradle.contains("""it.name == "packageReleaseBundle"""") && gradle.contains("dependsOn(checkPlayIdentity)"))
         assertEquals("the Kotlin namespace stays put whatever the ID", 1, Regex("""namespace = "com\.bos\.sphere"""").findAll(gradle).count())
     }
 
@@ -46,9 +49,20 @@ class PackageIdentityTest {
         }
     }
 
-    @Test fun CFG_20_theDecisionRecordExistsAndSaysItIsOpen() {
+    /** The code has to rise from one Play upload to the next; the commit count does not when a branch is squash-merged. */
+    @Test fun CFG_20_theVersionCodeComesFromTheCommitTimeAndNotTheCommitCount() {
+        val gradle = File(root(), "app/build.gradle.kts").readText()
+        assertFalse(gradle.contains("rev-list"))
+        assertTrue(gradle.contains("--format=%ct"))
+        assertTrue(gradle.contains("versionCode = liftoffVersionCode"))
+        val base = Regex("""versionCodeBase = ([\d_]+)""").find(gradle)!!.groupValues[1].replace("_", "").toInt()
+        assertTrue("above every code uploaded before the change", base > 636)
+    }
+
+    @Test fun CFG_20_theDecisionRecordNamesThePlayId() {
         val d = File(root(), "docs/decisions/CFG-20.md").readText()
-        assertTrue(d.contains("Status: open"))
+        assertTrue(d.contains("Status: decided"))
+        assertTrue(d.contains("com.asoc.liftoff"))
         assertTrue(d.contains("com.bos.sphere"))
     }
 }

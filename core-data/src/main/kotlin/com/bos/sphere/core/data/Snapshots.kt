@@ -86,10 +86,14 @@ object SafeMode {
     /**
      * In safe mode the launcher boots a minimal grid with widgets off. A restore is offered only when there is a
      * snapshot to restore from; the newest one is the last known good state (a snapshot is taken after every stable
-     * start, see [StateService.onStable]).
+     * start, see [StateService.onStable]). A snapshot a restore took of what it replaced ([BEFORE_RESTORE]) is only there to undo
+     * that restore: after a crash it holds the state that crashed, so it is never offered here (the Backup page lists it).
      */
     fun plan(safeMode: Boolean, snapshots: List<SnapshotStore.Info>): SafeModeOffer =
-        SafeModeOffer(showMinimalGrid = safeMode, restoreFrom = if (safeMode) snapshots.maxByOrNull { it.takenAt } else null)
+        SafeModeOffer(showMinimalGrid = safeMode, restoreFrom = if (safeMode) snapshots.filter { it.reason != BEFORE_RESTORE }.maxByOrNull { it.takenAt } else null)
+
+    /** The reason of the snapshot [StateService.restore] takes first, as [SnapshotStore.Info.reason] reads it back. */
+    const val BEFORE_RESTORE = "before restore"
 
     /** Features that stay off for the whole of a safe-mode run: anything that binds or hosts a widget. */
     fun widgetsEnabled(safeMode: Boolean) = !safeMode

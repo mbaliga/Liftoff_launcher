@@ -43,6 +43,7 @@ class CrashRecoveryIntegrationTest {
         AppSmokeHarness.resetProcess()
         File(app.filesDir, "").listFiles { f -> f.name.startsWith("crash_recovery") }?.forEach { it.delete() }
         app.getSharedPreferences("crash_loop", Context.MODE_PRIVATE).edit().clear().commit()
+        File(app.filesDir, com.bos.sphere.core.data.StateService.SNAPSHOTS_PATH).deleteRecursively()
     }
 
     private fun seedCrash(message: String = "boom from the test") =
@@ -275,5 +276,36 @@ class CrashRecoveryIntegrationTest {
         seedCrash(); seedCrash()
         assertEquals(CrashRecovery.consecutiveCount(app), CrashRecoveryHost.liveStreak(app))
         assertEquals(2, CrashRecoveryHost.liveStreak(app))
+    }
+
+    // ---- a crash that came back leads with the way out -----------------------------------------------------------
+
+    private fun snapshot(reason: String) = com.bos.sphere.core.data.SnapshotStore(File(app.filesDir, com.bos.sphere.core.data.StateService.SNAPSHOTS_PATH)).take(reason, "{}", force = true)
+
+    @Test fun CFG_09_aSecondCrashWithAGoodSnapshotGoesToSafeModeAndTheReportStaysOneTapAway() {
+        snapshot("stable start")
+        seedCrash("loop"); seedCrash("loop")
+        CrashRecoveryHost.onProcessStart(app)
+        assertNull("the report screen, and its data reset, do not come first", CrashRecovery.pending(app))
+        assertEquals("the loop is still seen, so this start is safe mode", com.bos.sphere.core.data.RecoveryDecision.Screen.SafeMode,
+            com.bos.sphere.core.data.RecoveryDecision.screen(false, false, CrashRecoveryHost.liveStreak(app)))
+        val main = Robolectric.buildActivity(MainActivity::class.java).create().get()
+        assertFalse(main.isFinishing)
+        assertTrue(CrashLoopGuard.safeMode)
+        assertTrue(CrashRecoveryHost.hasReport(app))
+        assertTrue(CrashRecoveryHost.reopen(main))
+        assertTrue(CrashRecovery.pending(app)!!.fullReport.contains("loop"))
+    }
+
+    @Test fun CFG_09_theReportScreenStillComesFirstAfterOneCrashOrWithNothingToRestore() {
+        snapshot("stable start")
+        seedCrash()
+        CrashRecoveryHost.onProcessStart(app)
+        assertNotNull("one crash", CrashRecovery.pending(app))
+        wipe()
+        snapshot(com.bos.sphere.core.data.SafeMode.BEFORE_RESTORE)
+        seedCrash(); seedCrash()
+        CrashRecoveryHost.onProcessStart(app)
+        assertNotNull("only the state that crashed is there", CrashRecovery.pending(app))
     }
 }

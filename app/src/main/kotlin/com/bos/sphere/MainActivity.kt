@@ -138,6 +138,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Controller buttons become arrows, Enter and Esc; registered shortcuts and focus keys are handled before Compose sees them (INP-04, INP-20). */
+    // Overriding Activity.dispatchKeyEvent is public API; lint sees androidx's own restricted override in between (a known false alarm).
+    @android.annotation.SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val e = LauncherInput.translate(event)
         if (LauncherInput.onKeyEvent(e)) return true
@@ -160,7 +162,11 @@ class MainActivity : ComponentActivity() {
     /** Pressing Home while already here delivers a new MAIN/HOME intent — reset the surface. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (!handleAction(intent)) homeSignal++
+        if (handleAction(intent)) return
+        // Wave 92: this singleTask HOME activity can get the same MAIN/HOME intent redelivered when a system permission
+        // dialog finishes on top of it and the task returns to front; that is not the user pressing Home.
+        if (intent.hasCategory(Intent.CATEGORY_HOME) && com.bos.sphere.core.design.SystemPromptGrace.consume()) return
+        homeSignal++
     }
 
     // EXT-02: tell the desktop feature where this home activity runs, so the offer is skipped where the platform gives home.

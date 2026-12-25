@@ -10,7 +10,8 @@ import org.junit.Test
  * on purpose (docs/decisions/commsRename.md), so the scan looks at string literals only, outside comments.
  */
 class CommsRenameAuditTest {
-    private val literal = Regex(""""((?:[^"\\]|\\.)*)"""")
+    /** Possessive: the same strings, without a stack frame per character, which a long translation line could overflow. */
+    private val literal = Regex(""""((?:[^"\\]++|\\.)*+)"""")
     private val oldWord = Regex("""(?<![A-Za-z0-9_/])Launchpad(?![A-Za-z0-9_]|\.kt)""")
 
     /** Hidden search aliases are lower case and never shown; nothing in the source needs an exception today. */

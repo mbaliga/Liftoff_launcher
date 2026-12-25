@@ -281,6 +281,7 @@ class FilesCollectionsW53UiTest {
         val many = (0 until 80).map { file("p$it.txt", 1000, 0) }
         show(many); waitSummary("80 files")
         tap("files.sortGroup"); await("files.sheet"); tap("files.group.Date"); tap("files.sheet.done"); gone("files.sheet")
+        awaitSections("d:", setOf("d:Today")) // the files are grouped off the main thread
         rule.onNodeWithTag("files.section.d:Today").assertIsDisplayed()
         rule.onNodeWithTag("files.list").performTouchInput { repeat(4) { swipeUp(startY = bottom - 10f, endY = top + 10f) } }
         rule.waitForIdle()

@@ -21,6 +21,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bos.sphere.DefaultLauncher
+import com.bos.sphere.rememberDefaultHomeRequest
 import com.bos.sphere.core.design.HyleColors
 import com.bos.sphere.core.design.L10n
 import kotlinx.coroutines.delay
@@ -36,6 +37,7 @@ fun DefaultLauncherBanner(modifier: Modifier = Modifier) {
     val lifecycleOwner = LocalLifecycleOwner.current
     var isDefault by remember { mutableStateOf(DefaultLauncher.isDefault(context)) }
     var show by remember { mutableStateOf(false) }
+    val requestDefaultHome = rememberDefaultHomeRequest()
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -62,10 +64,7 @@ fun DefaultLauncherBanner(modifier: Modifier = Modifier) {
             fontSize = 11.sp,
             letterSpacing = 0.5.sp,
             modifier = Modifier
-                .clickable {
-                    val intent = DefaultLauncher.requestRoleIntent(context) ?: DefaultLauncher.homeSettingsIntent()
-                    context.startActivity(intent)
-                }
+                .clickable(onClick = requestDefaultHome)
                 .padding(horizontal = 14.dp, vertical = 8.dp),
         )
     }

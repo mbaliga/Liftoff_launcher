@@ -47,7 +47,8 @@ class DeviceKitAuditTest {
         val manifest = Repo.file("app/src/main/AndroidManifest.xml").readText()
         val declared = Regex("""<uses-permission android:name="([^"]+)"""").findAll(manifest).map { it.groupValues[1] }.toSortedSet()
         val expected = setOf(
-            "android.permission.QUERY_ALL_PACKAGES", "android.permission.REQUEST_DELETE_PACKAGES", "android.permission.RECORD_AUDIO", "android.permission.PACKAGE_USAGE_STATS", "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+            "android.permission.QUERY_ALL_PACKAGES", "android.permission.REQUEST_DELETE_PACKAGES", "android.permission.RECORD_AUDIO", "android.permission.PACKAGE_USAGE_STATS",
+            // Release candidate: BIND_NOTIFICATION_LISTENER_SERVICE guards the listener service; asking for it as a permission did nothing (only the system can hold it).
             // Wave 58 (defects58): the Health Connect reads, ACTIVITY_RECOGNITION and READ_MEDIA_* had no live consumer and were removed (PermissionConsumersW58AuditTest).
             "com.bos.sphere.permission.READ_SEARCH",
             "android.permission.READ_CONTACTS",

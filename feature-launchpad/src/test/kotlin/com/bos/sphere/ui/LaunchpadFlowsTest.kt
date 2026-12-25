@@ -49,7 +49,7 @@ class LaunchpadFlowsTest {
         rule.onNodeWithText("Allow notification access").performClick()
         rule.waitForIdle()
         rule.onNodeWithText("Show notifications here").assertExists()
-        rule.onNodeWithText("Stays on this device. Nothing is sent anywhere.").assertExists()
+        rule.onNodeWithText("Stays on this device. Comms keeps a history here until you delete it. Nothing is sent anywhere.").assertExists()
         rule.onNodeWithText("Not now").performClick(); rule.waitForIdle()
         rule.onNodeWithText("Allow notification access").assertExists()
     }

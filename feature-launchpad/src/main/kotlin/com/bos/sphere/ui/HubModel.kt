@@ -137,6 +137,11 @@ class HubPrefs(private val sp: SharedPreferences?, private val device: SharedPre
         get() = sp?.getBoolean("clearFromShade", true) ?: true
         set(v) { sp?.edit()?.putBoolean("clearFromShade", v)?.apply(); CommsOptions.mirrorClear(v) }
 
+    /** Whether notifications stay in Comms after they leave the shade (default on). Off: nothing new is kept. */
+    var keepHistory: Boolean
+        get() = sp?.getBoolean(com.bos.sphere.core.data.NotificationHistory.KEEP_KEY, true) ?: true
+        set(v) { sp?.edit()?.putBoolean(com.bos.sphere.core.data.NotificationHistory.KEEP_KEY, v)?.apply(); CommsOptions.mirrorKeep(v) }
+
     /** Wave 52 (panelWidgets): the Widgets section exists only when this is on; default off, so nothing changes until the owner chooses. */
     var widgetsSection: Boolean
         get() = sp?.getBoolean("widgetsSection", false) ?: false
@@ -231,6 +236,7 @@ object CommsOptions {
         prefs = HubPrefs.of(context) // rebound on every init: a fresh process or test context owns its own file handle
         _defaultView.value = prefs!!.defaultView
         _clearFromShade.value = prefs!!.clearFromShade
+        mirrorKeep(prefs!!.keepHistory)
         _widgetsSection.value = prefs!!.widgetsSection
         _widgetsSlot.value = prefs!!.widgetsSlot
     }
@@ -239,6 +245,11 @@ object CommsOptions {
     val clearFromShade: kotlinx.coroutines.flow.StateFlow<Boolean> = _clearFromShade
     internal fun mirrorClear(v: Boolean) { _clearFromShade.value = v }
     fun setClearFromShade(v: Boolean) { val p = prefs; if (p != null) p.clearFromShade = v else _clearFromShade.value = v }
+    private val _keepHistory = MutableStateFlow(true)
+    /** Whether Comms keeps notifications after they leave the shade. */
+    val keepHistory: kotlinx.coroutines.flow.StateFlow<Boolean> = _keepHistory
+    internal fun mirrorKeep(v: Boolean) { _keepHistory.value = v; com.bos.sphere.core.data.NotificationHistory.setKeep(v) }
+    fun setKeepHistory(v: Boolean) { val p = prefs; if (p != null) p.keepHistory = v else mirrorKeep(v) }
     internal fun mirror(v: HubView) { _defaultView.value = v }
 
     private val _widgetsSection = MutableStateFlow(false)

@@ -201,14 +201,16 @@ fun SearchOverlay(
 
 /** Contact lookup for [query]: debounced, off the main thread, stale lookups cancelled. */
 @Composable
-private fun rememberContactRows(query: String, contacts: ContactSource?, want: Boolean): Pair<List<ContactRow>, Boolean> {
+private fun rememberContactRows(query: String, contacts: ContactSource?, want: Boolean): ContactLookup {
     val context = LocalContext.current
     var rows by remember { mutableStateOf<List<ContactRow>>(emptyList()) }
     var permitted by remember { mutableStateOf(true) }
+    var checked by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(query, contacts, want) {
         val q = query.trim()
         if (!want || (q.isNotEmpty() && q.length < 2) || contacts == null) {
             rows = emptyList()
+            checked = q
             return@LaunchedEffect
         }
         if (q.isNotEmpty()) delay(120)
@@ -221,9 +223,13 @@ private fun rememberContactRows(query: String, contacts: ContactSource?, want: B
         }
         permitted = ok
         rows = found
+        checked = q
     }
-    return rows to permitted
+    return ContactLookup(rows, permitted, checked)
 }
+
+/** The people that match the typed text, whether Liftoff may read contacts, and the text they were looked up for ([checked]; null before the first look). */
+private data class ContactLookup(val rows: List<ContactRow>, val permitted: Boolean, val checked: String?)
 
 /** The search screen proper; internal so tests can start it with a query and a category. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class) // requestInputMode: a navigation key is keyboard mode (wave 22)
@@ -263,7 +269,7 @@ internal fun SearchScreen(
     onUnhideApp: (AppEntry) -> Unit = {},
     /** Wave 43 (radarWeb): the live web and Play Store suggestions; the default is the real, process-wide client. Tests pass one with a fake fetcher. */
     webSuggest: WebSuggestSource = WebSuggestSource.shared,
-    /** Test seam (wave 43): whether the one-time "Suggestions come from ..." note was already shown; null reads and writes the radar_ui pref. */
+    /** Test seam (wave 43): whether the one-time "What you type goes to ..." note was already shown; null reads and writes the radar_ui pref. */
     webNoteSeen: ((Boolean) -> Boolean)? = null,
 ) {
     val context = LocalContext.current
@@ -318,7 +324,12 @@ internal fun SearchScreen(
     PaletteTraceEffects(query) // NFR-03 / NFR-04: trace sections for the macrobenchmarks
     // Wave 57 (previewAll): in the Settings Preview's sandbox Radar never takes the focus nor raises (or lowers) the keyboard.
     val sandbox = com.bos.sphere.core.design.LocalPreviewSandbox.current
-    if (!sandbox) LaunchedEffect(Unit) {
+    // Wave 92 (owner): a mic-capable accessory connected, with the setting on, means the keyboard would just be in the way of
+    // the one tap to speak - so Radar leaves it down. It never starts listening on its own; that still takes an explicit press.
+    val micInsteadOfKeyboard = remember(context, voiceOn, prefs.radarMicOnHeadset) {
+        voiceOn && prefs.radarMicOnHeadset && AudioInputDetector.hasExternalMicInput(context)
+    }
+    if (!sandbox && !micInsteadOfKeyboard) LaunchedEffect(Unit) {
         delay(60) // let the overlay draw its first frame before the IME animates
         runCatching { focus.requestFocus(); keyboard?.show() }
     }
@@ -333,7 +344,7 @@ internal fun SearchScreen(
 
     // ---- results
     val wantContacts = prefs.searchContacts && contacts != null
-    val (contactRows, contactsPermitted) = rememberContactRows(searchText, contacts, wantContacts)
+    val (contactRows, contactsPermitted, contactsChecked) = rememberContactRows(searchText, contacts, wantContacts)
     var hubMap by remember { mutableStateOf<Map<SearchCategory, List<SearchHit>>>(emptyMap()) }
     var fileAccess by remember { mutableStateOf(hub?.hasFileAccess() ?: true) }
     LaunchedEffect(hub, query, prefs.searchFiles) {
@@ -369,16 +380,25 @@ internal fun SearchScreen(
     val webFirst = remember(trimmed, prefs.searchWeb) {
         prefs.searchWeb && trimmed.isNotEmpty() && WebSearch.looksLikeUrl(trimmed)
     }
-    // ---- wave 43 (radarWeb): live results. The query leaves the phone only here: Web scope (and Everything, unless a contact matched) to the chosen engine,
-    // Apps scope and Everything to the Play Store's suggestion endpoint; never with "Web suggestions" off, "Web results" off, or a query WebSuggestRules refuses.
-    val liveOn = prefs.webSuggestions && prefs.searchWeb
-    val contactMatched = contactRows.isNotEmpty() && trimmed.isNotEmpty()
-    val wantEngine = liveOn && trimmed.isNotEmpty() && (userCat == SearchCategory.Web || (userCat == null && !contactMatched))
-    val wantPlay = liveOn && trimmed.isNotEmpty() && (userCat == SearchCategory.Apps || (userCat == null && !contactMatched))
+    // ---- wave 43 (radarWeb): live results. The query leaves the phone only here, and only as WebAsk says: the Web scope and Everything to the chosen engine, the Apps
+    // scope and Everything to the Play Store's suggestion endpoint; in no scope while a contact matches, and never with "Web suggestions" or "Web results" off.
+    val contactsLooked = contactsChecked == searchText.trim()
+    val ask = com.bos.sphere.core.data.WebAsk.of(
+        trimmed, userCat, prefs.webEngine, on = prefs.webSuggestions && prefs.searchWeb,
+        contactsChecked = contactsLooked, contactMatched = contactRows.isNotEmpty(),
+    )
+    val wantEngine = ask.engine
+    val wantPlay = ask.play
     var live by remember { mutableStateOf(WebLive()) }
     var noteOn by remember { mutableStateOf(false) }
-    LaunchedEffect(trimmed, wantEngine, wantPlay, prefs.webEngine) {
+    LaunchedEffect(trimmed, wantEngine, wantPlay, prefs.webEngine, contactsLooked) {
+        if (!contactsLooked) return@LaunchedEffect // the lookup runs a moment behind the typing: nothing is sent and what is listed stays
         if (!wantEngine && !wantPlay) { live = WebLive(); return@LaunchedEffect }
+        // The first time ever: the line that says where the typing goes is up before anything is sent, and stays for this visit.
+        if (!noteOn) {
+            val seen = webNoteSeen ?: { mark -> RadarWebNote.seen(context, mark) }
+            if (!seen(true)) noteOn = true
+        }
         // The effect restarts on every keystroke, which cancels the wait and any request in flight (and leaving Radar cancels it too).
         val (eng, play) = kotlinx.coroutines.coroutineScope {
             val e = if (wantEngine) async { webSuggest.web(trimmed, prefs.webEngine) } else null
@@ -386,17 +406,17 @@ internal fun SearchScreen(
             (e?.await() ?: WebSuggestions()) to (p?.await() ?: emptyList())
         }
         live = WebLive(eng.suggestions, eng.answer, play)
-        if (wantEngine && (eng.suggestions.isNotEmpty() || eng.answer != null) && !noteOn) {
-            val seen = webNoteSeen ?: { mark -> RadarWebNote.seen(context, mark) }
-            if (!seen(true)) noteOn = true // first time ever: the line stays for this visit
-        }
     }
     val liveWeb = remember(live, prefs.webEngine, trimmed) { if (trimmed.isEmpty()) emptyList() else WebHits.web(prefs.webEngine, trimmed, live) }
     val livePlay = remember(live, trimmed) { if (trimmed.isEmpty()) emptyList() else WebHits.play(live) }
     val settingEntries = remember(settingsSource, trimmed, prefs.searchActions) {
         if (settingsSource == null || !prefs.searchActions || trimmed.length < 2) emptyList() else settingsSource.results(trimmed, 8)
     }
-    val noteText = if (noteOn) L10n.tr("Suggestions come from %s. Turn off in settings.", prefs.webEngine.label) else null
+    val noteText = when {
+        !noteOn || trimmed.isEmpty() -> null
+        prefs.webEngine.hasSuggestions -> L10n.tr("What you type goes to %s and Google Play. Turn off in settings.", prefs.webEngine.label)
+        else -> L10n.tr("What you type goes to Google Play. Turn off in settings.")
+    }
     val data = remember(trimmed, ranked, contactRows, contactsPermitted, wantContacts, web, webFirst, hubMap, fileAccess, hub, prefs.searchFiles, settingEntries, habit, liveWeb, livePlay, noteText) {
         SearchData(
             query = trimmed, apps = ranked, habit = habit,
@@ -571,7 +591,7 @@ internal fun SearchScreen(
         if (!flatMode && layout == SearchLayout.Orbit && geo != null) {
             Box(Modifier.fillMaxSize().imePadding()) {
                 Orbit(
-                    tiles = if (orbitTyped) ringTiles else data.tiles(selected), motionRequested = prefs.searchMotion, footnote = data.footnote(selected),
+                    tiles = if (orbitTyped) ringTiles else data.tiles(selected), motionRequested = prefs.searchMotion, footnote = data.line(selected),
                     actions = tileActions, centreFromBottom = geo.centre, wheel = geo.wheel,
                     modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true; traversalIndex = 1f },
                     onVisibleCount = { orbitVisible = it },
@@ -678,9 +698,9 @@ internal fun SearchScreen(
                             // The strip rides the top of the keyboard so nothing is left hanging under its caption.
                             Filmstrip(
                                 tiles = data.tiles(selected), motion = prefs.searchMotion, query = trimmed,
-                                expanded = expanded, onOpenIntent = onOpenIntent, footnote = data.footnote(selected),
+                                expanded = expanded, onOpenIntent = onOpenIntent, footnote = data.line(selected),
                                 actions = tileActions, modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = below).padding(bottom = 4.dp),
-                                emptyHint = emptyHint, fit = StripFit.of(below.value, rowH = data.tiles(selected).maxOfOrNull { if (it is Tile.App) ShortcutForm.flowHeight(it.shortcuts.size) else 0f } ?: 0f),
+                                emptyHint = emptyHint, footnoteFirst = data.sentNote(selected) != null, fit = StripFit.of(below.value, rowH = data.tiles(selected).maxOfOrNull { if (it is Tile.App) ShortcutForm.flowHeight(it.shortcuts.size) else 0f } ?: 0f),
                             )
                         }
                     }
@@ -791,13 +811,13 @@ fun submitSearch(
     if (url != null) onOpenIntent(WebSearch.intentFor(url))
 }
 
-/** Wave 43: the "Suggestions come from <engine>" line is shown once; this remembers that in the Radar UI pref file (not secret, not an identifier). */
+/** The "What you type goes to <engine> and Google Play" line is shown once; this remembers that in the Radar UI pref file (not secret, not an identifier). The older line had a key of its own (`webNoteSeen`), so everyone sees this one. */
 internal object RadarWebNote {
     /** Returns whether the note had been shown before, and when [mark] records that it is being shown now. */
     fun seen(c: android.content.Context, mark: Boolean): Boolean = runCatching {
         val sp = c.getSharedPreferences("radar_ui", android.content.Context.MODE_PRIVATE)
-        val was = sp.getBoolean("webNoteSeen", false)
-        if (mark && !was) sp.edit().putBoolean("webNoteSeen", true).apply()
+        val was = sp.getBoolean("webSentNoteSeen", false)
+        if (mark && !was) sp.edit().putBoolean("webSentNoteSeen", true).apply()
         was
     }.getOrDefault(true)
 }

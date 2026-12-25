@@ -40,6 +40,27 @@ object WebSuggestRules {
     }
 }
 
+/** Which of the two services a typed text is sent to. */
+data class WebAsk(val engine: Boolean, val play: Boolean) {
+    val any: Boolean get() = engine || play
+
+    companion object {
+        val None = WebAsk(engine = false, play = false)
+
+        /**
+         * One rule for every scope (null is Everything): the web scope asks the engine, the Apps scope asks the Play Store, Everything asks both, no other
+         * scope asks anyone. Nothing is sent while the contacts have not been looked up for this text yet ([contactsChecked]) or when one of them matches it.
+         */
+        fun of(text: String, scope: SearchCategory?, engine: WebEngine, on: Boolean, contactsChecked: Boolean, contactMatched: Boolean): WebAsk {
+            if (!on || !contactsChecked || contactMatched || !WebSuggestRules.eligible(text)) return None
+            return WebAsk(
+                engine = engine.hasSuggestions && (scope == null || scope == SearchCategory.Web),
+                play = scope == null || scope == SearchCategory.Apps,
+            )
+        }
+    }
+}
+
 object WebSuggestUrls {
     private fun enc(q: String) = URLEncoder.encode(q.trim(), "UTF-8")
 

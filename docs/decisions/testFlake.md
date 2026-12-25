@@ -1,5 +1,22 @@
 # testFlake (wave 60, CFG-67 / CFG-77): the app suite's rare "Compose did not get idle" flake, and the page editor's hotspots link
 
+## Solved (release candidate, 22 December)
+
+The cause is Compose state that is written and never announced. Compose announces writes from a message on the main looper, and a Compose rule waits until none is pending. It sets that up once per process, with a flag that says a message is on its way. Settings objects hold Compose state, and many tests write one and end. Robolectric then empties the looper: the message is gone, the flag stays up, and Compose never posts another. From there on every Compose rule in the same Robolectric sandbox waits in vain, millions of attempts, and the exception names no reason.
+
+Why the victims looked random: tests share state only inside one sandbox (same SDK, same graphics mode). In the app module the only Compose classes in the SDK 34 sandbox without native graphics are `SettingsPolishW58PanesTest` and the new `SystemRequestsTest`; everything else there is a plain test that writes settings. On the first CI run of the whole module (run 51138244026) exactly those two classes failed, all twelve of their tests, and nothing else with that exception. Heap, forks and workers only changed who shared a JVM with whom.
+
+A first fix only announced what was left over before each test. Run 51151596825 showed that this was half of it: the wait before a test's first line was gone, and the same tests then waited after `setContent`, since their own writes were not announced either.
+
+The fix: `TestLiftoffApplication` clears what is left and gives each test an announcer of its own. `StateLeftBehindTest` holds it in place. No retry, no longer timeout, no test skipped. The wave 48 finding, that one failed dialog test made every later one hang, fits the same mechanism. With the fix the module's tests take 154 seconds in CI instead of 861, and none ends in that exception (run 51168873204). 
+
+Three tests were left after that, each with a cause of its own (23 December):
+- `TourRecreateSmokeTest`, "the normal home after Carry on", failed only in a run at 22:16 UTC. A real defect: safe mode's two buttons sat in one row, the first one names the snapshot's date and time, and from 10 o'clock (one more digit) it took all the width of a 360 dp phone, so Carry on could not be tapped. The buttons wrap now; `StateScreensTest` holds it.
+- `SettingsRailTest` in landscape counted coloured samples over the whole screen and had always 135 of the 150 it wanted once an earlier test no longer lent it a louder theme: the cards have been neutral since wave 54. It looks into every card now.
+- `DockDialogsW24Test`'s session dialog waited 0.15 s of real time for a window to go; it uses the wait its neighbours use.
+
+What follows is the earlier investigation, kept as it was written.
+
 ## 1. The flake (CFG-67's `SettingsPolishW58PanesTest`)
 
 Reported: `:app:testDebugUnitTest`'s three `SettingsPolishW58PanesTest` tests (`CFG_67_aThemesHitLightsItsRow`, `CFG_67_aDrawerShortcutsHitLightsThatSegmentOrTheReset`, `CFG_67_theRadarPanesLightTheirRows`) failed every time in the last two full-suite runs with `androidx.test.espresso.AppNotIdleException: Compose did not get idle after N attempts in 60 SECONDS`, but pass alone or with a handful of other classes.

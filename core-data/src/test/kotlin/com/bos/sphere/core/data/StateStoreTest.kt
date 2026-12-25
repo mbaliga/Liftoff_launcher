@@ -206,4 +206,17 @@ class StateStoreTest {
         val dx = appFile("res/xml/data_extraction_rules.xml").readText()
         assertTrue(dx.contains("<cloud-backup") && dx.contains("<device-transfer"))
     }
+
+    @Test
+    fun CFG_09_theSnapshotARestoreTookOfWhatItReplacedIsNeverOfferedAsTheLastGoodOne() {
+        val store = SnapshotStore(tmpDirForSnapshots(), clock = object : () -> Long { var t = 1_000L; override fun invoke() = t.also { t += 1_000 } })
+        val good = store.take("stable start", "{\"a\":1}")!!
+        val crashed = store.take(SafeMode.BEFORE_RESTORE, "{\"a\":2}", force = true)!!
+        assertEquals("the reason reads back from the file name", SafeMode.BEFORE_RESTORE, crashed.reason)
+        assertEquals("newest first", crashed.id, store.latest()!!.id)
+        assertEquals(good.id, SafeMode.plan(true, store.list()).restoreFrom?.id)
+        assertNull(SafeMode.plan(true, listOf(crashed)).restoreFrom)
+    }
+
+    private fun tmpDirForSnapshots() = java.nio.file.Files.createTempDirectory("snapshots").toFile()
 }

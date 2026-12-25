@@ -9,8 +9,6 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -149,6 +147,21 @@ class AndroidOnDeviceRecogniser(private val context: Context) : OnDeviceRecognis
 internal fun onDeviceSpeechAvailable(context: Context): Boolean =
     Build.VERSION.SDK_INT >= 33 && runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false)
 
+/** Wave 92 (owner): whether a mic-capable accessory (wired headset, a Bluetooth headset/earbuds, a USB headset) is
+ * connected right now, so Radar can default to voice instead of the keyboard when one is (a setting, never the default). */
+internal object AudioInputDetector {
+    private val MIC_TYPES = setOf(
+        android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
+        android.media.AudioDeviceInfo.TYPE_USB_HEADSET,
+    )
+
+    fun hasExternalMicInput(context: Context): Boolean = runCatching {
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as? android.media.AudioManager ?: return false
+        am.getDevices(android.media.AudioManager.GET_DEVICES_INPUTS).any { it.type in MIC_TYPES }
+    }.getOrDefault(false)
+}
+
 /** Wave 23 (NFR-13): the English state words the mic exposes as its stateDescription (translated at the call). */
 object VoiceStates {
     const val READY = "Ready"
@@ -185,7 +198,7 @@ fun PushToTalkButton(onText: (String) -> Unit, modifier: Modifier = Modifier, av
     val latestText by rememberUpdatedState(onText)
     // Wave 22 (audit): a refusal (also a permanent one, which returns at once with no dialog) used to be silent; say what to do. Nothing listens
     // after a grant until the next press (INP-13).
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val askMicrophone = rememberSystemPermission(Manifest.permission.RECORD_AUDIO) { granted ->
         permitted = granted
         if (!granted) runCatching { android.widget.Toast.makeText(context, L10n.tr("Microphone is off. Allow it in Settings to speak to search."), android.widget.Toast.LENGTH_LONG).show() }
     }
@@ -193,7 +206,7 @@ fun PushToTalkButton(onText: (String) -> Unit, modifier: Modifier = Modifier, av
         PushToTalk(
             recogniserOverride ?: AndroidOnDeviceRecogniser(context),
             hasPermission = { context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED },
-            askPermission = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Microphone) { runCatching { permission.launch(Manifest.permission.RECORD_AUDIO) } } }, // CFG-07: explanation first (wave 41: a launcher whose Radar closed meanwhile is unregistered; that is not a crash)
+            askPermission = { com.bos.sphere.core.design.GrantHooks.ask(com.bos.sphere.core.design.GrantKind.Microphone) { askMicrophone() } }, // CFG-07: explanation first
             onText = { latestText(it) },
             onListening = { listening = it },
         )

@@ -93,7 +93,7 @@ object ThemePacks {
 
     fun parse(text: String): ThemeParse {
         if (text.length > MAX_BYTES || text.toByteArray(Charsets.UTF_8).size > MAX_BYTES) return ThemeParse.Failed(listOf(ThemeError(ThemeErrorCode.TooLarge)))
-        val root = runCatching { JSONObject(text.removePrefix("﻿")) }.getOrNull() ?: return ThemeParse.Failed(listOf(ThemeError(ThemeErrorCode.NotJson)))
+        val root = runCatching { JSONObject(text.removePrefix("\uFEFF")) }.getOrNull() ?: return ThemeParse.Failed(listOf(ThemeError(ThemeErrorCode.NotJson)))
         if ((root.opt("format") as? String) != FORMAT) return ThemeParse.Failed(listOf(ThemeError(ThemeErrorCode.NotATheme)))
         val errors = ArrayList<ThemeError>()
         fun err(c: ThemeErrorCode, f: ThemeField? = null) { if (errors.size < MAX_ERRORS) errors += ThemeError(c, f) }

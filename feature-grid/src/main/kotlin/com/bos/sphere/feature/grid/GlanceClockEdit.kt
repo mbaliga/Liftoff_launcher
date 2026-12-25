@@ -44,6 +44,7 @@ import com.bos.sphere.core.data.ClockStyle
 import com.bos.sphere.core.data.LauncherPrefs
 import com.bos.sphere.core.design.HyleColors
 import com.bos.sphere.core.design.L10n
+import kotlin.math.roundToInt
 
 /** Test tags of the Glance clock edit mode (wave 50). */
 object GlanceClockEditTags {
@@ -53,6 +54,7 @@ object GlanceClockEditTags {
     const val CANCEL = "glance.clockedit.cancel"
     const val RESET = "glance.clockedit.reset"
     const val STYLE = "glance.clockedit.style"
+    const val STYLE_PAGE = "glance.clockedit.stylepage"
     const val SIZE = "glance.clockedit.size"
     const val FORMAT = "glance.clockedit.format"
     const val DATE = "glance.clockedit.date"
@@ -103,10 +105,7 @@ internal fun GlanceClockEditPanel(
         )
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             OneUiValueRow(L10n.tr("Clock style"), L10n.tr(prefs.clockStyle.label), { stylePage = true }, modifier = Modifier.testTag(GlanceClockEditTags.STYLE))
-            ClockOptionRow(
-                L10n.tr("Clock size"), ClockSize.entries.map { L10n.tr(it.label) }, ClockSize.entries.indexOf(prefs.glanceClockSize),
-                { i -> onChange { it.copy(glanceClockSize = ClockSize.entries[i]) } },
-            )
+            ClockSizeSliderRow(prefs.glanceClockSize) { s -> onChange { it.copy(glanceClockSize = s) } }
             if (prefs.clockStyle.digital) ClockOptionRow(
                 L10n.tr("Clock format"), ClockFormat.entries.map { L10n.tr(it.label) }, ClockFormat.entries.indexOf(prefs.clockFormat),
                 { i -> onChange { it.copy(clockFormat = ClockFormat.entries[i]) } },
@@ -124,9 +123,9 @@ internal fun GlanceClockEditPanel(
             ClockEditAction(L10n.tr("Cancel"), GlanceClockEditTags.CANCEL, onCancel)
         }
     }
-    if (stylePage) OneUiRadioPage(
-        L10n.tr("Clock style"), ClockStyle.entries, prefs.clockStyle, { L10n.tr(it.label) },
-        { s -> onChange { it.copy(clockStyle = s) } }, { stylePage = false },
+    if (stylePage) OneUiVisualRadioPage(
+        L10n.tr("Clock style"), ClockStyle.entries, prefs.clockStyle, { L10n.tr(it.label) }, { SettingsArtLook.clockStyle.art(it) },
+        { s -> onChange { it.copy(clockStyle = s) } }, { stylePage = false }, tag = GlanceClockEditTags.STYLE_PAGE,
     )
 }
 
@@ -161,5 +160,18 @@ private fun ClockOptionRow(title: String, options: List<String>, selected: Int, 
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp)) {
         Text(title, color = HyleColors.InkDim, fontSize = 13.sp, modifier = Modifier.padding(bottom = 4.dp))
         OneUiSegmented(options, selected, onSelect, description = title)
+    }
+}
+
+/** The clock's size as a slider (three stops: Small, Medium, Large) rather than a segmented control: there is an order to it, so dragging
+ *  between the stops reads better than picking one of three equal buttons. The current size's name is the slider's live readout. */
+@Composable
+private fun ClockSizeSliderRow(selected: ClockSize, onSelect: (ClockSize) -> Unit) {
+    val entries = ClockSize.entries
+    val steps = entries.lastIndex.coerceAtLeast(1)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).testTag(GlanceClockEditTags.SIZE)) {
+        LabeledSlider(
+            L10n.tr("Clock size"), entries.indexOf(selected).coerceAtLeast(0).toFloat(), 0f..steps.toFloat(), L10n.tr(selected.label),
+        ) { v -> onSelect(entries[v.roundToInt().coerceIn(0, entries.lastIndex)]) }
     }
 }

@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** CFG-17: the Lab category's gate. Debug always lists it; a release build lists it unless LAB_VISIBLE is false. */
+/** CFG-17: the Lab category's gate. Debug always lists it; a release build lists it only when LAB_VISIBLE is true. */
 class LabGateTest {
     @Test fun CFG_17_debugAlwaysShowsTheLabWhateverTheSetting() {
         assertTrue(LabGate.visible(debug = true, labVisible = true))
@@ -29,11 +29,11 @@ class LabGateTest {
         return dirs.map { File(it, path) }.first { it.exists() }.readText()
     }
 
-    @Test fun CFG_17_gradleDefaultIsVisibleWhileAlphaAndThePropertyHidesIt() {
+    @Test fun CFG_17_aReleaseBuildHidesTheLabUnlessThePropertyAsksForIt() {
         val g = text("app/build.gradle.kts")
         assertTrue("property name", g.contains("liftoff.lab"))
-        // default true: only an explicit "false" hides it
-        assertTrue(g.contains("""?.lowercase() != "false""""))
+        // hidden by default: only an explicit "true" shows it
+        assertTrue(g.contains("""?.lowercase() == "true""""))
         assertTrue("debug is pinned on", Regex("""debug \{[^}]*buildConfigField\("boolean", "LAB_VISIBLE", "true"\)""").containsMatchIn(g))
         assertTrue("release reads the property", g.contains("""buildConfigField("boolean", "LAB_VISIBLE", labVisibleRelease.toString())"""))
     }
@@ -45,7 +45,7 @@ class LabGateTest {
 
     @Test fun CFG_17_decisionNoteNamesTheOwnerStep() {
         val d = text("docs/decisions/CFG-17.md")
-        assertTrue(d.contains("-Pliftoff.lab=false"))
+        assertTrue(d.contains("-Pliftoff.lab=true"))
         assertTrue(d.contains("owner"))
     }
 }

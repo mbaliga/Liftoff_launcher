@@ -13,7 +13,7 @@ import java.io.File
  * it is installed as the FIRST statement, before anything that could itself throw, so a startup crash is captured. The only local
  * piece left is the session ledger behind the crash-free percentage (NFR-09). No network, no upload (NFR-17).
  */
-class LiftoffApplication : Application() {
+open class LiftoffApplication : Application() { // open for the tests only: TestLiftoffApplication
     override fun onCreate() {
         CrashRecovery.install(this, appLabel = "Liftoff") // must stay the first statement (CrashRecoveryWiringTest)
         super.onCreate()

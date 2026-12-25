@@ -137,6 +137,15 @@ class StudioPreviewW58AppTest {
         shot("preview-dock-bulge")
     }
 
+    /** Nothing in Settings leads to a page that does not exist: no row, no import row, no search entry while the address is the placeholder. */
+    @Test fun CFG_74_settingsOffersStudioOnlyOnceItIsPublished() {
+        val rows = com.bos.sphere.ui.backupCategory(resetAll = {}).items.map { it.title }
+        assertEquals(LiftoffStudio.PUBLISHED, "Open Liftoff Studio" in rows)
+        assertEquals("the rest of the block is untouched", listOf("Export, import and restore", "Crash reports"), rows.take(2))
+        val entries = File("src/main/kotlin/com/bos/sphere/ui/SettingsRowMeta.kt").readText()
+        assertTrue(entries.contains("if (LiftoffStudio.PUBLISHED) PaneEntry(PaneIds.BACKUP_IMPORT_STUDIO"))
+    }
+
     @Test fun CFG_74_theStudioRowSaysNotPublishedYetWhileItsAddressIsThePlaceholder() {
         assertEquals(LiftoffStudio.PLACEHOLDER_URL, LiftoffStudio.URL)
         assertFalse(LiftoffStudio.PUBLISHED)

@@ -15,8 +15,13 @@ class HomeExtrasStore(context: Context) {
     private val sp = com.bos.sphere.core.data.TolerantPrefs.of(context.applicationContext, "home_extras")
     /** NFR-18: real widget ids live in the device file; the backed-up file holds re-add markers ([WidgetIdSplit]). */
     private val device = com.bos.sphere.core.data.TolerantPrefs.of(context.applicationContext, com.bos.sphere.core.data.DeviceBound.FILE)
-    private val _state = MutableStateFlow(HomeStateCodec.decode(com.bos.sphere.core.data.WidgetIdSplit.getString(sp, device, "home_extras", "extras")).copy(pages = emptyList()))
+    private val _state = MutableStateFlow(read())
     val state: StateFlow<HomeState> = _state.asStateFlow()
+
+    private fun read(): HomeState = HomeStateCodec.decode(com.bos.sphere.core.data.WidgetIdSplit.getString(sp, device, "home_extras", "extras")).copy(pages = emptyList())
+
+    /** Reads the file again after an import or a restore wrote it, so the running home shows it and the next edit starts from it (CFG-02). */
+    fun reload() { _state.value = read() }
 
     fun set(next: HomeState) {
         val v = next.copy(pages = emptyList())

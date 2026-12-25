@@ -1,0 +1,38 @@
+Liftoff replaces your phone's home screen with something calmer. It opens on Glance: a large clock over a quiet wallpaper, whatever is playing, and four corners that do what you tell them to. Everything else is one gesture away.
+
+HOME
+• Glance is the whole home by default. Add pages when you want them: a grid, a circle or a coverflow strip, each with its own density, holding apps, folders, shortcuts and widgets.
+• Four corners. Tap for an app or an action, press and slide for a palette of several, or let a widget peek out.
+• A drawer you turn like a dial, a dock you can switch on, and page styles inspired by classic consoles.
+• Calm styles show signal or battery at the edge of the screen without covering your wallpaper.
+
+RADAR, ONE SEARCH
+• Apps, contacts, settings, actions, files in folders you choose, and the web, from one field.
+• Type plainly, or narrow it down: type:games, used:yesterday, is:recent.
+• Hold the microphone to speak. Speech is turned into text on your phone only; the button is there on phones that can do that.
+
+COMMS, ONE INBOX
+• Your notifications as a readable list: messages, notifications and alerts, by time, app or person.
+• Reply and other action buttons work where the app offers them.
+• Groups and rules decide what is loud, what is quiet and what goes away by itself.
+• A timeline of what you opened and what arrived.
+
+MAKE IT YOURS
+• Dark, AMOLED and light, any accent colour, icon shapes, fonts, looks and theme files you can share.
+• Profiles change the home, the dock and the settings you choose, for work, evenings or travel.
+• Export everything to one file. Snapshots are taken before big changes, so you can go back.
+• English, Spanish, French, German, Portuguese, Hindi, Chinese, Japanese and Arabic, right to left included.
+
+BIG SCREENS AND KEYBOARDS
+• Landscape is a first-class layout, on phones, tablets and foldables.
+• Keyboard, mouse and controller work across the launcher, with shortcuts you can change.
+• Connect a monitor and Liftoff can open its own desktop surface there.
+
+PRIVATE BY DESIGN
+• No account, no ads, no analytics, no tracking.
+• Notifications, contacts, usage and files are read on your phone and stay there. Each access is asked for when you first use the feature, with an explanation, and each one is optional.
+• One feature goes online: web and Play Store suggestions in Radar send the text you type to the search engine you picked (DuckDuckGo unless you change it) and to Google Play. Turn off Web suggestions in settings and Liftoff makes no network requests at all.
+
+Liftoff is open source under the Apache 2.0 licence. It needs Android 12 or later, and no root.
+
+This is an early release. If something is wrong, tell us through the contact on this page.

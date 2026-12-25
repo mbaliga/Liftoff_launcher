@@ -30,7 +30,7 @@ abstract class LaunchpadScreenshotCases(private val orientation: String) : Launc
     }
 
     private val noGrantChecks = {
-        shown("Allow notification access"); shown("Stays on this device. Nothing is sent anywhere.")
+        shown("Allow notification access"); shown("Stays on this device. Comms keeps a history here until you delete it. Nothing is sent anywhere.")
     }
     @Test fun STR_07_noGrant_dark() = check("no-grant", true, { Body(grouped, hasAccess = false) }, noGrantChecks)
     @Test fun STR_07_noGrant_light() = check("no-grant", false, { Body(grouped, hasAccess = false) }, noGrantChecks)
