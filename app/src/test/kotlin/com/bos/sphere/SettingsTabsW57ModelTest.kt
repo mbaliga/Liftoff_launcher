@@ -118,9 +118,10 @@ class SettingsTabsW57ModelTest {
         // Wave 86 (semanticSearch): one new row (Semantic search toggle) added to Radar's Sources section.
         // Wave 86 (rightSideKinds): one new row (Choose widget, when Right side is set to a widget) added to Side panel's Right edge section.
         // Wave 88 (edgePeekStyle): one new row (Edge style) added to Home's Glance section.
+        // December 2026 review: one new row (Keep notification history) added to Side panel's Comms section.
         // Release candidate: the Liftoff Studio row is built only once Studio has a published address (System 17 with it).
         val system = if (com.bos.sphere.ui.LiftoffStudio.PUBLISHED) 17 else 16
-        assertEquals(mapOf("Home" to 81, "Look" to 25, "Apps" to 9, "Radar" to 18, "Side panel" to 21, "System" to system), counts)
+        assertEquals(mapOf("Home" to 81, "Look" to 25, "Apps" to 9, "Radar" to 18, "Side panel" to 22, "System" to system), counts)
         // every tab has sections
         for (t in c) assertTrue("${t.title} has section headers", t.headers.size >= 2)
     }
