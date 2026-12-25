@@ -19,12 +19,12 @@ A disc you turn like a dial: letters, categories or recent apps around a Back hu
 - Plain words, or facets: `type:games`, `used:yesterday`, `launches:>5`, `is:work|recent|frequent|never`, `pkg:`, quotes, `OR`, `-not`.
 - Contacts offer call, message and email, and WhatsApp, Telegram or Signal when installed.
 - Hold the microphone to speak, on phones with an on-device recogniser (Android 13 and later). It is never sent anywhere.
-- **Web suggestions** (on by default) send the typed text to the chosen engine, DuckDuckGo at first, and to Google Play. This is the launcher's only network use; off means none.
+- **Web suggestions** (on by default) send the typed text to the chosen engine, DuckDuckGo at first, and to Google Play. A name in your contacts is not sent when Radar may read them. This is the launcher's only network use; off means none.
 
 ## Comms (notifications)
 - The left panel: messages, notifications and alerts, by time, app, sender or conversation, with the app's own action buttons and inline reply.
 - Groups and rules per app, sender, conversation or text: hide, mute, pin, clear by itself, priority.
-- A history of up to 5,000 notifications kept on the phone until deleted, and a timeline of what was opened and what arrived.
+- A history of up to 5,000 notifications kept on the phone until deleted, or none with Keep notification history off, and a timeline of what was opened and what arrived.
 - An unread rail at the left edge of the home. The right side can hold recent apps, the dock, the drawer or a widget.
 
 ## Dock, profiles, displays

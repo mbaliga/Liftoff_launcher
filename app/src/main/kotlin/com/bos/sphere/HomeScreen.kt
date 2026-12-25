@@ -1620,6 +1620,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         remember(context) { com.bos.sphere.core.data.CommsScaleSettings.init(context); com.bos.sphere.ui.CommsOptions.init(context); true }
         val commsDefaultView by com.bos.sphere.ui.CommsOptions.defaultView.collectAsState() // wave 29: the Default view row shows the live value
         val commsClearShade by com.bos.sphere.ui.CommsOptions.clearFromShade.collectAsState() // W42: the shade toggle shows the live value
+        val commsKeepHistory by com.bos.sphere.ui.CommsOptions.keepHistory.collectAsState()
         val commsWidgetsOn by com.bos.sphere.ui.CommsOptions.widgetsSection.collectAsState() // W52: the Widgets section switch and its place show the live values
         val commsWidgetsSlot by com.bos.sphere.ui.CommsOptions.widgetsSlot.collectAsState()
         val commsScalePct by com.bos.sphere.core.data.CommsScaleSettings.percent.collectAsState() // wave 28: the Comms size row shows the live value
@@ -1641,7 +1642,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                 com.bos.sphere.feature.search.palette.ThirdPartyProviders.discover(context, com.bos.sphere.feature.search.palette.PaletteHost.get(context).prefs.approvedSources()).map { it.packageName to it.label }
             }.getOrDefault(emptyList())
         }
-        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, rightWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
+        val categories = remember(setupState, hapticStrength, hiddenAppsAccess, prefs, pages, layout, apps, corners, gestures, settingsPage, isLandscape, leftWidgetName, rightWidgetName, actionAppsRev, capabilityRows, labEntries.map { it.result }, commsScalePct, commsDefaultView, commsPrefs, commsClearShade, commsKeepHistory, commsWidgetsOn, commsWidgetsSlot, legacyAvailable, puckSegments, puckLabels, searchProviders) {
             buildSettingsCategories(
             SettingsModel(
                 setup = setupState,

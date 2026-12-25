@@ -304,6 +304,20 @@ class CommsOptionsW29Test {
         }
     }
 
+    @Test fun HUB_01_theKeepHistoryRowDefaultsOnAndTurnedOffNothingNewIsKept() {
+        fun keepRow() = row("Keep notification history") as SettingItem.Toggle
+        assertTrue(keepRow().checked)
+        keepRow().onChange(false)
+        assertFalse(keepRow().checked); assertFalse(HubPrefs.of(ctx).keepHistory); assertFalse(NotificationHistory.keepPref(ctx))
+        val before = store.entries.value.size
+        store.observe(feed(4) + HubNotification(id = "z", key = "z", source = "x", title = "Bank", summary = "Balance", timestamp = 99_000L, packageName = "com.bank", appLabel = "Bank"))
+        assertEquals("listed while it is in the shade", before + 1, store.entries.value.size)
+        store.observe(feed(4))
+        assertEquals("and gone with it", before, store.entries.value.size)
+        CommsOptions.setKeepHistory(true)
+        assertTrue(keepRow().checked)
+    }
+
     @Test fun STR_02_w42_theShadeRowDefaultsOnPersistsAndChangesWhatDismissDoes() {
         val r = row("Clear from the shade when dismissed in Comms") as SettingItem.Toggle
         assertTrue("default on keeps the wave 32 behaviour", r.checked)

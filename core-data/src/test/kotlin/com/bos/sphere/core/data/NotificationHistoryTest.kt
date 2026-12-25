@@ -150,4 +150,39 @@ class NotificationHistoryTest {
             assertTrue(s.entries.value.single().read)
         } finally { NotificationHistory.setForTest(null); LaunchpadSettings.pruneToFeed(setOf("none"), 0) } // forget the shared read mark
     }
+
+    // ---- the "Keep notification history" switch
+    @Test
+    fun HUB_01_withKeepingOffAnEntryIsListedOnlyWhileItIsInTheShadeAndNeverReachesTheFile() {
+        val f = file(); val io = QueueExecutor()
+        val s = NotificationHistoryStore(f, io, keep = false); io.drain()
+        s.observe(listOf(n("bank", "Your code", 1000))); io.drain()
+        assertEquals(listOf("Your code"), s.entries.value.map { it.text })
+        s.observe(listOf(n("bank", "Your new balance", 2000))); io.drain()
+        assertEquals("a replaced text is gone", listOf("Your new balance"), s.entries.value.map { it.text })
+        s.markRead("bank"); io.drain()
+        assertTrue(s.entries.value.single().read)
+        assertFalse("nothing on disk", f.exists() && f.readText().contains("Your"))
+        s.observe(emptyList()); io.drain()
+        assertTrue(s.entries.value.isEmpty())
+        assertFalse(f.exists() && f.readText().contains("Your"))
+    }
+
+    @Test
+    fun HUB_01_turningKeepingOffLeavesWhatWasKeptAndTurningItOnKeepsWhatIsInTheShade() {
+        val f = file(); val io = QueueExecutor()
+        val s = NotificationHistoryStore(f, io); io.drain()
+        s.observe(listOf(n("old", "kept", 1000))); s.observe(emptyList()); io.drain()
+        s.keepNew(false)
+        s.observe(listOf(n("new", "passing", 2000))); io.drain()
+        assertEquals(listOf("passing", "kept"), s.entries.value.map { it.text })
+        assertFalse(f.readText().contains("passing"))
+        s.delete(listOf("nothing")); s.keepNew(true); io.drain()
+        assertTrue(f.readText().contains("passing"))
+        s.observe(emptyList()); io.drain()
+        val again = NotificationHistoryStore(f, io); io.drain()
+        assertEquals(listOf("passing", "kept"), again.entries.value.map { it.text })
+        s.keepNew(false); s.deleteAll(); io.drain()
+        assertEquals("", f.readText())
+    }
 }

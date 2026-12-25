@@ -128,7 +128,7 @@ internal class SearchData(
     /** Wave 43 (radarWeb): the live results of the chosen engine (suggestions, answer) and the Play Store's app suggestions; see [com.bos.sphere.core.data.WebHits]. */
     val liveWeb: List<SearchHit> = emptyList(),
     val livePlay: List<SearchHit> = emptyList(),
-    /** Wave 43: the one-time "Suggestions come from <engine>" line, shown under the Web results. */
+    /** The one-time line that says where the typed text goes; shown in every scope that sends it. */
     val webNote: String? = null,
 ) {
     val blank = query.isBlank()
@@ -243,10 +243,15 @@ internal class SearchData(
         return tiles(cat).firstOrNull()
     }
 
+    /** The one-time line for [cat] (null is Everything); null in the scopes that never send anything. */
+    fun sentNote(cat: SearchCategory?): String? = webNote.takeIf { cat == null || cat == SearchCategory.Web || cat == SearchCategory.Apps }
+
+    /** What the Orbit and the Filmstrip write as their one line: [sentNote] first, else [footnote]. */
+    fun line(cat: SearchCategory?): String? = sentNote(cat) ?: footnote(cat)
+
     /** A quiet hint under the Files results when no deep-search app is installed. */
     fun footnote(cat: SearchCategory?): String? =
-        if (cat == SearchCategory.Web && webNote != null && liveWeb.isNotEmpty()) webNote
-        else if (cat == SearchCategory.Files && deepHint && !blank && count(SearchCategory.Files) > 0) L10n.tr("Install Fylz or Fotoz for deeper results") else null
+        if (cat == SearchCategory.Files && deepHint && !blank && count(SearchCategory.Files) > 0) L10n.tr("Install Fylz or Fotoz for deeper results") else null
 }
 
 // ---- refinement suggestions (macOS Spotlight menu) ----

@@ -193,4 +193,25 @@ class WebSuggestW43Test {
         // An older install that stored DuckDuckGo keeps it (only a fresh install defaults to Google).
         assertEquals(WebEngine.DuckDuckGo, LauncherPrefsStore(MapSharedPreferences(mapOf("webEngine" to "DuckDuckGo"))).prefs.value.webEngine)
     }
+
+    // ---- who is asked, per scope
+    private fun ask(scope: SearchCategory?, text: String = "spider", engine: WebEngine = WebEngine.Google, on: Boolean = true, checked: Boolean = true, matched: Boolean = false) =
+        WebAsk.of(text, scope, engine, on = on, contactsChecked = checked, contactMatched = matched)
+
+    @Test fun PAL_06_eachScopeAsksOnlyTheServicesNamedInThePrivacyPolicy() {
+        assertEquals(WebAsk(engine = true, play = true), ask(null))
+        assertEquals(WebAsk(engine = true, play = false), ask(SearchCategory.Web))
+        assertEquals(WebAsk(engine = false, play = true), ask(SearchCategory.Apps))
+        for (s in listOf(SearchCategory.Actions, SearchCategory.Contacts, SearchCategory.Files)) assertEquals(s.name, WebAsk.None, ask(s))
+        assertEquals("an engine without a suggestion service is not asked", WebAsk(engine = false, play = true), ask(null, engine = WebEngine.Ecosia))
+    }
+
+    @Test fun NFR_16_textThatMatchesAContactIsSentInNoScope() {
+        for (s in listOf<SearchCategory?>(null) + SearchCategory.entries) {
+            assertFalse("$s", ask(s, text = "anna", matched = true).any)
+            assertFalse("$s: not before the contacts were looked up for this text", ask(s, text = "anna", checked = false).any)
+            assertFalse("$s: switched off", ask(s, on = false).any)
+            for (t in listOf("a", "me@example.com", "example.com", "+49 170 1234567")) assertFalse("$s $t", ask(s, text = t).any)
+        }
+    }
 }

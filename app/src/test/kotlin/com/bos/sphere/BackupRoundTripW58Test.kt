@@ -41,12 +41,14 @@ class BackupRoundTripW58Test {
     private fun newProcess() { AppSmokeHarness.resetProcess(); freshThemingStore(); CommsOptions.init(app) }
 
     @Before fun setUp() = newProcess()
-    @After fun tearDown() { ThemingStore.update { com.bos.sphere.core.design.ThemingSettings() }; CommsOptions.setDefaultView(HubView.All); CommsOptions.setClearFromShade(true); CommsOptions.setWidgetsSection(false); CommsOptions.setWidgetsSlot(WidgetsSlot.Last) }
+    @After fun tearDown() { ThemingStore.update { com.bos.sphere.core.design.ThemingSettings() }; CommsOptions.setDefaultView(HubView.All); CommsOptions.setClearFromShade(true); CommsOptions.setKeepHistory(true); CommsOptions.setWidgetsSection(false); CommsOptions.setWidgetsSlot(WidgetsSlot.Last) }
 
     @Test fun CFG_60_everyUserVisibleSettingRoundTripsExportFreshInstallImport() {
         CommsOptions.setDefaultView(HubView.Unread)
         CommsOptions.setClearFromShade(false)
+        CommsOptions.setKeepHistory(false)
         CommsOptions.setWidgetsSection(true)
+        OverrideStoreHolder.get(app).setPack("icons.pack")
         CommsOptions.setWidgetsSlot(WidgetsSlot.First)
         HubPrefs.of(app).widgetList = listOf(PanelWidget(4242, "Weather"))
         LauncherStores.get(app).iconColors.set("com.example/.Main#0", 0xFF00AA00L)
@@ -60,6 +62,8 @@ class BackupRoundTripW58Test {
             .forEach { app.getSharedPreferences(it, 0).edit().clear().commit() }
         newProcess()
         assertEquals(HubView.All, CommsOptions.defaultView.value)
+        assertTrue(CommsOptions.keepHistory.value)
+        assertEquals(null, OverrideStoreHolder.get(app).pack.value)
         assertEquals(PaletteSource.Fixed, ThemingStore.settings.value.source)
         assertTrue(LauncherStores.get(app).iconColors.colors.value.isEmpty())
 
@@ -67,6 +71,8 @@ class BackupRoundTripW58Test {
         reloadAfterStateChange(app)
         assertEquals(HubView.Unread, CommsOptions.defaultView.value)
         assertFalse(CommsOptions.clearFromShade.value)
+        assertFalse(CommsOptions.keepHistory.value)
+        assertEquals("icons.pack", OverrideStoreHolder.get(app).pack.value)
         assertTrue(CommsOptions.widgetsSection.value)
         assertEquals(WidgetsSlot.First, CommsOptions.widgetsSlot.value)
         assertEquals(0xFF00AA00L, LauncherStores.get(app).iconColors.colors.value["com.example/.Main#0"])

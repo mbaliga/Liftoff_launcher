@@ -441,4 +441,57 @@ class AppSmokeTest {
         rule.waitForIdle()
         assertFalse("no global write is waiting to be applied", Snapshot.current.hasPendingChanges())
     }
+
+    // ---- CFG-02
+
+    /** A setup with a folder, a link and a widget is imported while the home is up; the home is edited afterwards and the launcher restarts. */
+    @Test fun CFG_02_aSetupImportedIntoTheRunningHomeShowsAtOnceAndSurvivesTheNextEditAndARestart() {
+        val app = AppSmokeHarness.app
+        AppSmokeHarness.seedApps("Alpha", "Bravo", "Camera")
+        AppSmokeHarness.configure()
+        val c = AppSmokeHarness.appKey("Camera")
+        val link = ItemKeys.link("https://example.com"); val widget = ItemKeys.widget(51)
+        HomeExtrasStore.get(app).set(
+            HomeState(
+                folders = mapOf("f1" to Folder("f1", "Work", listOf(AppSmokeHarness.appKey("Alpha"), AppSmokeHarness.appKey("Bravo")))),
+                items = mapOf(
+                    link to com.bos.sphere.core.catalog.ItemDef(link, com.bos.sphere.core.catalog.ItemKind.Link, "Example", "https://example.com"),
+                    widget to com.bos.sphere.core.catalog.ItemDef(widget, com.bos.sphere.core.catalog.ItemKind.Widget, "Weather", "demo.widgets/.Weather"),
+                ),
+                widgets = mapOf(widget to com.bos.sphere.core.catalog.WidgetSpan(2, 2)),
+            ),
+        )
+        LauncherStores.get(app).layout.replace(HomeLayout(pages = listOf(HomePage(keys = listOf(ItemKeys.folder("f1"), link, widget, c), id = 1L)), seeded = true))
+        val text = com.bos.sphere.core.data.StateService.get(app).exportText()
+
+        // Another install, already running with a home of its own.
+        for (f in listOf("home_extras", "home_layout", "home_layout_by_class", com.bos.sphere.core.data.DeviceBound.FILE)) app.getSharedPreferences(f, 0).edit().clear().commit()
+        AppSmokeHarness.resetProcess()
+        AppSmokeHarness.configure()
+        LauncherStores.get(app).layout.replace(HomeLayout(pages = listOf(HomePage(keys = listOf(c), id = 1L)), seeded = true))
+        LauncherStores.get(app).layout.markExplicit()
+        val sc = AppSmokeHarness.launch().also { scenario = it }; rule.waitForIdle()
+        fun shown(label: String) = rule.onAllNodesWithContentDescription(label, substring = true).fetchSemanticsNodes().isNotEmpty() || rule.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+        assertFalse(shown("Work"))
+
+        com.bos.sphere.core.data.StateService.get(app).import(text, emptySet())
+        com.bos.sphere.ui.reloadAfterStateChange(app)
+        rule.waitForIdle()
+        assertTrue("the folder is on the home without a restart", shown("Work"))
+
+        val extras = HomeExtrasStore.get(app)
+        extras.set(com.bos.sphere.core.catalog.HomeEdit.renameFolder(extras.state.value, "f1", "Play")) // the next edit of the home
+        rule.waitForIdle()
+        AppSmokeHarness.closeLikeAKill(sc); scenario = null
+        AppSmokeHarness.restartProcess()
+
+        val after = HomeExtrasStore.get(app).state.value
+        assertEquals("Play", after.folders["f1"]?.name)
+        assertEquals(2, after.folders["f1"]?.keys?.size)
+        assertTrue("the link", after.items.containsKey(link))
+        val w = after.items.values.single { it.kind == com.bos.sphere.core.catalog.ItemKind.Widget }
+        assertEquals("Weather", w.label)
+        assertEquals("the widget keeps its size", com.bos.sphere.core.catalog.WidgetSpan(2, 2), after.widgets[w.key])
+        assertEquals(setOf(ItemKeys.folder("f1"), link, w.key, c), LauncherStores.get(app).layout.layout.value.pages.flatMap { it.keys }.toSet())
+    }
 }

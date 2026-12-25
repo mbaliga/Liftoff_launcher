@@ -46,6 +46,9 @@ Next start, in order:
 3. The user chooses on the recovery screen. **Continue** deletes the pending report, keeps the streak, and relaunches `MainActivity`. **Discard**
    deletes the report and continues. Copy, Save file, Email and WhatsApp act on the user's tap and leave the report in place. **Reset Liftoff's data** is
    offered only when the library's streak is 2 or more.
+   December 2026: a crash that came back (streak 2 or more, still recent) with a good snapshot to go back to skips this screen. `CrashRecoveryHost.onProcessStart` puts the
+   report aside, so the start lands in safe mode, whose first button restores that setup and whose "View crash report" opens this screen. With no such snapshot nothing changes.
+   "Good" leaves out the snapshot a restore takes of what it replaced (`SafeMode.BEFORE_RESTORE`): after a failed restore that is the state that crashed.
 4. The relaunched `MainActivity` finds no report, so it runs on. After `CrashLoopGuard.onStart` it asks `RecoveryDecision.screen(false, guardSaysSafe, streak)`
    (pure, in core-data). Safe mode when `CrashLoopGuard.safeMode` (wave 19: two counted crashes, the second within 30 s of its start; before wave 19 it was two rapid starts, see `startupCrashes.md`) OR the library's
    `consecutiveCount` is at least 2 (the app crashed again within a minute of the previous crash, after the user had the recovery screen).

@@ -177,6 +177,8 @@ internal fun Filmstrip(
     emptyHint: String? = null,
     /** Wave 25: the tile size and what else fits in the room the caller has (landscape with the keyboard up), so nothing is cut at the bottom. */
     fit: StripFit = StripFit.Full,
+    /** The footnote is the one-time line about what is sent: it takes the caption's place where there is no room for both. */
+    footnoteFirst: Boolean = false,
 ) {
     val z = LocalResultScale.current
     val selectedKey = LocalRadarSelection.current
@@ -258,6 +260,7 @@ internal fun Filmstrip(
             val focus = centreIndex?.let { if (n > 0) tiles.getOrNull(it % n) else null } ?: tiles.firstOrNull()
             when {
                 expanded != null -> ContactChannelBar(expanded, onOpenIntent)
+                footnoteFirst && footnote != null && !fit.footnote -> Text(footnote, color = Color.White.copy(alpha = 0.92f), fontSize = (12 * z).sp, maxLines = 2, textAlign = TextAlign.Center)
                 focus != null -> Text(
                     tileCaption(focus, query), color = Color.White.copy(alpha = 0.92f), fontSize = (14 * z).sp, maxLines = 1,
                     overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
@@ -266,7 +269,7 @@ internal fun Filmstrip(
             }
         }
         if (fit.footnote && footnote != null && n > 0 && expanded == null) {
-            Text(footnote, color = Color.White.copy(alpha = 0.55f), fontSize = (11 * z).sp, maxLines = 1, modifier = Modifier.padding(bottom = 4.dp))
+            Text(footnote, color = Color.White.copy(alpha = if (footnoteFirst) 0.92f else 0.55f), fontSize = (11 * z).sp, maxLines = if (footnoteFirst) 2 else 1, textAlign = TextAlign.Center, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp))
         }
     }
 }
@@ -559,8 +562,8 @@ internal fun Orbit(
         }
         if (footnote != null) {
             Text(
-                footnote, color = Color.White.copy(alpha = 0.55f), fontSize = (11 * z).sp, maxLines = 1,
-                modifier = Modifier.align(Alignment.TopCenter).padding(top = with(density) { rg.top.toDp() } + 4.dp),
+                footnote, color = Color.White.copy(alpha = 0.55f), fontSize = (11 * z).sp, maxLines = 2, textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.TopCenter).padding(start = 20.dp, end = 20.dp, top = with(density) { rg.top.toDp() } + 4.dp),
             )
         }
         if (emptyHint != null && tiles.isEmpty()) {
@@ -676,6 +679,7 @@ internal fun FlatResults(
     var hiddenOpen by remember(data.query) { mutableStateOf(false) }
     val rows = remember(data, scope, suggestions, hiddenMatches, hiddenOpen) {
         buildList<FRow> {
+            data.sentNote(scope)?.let { add(FRow.Note(it)) }
             var si = 0
             fun addSuggestions() { suggestions.forEach { g -> add(FRow.Header(g.header)); g.items.forEach { add(FRow.Sugg(it, si++)) } } }
             if (!plain) addSuggestions()
@@ -711,6 +715,9 @@ internal fun FlatResults(
     }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val selectedKey = LocalRadarSelection.current
+    // A keyed list stays on the row it showed when one is added above it: bring the new first line into view.
+    val sentNote = data.sentNote(scope)
+    LaunchedEffect(sentNote) { if (sentNote != null) runCatching { listState.scrollToItem(0) } }
     // The keyboard selection stays in view.
     LaunchedEffect(selectedKey) {
         val at = rows.indexOfFirst { it is FRow.Item && it.tile.key == selectedKey }

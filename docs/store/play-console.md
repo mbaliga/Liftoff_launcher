@@ -32,8 +32,8 @@ Enter, so if a reviewer disagrees, answer "Shared: yes, App functionality" for t
 Not collected, because it never leaves the phone:
 
 - **Notifications** (title, text, sender). Shown in Comms, and kept as a history of up to 5,000 entries in the app's private storage until the
-  person deletes it (Settings, Side panel, Clean up). Excluded from cloud backup and device transfer.
-- **Contacts**, **app usage**, **installed apps**, **file names** of folders the person picked.
+  person deletes it (Settings, Side panel, Clean up), or not kept at all with Keep notification history off. Excluded from cloud backup and device transfer.
+- **Contacts** (the list itself; a name typed in Radar is search text, and is held back only when Radar may read contacts and finds it there), **app usage**, **installed apps**, **file names** of folders the person picked.
 - **Voice**. Radar uses only the phone's on-device recogniser (`createOnDeviceSpeechRecognizer`, Android 13 and later); where there is none, the
   microphone button does not exist. No audio is sent anywhere or kept. (The earlier version of this sheet said the opposite; that code is gone.)
 

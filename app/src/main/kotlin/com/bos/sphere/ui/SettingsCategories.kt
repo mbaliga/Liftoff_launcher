@@ -604,6 +604,7 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                 ) { v -> comms.setWidgetsSlot(v) }.disabledUnless(comms.widgetsSection.value, x("Widgets section is off")),
             )
             add(SettingItem.Toggle(x("Clear from the shade when dismissed in Comms"), Glyphs.Bell, comms.clearFromShade.value, x("Off: it stays in the shade")) { v -> comms.setClearFromShade(v) })
+            add(SettingItem.Toggle(x("Keep notification history"), Glyphs.Message, comms.keepHistory.value, x("Off: nothing new is kept")) { v -> comms.setKeepHistory(v) })
             add(SettingItem.Action(x("Read history"), Glyphs.Message, x("Open"), navigates = true, hint = x("Notifications already read")) { m.openComms(com.bos.sphere.ui.HubView.Read, false) })
             // Wave 60 (polish60): renamed from "Groups and rules" (CFG-80), which read as a near-duplicate of the "Grouping & rules" pane
             // below; this one is the action that opens Comms' own manager overlay, so its name says "manage" and "the manager in Comms" hint.

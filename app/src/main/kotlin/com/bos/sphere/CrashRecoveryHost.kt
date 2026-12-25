@@ -4,6 +4,10 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
+import com.bos.sphere.core.data.RecoveryDecision
+import com.bos.sphere.core.data.SafeMode
+import com.bos.sphere.core.data.SnapshotStore
+import com.bos.sphere.core.data.StateService
 import dev.aarso.crashrecovery.CrashRecovery
 import java.io.File
 
@@ -38,7 +42,18 @@ object CrashRecoveryHost {
             if (CrashRecovery.pending(context) != null) markExitHistorySeen(context)
             CrashRecovery.captureExitDeath(context, APP_LABEL) // native crash / ANR: nothing to the JVM handler, so read from the OS history
             retainPending(context)
+            restoreFirst(context)
         }
+    }
+
+    /**
+     * A crash that came back leads with the way out: with a setup to go back to, the waiting report is put aside (safe mode opens it again) and this start
+     * goes to safe mode, whose first button restores that setup. Without one the report screen comes first, as after a single crash.
+     */
+    private fun restoreFirst(context: Context) {
+        if (CrashRecovery.pending(context) == null || liveStreak(context) < RecoveryDecision.LOOP_STREAK) return
+        if (!File(files(context), RETAINED).exists()) return
+        if (SafeMode.plan(true, SnapshotStore(File(files(context), StateService.SNAPSHOTS_PATH)).list()).restoreFrom != null) CrashRecovery.clear(context)
     }
 
     private fun markExitHistorySeen(context: Context) {

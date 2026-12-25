@@ -25,7 +25,7 @@ data class ImportReport(
 class StateService private constructor(context: Context) {
     private val app = context.applicationContext
     private val root = File(app.filesDir, "state")
-    val snapshots = SnapshotStore(File(root, "snapshots"))
+    val snapshots = SnapshotStore(File(app.filesDir, SNAPSHOTS_PATH))
     val extras = StateExtrasStore(File(root, "extras.json"))
 
     /** Palette aliases and the dock stream's workspaces, sessions and groups are read from and written to their own storage (CFG-01). */
@@ -108,7 +108,7 @@ class StateService private constructor(context: Context) {
     fun restore(id: String, installedKeys: Set<String> = emptySet()): ImportReport {
         val text = snapshots.read(id) ?: throw StateFormatException("That snapshot no longer exists")
         val dec = StateCodec.decode(StateDocument.parse(text))
-        val snap = snapshot("before restore", force = true)
+        val snap = snapshot(SafeMode.BEFORE_RESTORE, force = true)
         applier.apply(dec.parts, dec.present)
         return ImportReport(dec.migration.fromVersion, dec.newer, emptySet(), dec.parts.extras.widgets, dec.present, snap?.id)
     }
@@ -154,6 +154,8 @@ class StateService private constructor(context: Context) {
 
     companion object {
         private const val DESTRUCTIVE_MIN_GAP_MS = 5_000L
+        /** Where the snapshots are, under the app's files folder. */
+        const val SNAPSHOTS_PATH = "state/snapshots"
         private const val META = "state_meta"
         private val META_KEYS = setOf(StateSchema.K_FORMAT, StateSchema.K_VERSION, StateSchema.K_EXPORTED_AT, StateSchema.K_APP)
 

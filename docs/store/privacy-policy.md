@@ -2,7 +2,7 @@
 
 > The working copy. The page Play points at is https://asystemofcells.com/liftoff/privacy; change the two together.
 
-**Last updated: 22 December 2026**
+**Last updated: 25 December 2026**
 
 Liftoff is a home screen replacement for Android (`com.asoc.liftoff`), made by A System of Cells. This page says what the app does with data.
 
@@ -20,8 +20,12 @@ While **Web suggestions** is on (it is on when you install Liftoff), Radar sends
 - to Google Play's suggestion service, for the Apps and Everything scopes.
 
 They receive the text and, as with any web request, your IP address, and handle both under their own privacy policies. Liftoff adds no identifier, no
-cookie, no location and no history. It does not send text that looks like an email address, a phone number or a web address, or text that
-matches one of your contacts. Suggestions are kept in memory only.
+cookie, no location and no history. It does not send text that looks like an email address, a phone number or a web address. Suggestions are kept in memory only.
+
+Names: while Radar may read your contacts (you allowed Contacts, and Contacts is on in Settings, Radar), text that matches one of them is not sent, in any scope.
+Without that, Liftoff cannot know that a word is somebody's name, and sends it like any other text.
+
+The first time something is about to be sent, a line in Radar says where it goes.
 
 Turn it off in Settings, Radar, Web suggestions. Liftoff then makes no network requests at all. Pressing Enter on a web search always opens the search engine
 in your browser.
@@ -30,7 +34,8 @@ in your browser.
 
 If you allow notification access, Liftoff reads your notifications (the app, title, text, sender and buttons) to show them in Comms, to count unread ones
 and to show and control the music that is playing. Comms keeps a history of up to 5,000 notifications in the app's private storage, so you can look back.
-Delete it any time in Settings, Side panel, Delete history. It never leaves your phone and is left out of Android's cloud backup and of transfers to a new phone.
+Delete it any time in Settings, Side panel, Delete history. To keep none, turn off Keep notification history on the same page: a notification is then listed only
+while it is in Android's notification shade, and its text is not stored. The history never leaves your phone and is left out of Android's cloud backup and of transfers to a new phone.
 
 Taking the access away in Android's settings stops the reading at once.
 
