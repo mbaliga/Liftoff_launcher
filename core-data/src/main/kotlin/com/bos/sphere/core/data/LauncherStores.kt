@@ -132,7 +132,8 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putLong("wpPagesFrom", next.pagesGradFrom).putLong("wpPagesTo", next.pagesGradTo).putInt("wpPagesAngle", next.pagesGradAngle)
             .putString("wpPagesSlot1", next.pagesSlot1.id).putString("wpPagesSlot2", next.pagesSlot2.id)
             .also { WallpaperPictureKeys.write(it, "wpGlance", next.glancePicture, next.glanceSystemDim); WallpaperPictureKeys.write(it, "wpPages", next.pagesPicture, next.pagesSystemDim) }
-            .putString("radarIntensity", next.radarIntensity.name).putString("radarSignalForce", next.radarSignalForce.name).putString("radarBackground", next.radarBackground.name)
+            .putString("radarIntensity", next.radarIntensity.name).putString("radarBrightnessSource", next.radarBrightnessSource.name)
+            .putString("radarSignalForce", next.radarSignalForce.name).putString("radarBackground", next.radarBackground.name)
             .putBoolean("radarMicOnHeadset", next.radarMicOnHeadset)
             .putBoolean("searchActions", next.searchActions).putBoolean("searchDeep", next.searchDeep)
             .putBoolean("onboardingDone", next.onboardingDone)
@@ -284,6 +285,7 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             pageTransition = enumOr(sp.getString("pageTransition", null), d.pageTransition),
             searchMotion = sp.getBoolean("searchMotion", d.searchMotion),
             radarIntensity = enumOr(sp.getString("radarIntensity", null), d.radarIntensity),
+            radarBrightnessSource = enumOr(sp.getString("radarBrightnessSource", null), d.radarBrightnessSource),
             radarSignalForce = enumOr(sp.getString("radarSignalForce", null), d.radarSignalForce),
             radarBackground = enumOr(sp.getString("radarBackground", null), d.radarBackground),
             radarMicOnHeadset = sp.getBoolean("radarMicOnHeadset", d.radarMicOnHeadset),

@@ -30,7 +30,7 @@ enum class ProfileGroup(val id: String, val label: String, val detail: String, v
     Radar(
         "radar", "Radar", "Layout, background, sources",
         listOf(
-            "searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "radarMicOnHeadset",
+            "searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "radarBrightnessSource", "radarMicOnHeadset",
             "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep",
         ),
     ),

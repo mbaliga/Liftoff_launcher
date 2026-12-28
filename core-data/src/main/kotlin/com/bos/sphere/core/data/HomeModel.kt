@@ -81,6 +81,10 @@ enum class LeftPage(val label: String) { Off("Off"), Launchpad("Comms"), Widget(
 /** How strong the background items are drawn (Ground Control > Background > Intensity). */
 enum class RadarIntensity(val label: String) { Subtle("Subtle"), Normal("Normal") }
 
+/** Wave 93: what drives a living wallpaper's brightness. Fixed leaves it to Intensity alone; Battery and Signal follow
+ *  the phone's own reading live, down to a dim floor instead of black (see RadarBrightnessLogic). */
+enum class RadarBrightnessSource(val label: String) { Fixed("Fixed"), Battery("Battery"), Signal("Signal") }
+
 /** PAL-24: the Lab override of the live signal (Live = read the phone). Level 0..4 for the forced ones. */
 enum class SignalForce(val label: String, val level: Int) {
     Live("Live", -1), NoSignal("No signal", 0), Weak("Weak", 1), Fair("Fair", 2), Good("Good", 3), Excellent("Excellent", 4),
@@ -322,6 +326,8 @@ data class LauncherPrefs(
     val searchFiles: Boolean = true,
     /** Wave 15: the Intensity of the background items (Subtle, Normal). Named for the wave 14 Radar setting it replaces. */
     val radarIntensity: RadarIntensity = RadarIntensity.Normal,
+    /** Wave 93: when not Fixed, a living wallpaper's brightness follows the battery or the signal live instead of the fixed Intensity. */
+    val radarBrightnessSource: RadarBrightnessSource = RadarBrightnessSource.Fixed,
     /** PAL-24: Lab override of the signal state (Live = the phone's real state). */
     val radarSignalForce: SignalForce = SignalForce.Live,
     /** Wave 30 (radarDim): Radar's own background, Dimmed wallpaper (default) or True black. */

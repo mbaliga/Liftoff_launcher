@@ -2651,6 +2651,22 @@ window.LIFTOFF_SCHEMA = {
       "scene": "radar"
     },
     {
+      "key": "radarBrightnessSource",
+      "label": "Brightness follows",
+      "tab": "radar",
+      "group": "Appearance",
+      "row": "Radar/Radar background",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "Fixed", "label": "Fixed"},
+        {"id": "Battery", "label": "Battery"},
+        {"id": "Signal", "label": "Signal"}
+      ],
+      "default": "Fixed",
+      "scene": "radar"
+    },
+    {
       "key": "searchMotion",
       "label": "Slow drift",
       "tab": "radar",
@@ -3060,7 +3076,7 @@ window.LIFTOFF_SCHEMA = {
   "profileGroups": [
     {"id": "look", "label": "Look", "keys": ["themeMode", "accent", "uiFont", "iconShape", "iconTint", "iconPlate", "calmStyle", "calmRegular", "wpGlanceKind", "wpGlanceSolid", "wpGlanceFrom", "wpGlanceTo", "wpGlanceAngle"]},
     {"id": "home", "label": "Home behaviour", "keys": ["homePages", "glanceHotspots", "hotCornersOn", "hotCornerDwell", "cornerStyle", "clockStyle", "clockFormat", "glanceClockDate", "glanceClockSize", "alwaysKeyboard", "kbOpenP", "kbOpenL", "gestures.PinchIn", "gestures.PinchOut", "gestures.SwipeUp", "gestures.SwipeDown", "gestures.SwipeLeft", "gestures.SwipeRight", "gestures.DoubleTap", "gestures.LongPress", "gestures.Shake", "gestures.DoubleFlick", "gestures.DoubleFlip", "gestures.FaceDown", "dock.enabled", "dock.edge", "dock.mode"]},
-    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "radarMicOnHeadset", "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
+    {"id": "radar", "label": "Radar", "keys": ["searchLayout", "searchLayoutPinned", "searchMotion", "radarBackground", "radarIntensity", "radarBrightnessSource", "radarMicOnHeadset", "searchWeb", "webEngine", "webSuggestions", "semanticSearch", "searchContacts", "searchFiles", "searchActions", "searchDeep"]},
     {"id": "side", "label": "Side panel and Comms", "keys": ["leftPage", "launchpadRail", "lpTheme", "rightSide", "recentsLimit", "recentsUsage"]},
     {"id": "sound", "label": "Sound and vibration", "keys": ["uiSounds", "uiSoundVolume", "hapticStrength"]}
   ],

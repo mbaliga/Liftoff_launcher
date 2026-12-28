@@ -37,6 +37,7 @@
     "pRows": 6,
     "style": "Grid",
     "motionBg": false,
+    "radarBrightnessSource": "Fixed",
     "iconScale": 0.82,
     "homePages": "Paginated",
     "wpPagesPicFit": "fill",
