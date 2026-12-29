@@ -77,6 +77,12 @@ internal class StreamAnim(val drawable: Drawable, val width: Int, val height: In
 /** The decoding seam of the picture wallpaper: the app uses [AndroidPictureLoader], tests pass fakes. All calls are off the main thread. */
 internal interface PictureLoader {
     suspend fun still(file: File, video: Boolean, screenW: Int, screenH: Int): ImageBitmap?
+    /**
+     * A still already decoded this process, if any, without decoding: lets a freshly mounted [StillPicture] (the home's wallpaper gets a second,
+     * independent instance whenever Comms or Recents is dragged open, see HomeScreen's "card face") seed its first frame already showing the
+     * picture instead of a blank one while [still] redecodes it from disk.
+     */
+    fun peekStill(file: File, video: Boolean, screenW: Int, screenH: Int): ImageBitmap? = null
     suspend fun info(file: File): AnimationInfo?
     suspend fun frames(file: File, info: AnimationInfo, screenW: Int, screenH: Int): FrameSet?
     suspend fun stream(file: File): StreamAnim?
@@ -88,7 +94,20 @@ internal val LocalBatterySaverOverride = staticCompositionLocalOf<Boolean?> { nu
 
 @Suppress("DEPRECATION")
 internal object AndroidPictureLoader : PictureLoader {
+    /** The last few stills decoded this process, so a second [StillPicture] instance for the same file (the home card's W55 face) can start
+     *  already painted. Small and bounded: this is a convenience for an already-open wallpaper, not a general image cache. */
+    private data class StillKey(val path: String, val mtime: Long, val video: Boolean, val w: Int, val h: Int)
+    private val stillCache = object : LinkedHashMap<StillKey, ImageBitmap>(8, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<StillKey, ImageBitmap>) = size > 4
+    }
+    private fun stillKey(file: File, video: Boolean, screenW: Int, screenH: Int) = StillKey(file.path, file.lastModified(), video, screenW, screenH)
+
+    override fun peekStill(file: File, video: Boolean, screenW: Int, screenH: Int): ImageBitmap? =
+        synchronized(stillCache) { stillCache[stillKey(file, video, screenW, screenH)] }
+
     override suspend fun still(file: File, video: Boolean, screenW: Int, screenH: Int): ImageBitmap? = withContext(Dispatchers.IO) {
+        val key = stillKey(file, video, screenW, screenH)
+        synchronized(stillCache) { stillCache[key] }?.let { return@withContext it }
         runCatching {
             if (video) {
                 val r = MediaMetadataRetriever()
@@ -102,7 +121,7 @@ internal object AndroidPictureLoader : PictureLoader {
                 val (tw, th) = PictureLimits.stillSize(i.size.width, i.size.height, screenW, screenH)
                 d.setTargetSize(tw, th); d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             }.asImageBitmap()
-        }.getOrNull()
+        }.getOrNull()?.also { synchronized(stillCache) { stillCache[key] = it } }
     }
 
     override suspend fun info(file: File): AnimationInfo? = withContext(Dispatchers.IO) { runCatching { FileInputStream(file).buffered().use { AnimationSniffer.gif(it) } }.getOrNull() }
@@ -212,7 +231,9 @@ private fun screenPx(): IntSize { val m = LocalContext.current.resources.display
 internal fun StillPicture(file: File, w: Wallpaper) {
     val loader = LocalPictureLoader.current
     val screen = screenPx()
-    val img by produceState<ImageBitmap?>(null, file, w.picture.video) { value = loader.still(file, w.picture.video, screen.width, screen.height) }
+    val img by produceState(loader.peekStill(file, w.picture.video, screen.width, screen.height), file, w.picture.video) {
+        value = loader.still(file, w.picture.video, screen.width, screen.height)
+    }
     val fit = w.picture.fit
     Canvas(Modifier.fillMaxSize()) {
         drawRect(Color.Black)

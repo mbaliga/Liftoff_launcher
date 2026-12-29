@@ -37,6 +37,7 @@ import com.bos.sphere.core.data.BackgroundChoice
 import com.bos.sphere.core.data.BackgroundRefusal
 import com.bos.sphere.core.data.BgItem
 import com.bos.sphere.core.data.LauncherPrefs
+import com.bos.sphere.core.data.RadarBrightnessSource
 import com.bos.sphere.core.data.RadarIntensity
 import com.bos.sphere.core.data.SignalForce
 import com.bos.sphere.core.data.GradientSpec
@@ -80,7 +81,10 @@ fun BackgroundPane(prefs: LauncherPrefs, surface: WallpaperSurface = WallpaperSu
             WallpaperKind.Gradient -> GradientEditor(wp.gradient) { g -> edit { it.copy(gradient = g) } }
             WallpaperKind.System -> SystemEditor(wp) { n -> edit { n } }
             WallpaperKind.Picture -> PictureEditor(surface, wp, { n -> edit { n } }) { name -> Thread { PictureFiles.delete(ctx, name) }.start() }
-            WallpaperKind.Live -> LiveWallpaperEditor(wp.live, prefs.radarIntensity, { c -> edit { it.copy(live = c) } }, { v -> update { it.copy(radarIntensity = v) } })
+            WallpaperKind.Live -> LiveWallpaperEditor(
+                wp.live, prefs.radarIntensity, prefs.radarBrightnessSource,
+                { c -> edit { it.copy(live = c) } }, { v -> update { it.copy(radarIntensity = v) } }, { v -> update { it.copy(radarBrightnessSource = v) } },
+            )
         }
     }
 }
@@ -104,7 +108,14 @@ internal val GRADIENT_ANGLES: List<Int> = listOf(0, 45, 90, 135, 180, 225, 270, 
 
 /** The live wallpaper choices: the signal controls and the two slots (the pickers that must always be reachable). */
 @Composable
-private fun LiveWallpaperEditor(choice: BackgroundChoice, intensity: RadarIntensity, onChoice: (BackgroundChoice) -> Unit, onIntensity: (RadarIntensity) -> Unit) {
+private fun LiveWallpaperEditor(
+    choice: BackgroundChoice,
+    intensity: RadarIntensity,
+    brightnessSource: RadarBrightnessSource,
+    onChoice: (BackgroundChoice) -> Unit,
+    onIntensity: (RadarIntensity) -> Unit,
+    onBrightnessSource: (RadarBrightnessSource) -> Unit,
+) {
     var previewForce by remember { mutableStateOf(SignalForce.Good) }
     Text(L10n.tr("Preview signal"), color = HyleColors.Ink, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
     ChipRow(SignalForce.entries.toList(), previewForce, { L10n.tr(it.label) }) { previewForce = it }
@@ -114,6 +125,12 @@ private fun LiveWallpaperEditor(choice: BackgroundChoice, intensity: RadarIntens
     Text(L10n.tr("At most one living wallpaper, plus an effect. Two effects work too, and so does one item alone."), color = HyleColors.InkDim, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
     Text(L10n.tr("Intensity"), color = HyleColors.Ink, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
     OneUiVisualChoice(RadarIntensity.entries.toList(), intensity, onIntensity, { L10n.tr(it.label) }, { SettingsArtLook.radarIntensity.art(it) }, tag = "cfg.radarIntensity")
+    Text(L10n.tr("Brightness follows"), color = HyleColors.Ink, fontSize = 12.sp, modifier = Modifier.padding(top = 14.dp, bottom = 2.dp))
+    Text(
+        L10n.tr("Fixed leaves it to Intensity above. Battery or Signal dims the wallpaper live as it drops, down to a faint minimum \u2014 it never goes fully dark."),
+        color = HyleColors.InkDim, fontSize = 11.sp,
+    )
+    ChipRow(RadarBrightnessSource.entries.toList(), brightnessSource, { L10n.tr(it.label) }, onBrightnessSource)
 }
 
 /** The strip at the top of the pane: the wallpaper as it will be drawn (live ones animate unless reduced motion is on, then one still frame). */

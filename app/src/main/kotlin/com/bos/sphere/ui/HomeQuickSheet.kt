@@ -86,7 +86,6 @@ fun HomeQuickSheet(
 
 private val SheetBlack = Color.Black
 private val InkWhite = Color.White
-private val HairlineWhite = Color(0x33FFFFFF)
 
 /** The sheet's content (separate from the window so screenshots can draw it directly). */
 @Composable
@@ -169,12 +168,13 @@ internal fun HomeQuickSheetBody(
             }
         }
 
-        // Two plain rows with glyphs, a hairline between (like Share Wifi / Done in Connectivity).
-        Spacer(Modifier.height(22.dp))
-        Hairline()
-        TextRow(Glyphs.Image, HomeSheetAction.Wallpaper.label, "quick.wallpaper", onWallpaper)
-        Hairline()
-        TextRow(Glyphs.Gear, HomeSheetAction.GroundControl.label, "quick.groundcontrol", onGroundControl)
+        // Wave 94 (homeSheetPolish): Wallpaper and Ground Control were the one leftover flat row style in an otherwise all-card sheet
+        // (wave 51 made every other choice a drawn tile); they are now tiles like Add apps / Add widgets / Edit home above.
+        Spacer(Modifier.height(18.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            EntryTile(Glyphs.Image, HomeSheetAction.Wallpaper.label, "quick.wallpaper", Modifier.weight(1f), onWallpaper)
+            EntryTile(Glyphs.Gear, HomeSheetAction.GroundControl.label, "quick.groundcontrol", Modifier.weight(1f), onGroundControl)
+        }
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -186,9 +186,6 @@ private val GONE = setOf(SheetToggle.Time, SheetToggle.Weather, SheetToggle.Batt
 private fun Heading(text: String) {
     Text(text.uppercase(), color = HyleColors.InkDim, fontSize = 12.sp, letterSpacing = 1.6.sp, modifier = Modifier.padding(top = 22.dp, bottom = 10.dp).semantics { heading() })
 }
-
-@Composable
-private fun Hairline() { Box(Modifier.fillMaxWidth().height(1.dp).background(HairlineWhite)) }
 
 @Composable
 private fun TextRow(glyph: ImageVector, label: String, tag: String, onClick: () -> Unit, danger: Boolean = false) {

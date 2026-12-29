@@ -119,9 +119,9 @@ object RadarLayoutPolicy {
         if (!pinned && (mode == InputMode.Keyboard || mode == InputMode.Pointer)) SearchLayout.Flat else preferred
 
     /**
-     * Wave 20 (owner): the Orbit stays on screen while typing, best match on the innermost ring (PAL-18). Flat is the list
-     * always; the Filmstrip still gives way to the typed list.
+     * Wave 20 (owner): the Orbit stays on screen while typing, best match on the innermost ring (PAL-18). Wave 89: the
+     * Filmstrip now stays up while typing too (it was collapsing to the same list as Flat, making it indistinguishable
+     * from Flat the moment a query is typed). Flat is the only layout that always shows the plain list.
      */
-    fun showsFlatList(layout: SearchLayout, typing: Boolean): Boolean =
-        layout == SearchLayout.Flat || (typing && layout != SearchLayout.Orbit)
+    fun showsFlatList(layout: SearchLayout, typing: Boolean): Boolean = layout == SearchLayout.Flat
 }

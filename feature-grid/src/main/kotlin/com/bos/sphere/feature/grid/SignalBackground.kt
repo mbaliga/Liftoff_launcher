@@ -45,11 +45,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.bos.sphere.core.data.BackgroundChoice
 import com.bos.sphere.core.data.BgItem
 import com.bos.sphere.core.data.LauncherPrefs
+import com.bos.sphere.core.data.RadarBrightnessSource
 import com.bos.sphere.core.data.RadarIntensity
 import com.bos.sphere.core.data.SignalForce
 import com.bos.sphere.core.design.L10n
 import com.bos.sphere.core.design.rememberMotionPrefs
+import com.bos.sphere.core.signals.AndroidBatterySource
 import com.bos.sphere.core.signals.AndroidSignalSource
+import com.bos.sphere.core.signals.BatteryState
+import com.bos.sphere.core.signals.RadarBrightnessLogic
 import com.bos.sphere.core.signals.SignalKind
 import com.bos.sphere.core.signals.SignalLogic
 import com.bos.sphere.core.signals.SignalSource
@@ -216,24 +220,27 @@ internal class BackgroundPainter(w: Float, h: Float, density: Float, private val
     private val lit = ordered.any { it.living || it == BgItem.BottomGlow }
     private val grain = GrainPainter(w, h)
     private val comic = ComicPainter(w, h, density, cfg.dark)
-    private val params = SignalDrawParams().also { it.dark = cfg.dark; it.intensity = cfg.strength }
+    private val params = SignalDrawParams().also { it.dark = cfg.dark }
     private val comicFade = Fade()
     private val ease = LevelEase()
 
-    fun draw(s: DrawScope, signal: SignalState?, tMs: Long, still: Boolean) {
+    /** [liveStrength] 0..1: wave 93's battery/signal brightness, multiplied onto [BackgroundConfig.strength]; 1 (its default) leaves Intensity as the only say. */
+    fun draw(s: DrawScope, signal: SignalState?, tMs: Long, still: Boolean, liveStrength: Float = 1f) {
         val canvas = s.drawContext.canvas.nativeCanvas
         if (cfg.baseFill) s.drawRect(if (cfg.dark) Color.Black else Color(0xFFF3F3F6))
         val state = signal ?: PENDING
+        val strength = cfg.strength * liveStrength.coerceIn(0f, 1f)
         val wantComic = false // W35: the comic lines are the Alert effect now (IndicatorLayer, user-selected); the wallpaper no longer draws them itself
         val shown = comicFade.step(if (wantComic) 1f else 0f, tMs, 400, still)
         params.timeMs = tMs; params.still = still; params.comicShown = shown
         params.level = ease.step(signal?.level, tMs, still)
+        params.intensity = strength
         var grained = false
         for (i in painters.indices) {
             painters[i].draw(s, state, params)
-            if (!grained && lit && (i == painters.lastIndex || !ordered[i + 1].living && ordered[i + 1] != BgItem.BottomGlow)) { grain.draw(canvas, if (cfg.dark) 0.9f * cfg.strength else 0.3f); grained = true }
+            if (!grained && lit && (i == painters.lastIndex || !ordered[i + 1].living && ordered[i + 1] != BgItem.BottomGlow)) { grain.draw(canvas, if (cfg.dark) 0.9f * strength else 0.3f); grained = true }
         }
-        if (shown > 0.01f) comic.draw(canvas, tMs, still, shown, cfg.strength)
+        if (shown > 0.01f) comic.draw(canvas, tMs, still, shown, strength)
     }
 
     private companion object { val PENDING = SignalState.forced(3) }
@@ -250,16 +257,46 @@ internal fun SignalBackgroundCanvas(
     clock: RadarClock,
     still: Boolean,
     modifier: Modifier = Modifier,
+    /** Read inside the draw lambda, like [signal], so a live battery/signal reading never recomposes the host. Defaults to always-full. */
+    brightness: () -> Float = { 1f },
 ) {
     Box(
         modifier.fillMaxSize().clearAndSetSemantics { }.drawWithCache {
             val painter = BackgroundPainter(size.width, size.height, density, config)
             onDrawBehind {
                 val t = if (still) ScopeMath.STILL_TIME_MS else clock.now()
-                painter.draw(this, signal.value, t, still)
+                painter.draw(this, signal.value, t, still, brightness())
             }
         },
     )
+}
+
+/**
+ * Wave 93: the live fraction [RadarBrightnessSource.Battery] or [.Signal] drives a living wallpaper's brightness by, floored (see
+ * [RadarBrightnessLogic]) so it never goes fully black. [RadarBrightnessSource.Fixed] is always 1 and collects nothing.
+ */
+@Composable
+internal fun rememberRadarBrightness(source: RadarBrightnessSource, wanted: Boolean): State<Float> {
+    if (source == RadarBrightnessSource.Fixed) return remember { mutableStateOf(1f) }
+    val context = LocalContext.current
+    val owner = LocalLifecycleOwner.current
+    val injectedBattery = LocalBatterySource.current
+    val injectedSignal = LocalSignalSource.current
+    val battery = remember { mutableStateOf<BatteryState?>(null) }
+    val signal = remember { mutableStateOf<SignalState?>(null) }
+    val needBattery = wanted && source == RadarBrightnessSource.Battery
+    val needSignal = wanted && source == RadarBrightnessSource.Signal
+    LaunchedEffect(needBattery, injectedBattery, owner) {
+        if (!needBattery) return@LaunchedEffect
+        val src = injectedBattery ?: AndroidBatterySource(context)
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { src.states().collect { battery.value = it } }
+    }
+    LaunchedEffect(needSignal, injectedSignal, owner) {
+        if (!needSignal) return@LaunchedEffect
+        val src = injectedSignal ?: AndroidSignalSource(context)
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { src.states().collect { signal.value = it } }
+    }
+    return remember(source) { derivedStateOf { RadarBrightnessLogic.fraction(source, battery.value, signal.value) } }
 }
 
 /** The words of the TalkBack description, translated ("Signal: good, Wi-Fi"). */
@@ -321,7 +358,8 @@ fun SignalBackground(prefs: LauncherPrefs, modifier: Modifier = Modifier, dark: 
     val cfg = remember(choice, prefs.radarIntensity, dark, baseFill) { BackgroundConfig(choice, prefs.radarIntensity, dark, baseFill) }
     val shows = cfg.choice.items.isNotEmpty()
     val signal = rememberRadarSignal(prefs.radarSignalForce, shows)
-    SignalBackgroundCanvas(cfg, signal, clock, reduced, modifier)
+    val brightness = rememberRadarBrightness(prefs.radarBrightnessSource, shows)
+    SignalBackgroundCanvas(cfg, signal, clock, reduced, modifier) { brightness.value }
     val s = signal.value
     if (announce && shows && s != null) {
         Box(Modifier.size(1.dp).semantics { liveRegion = LiveRegionMode.Polite; contentDescription = signalDescription(s) })

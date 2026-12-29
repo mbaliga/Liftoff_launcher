@@ -64,13 +64,12 @@ class OrbitTypingW20UiTest {
         .sortedBy { it.config[SemanticsProperties.TraversalIndex] }
         .map { (it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull().orEmpty()) to (it.config.getOrNull(SemanticsProperties.StateDescription).orEmpty()) }
 
-    @Test @Config(sdk = [35]) fun PAL_18_flatListRuleOnlyOrbitStaysWhileTyping() {
+    @Test @Config(sdk = [35]) fun PAL_18_flatListRuleOnlyFlatStaysFlatWhileTyping() {
         for (typing in listOf(false, true)) {
             assertEquals(true, RadarLayoutPolicy.showsFlatList(SearchLayout.Flat, typing))
             assertEquals(false, RadarLayoutPolicy.showsFlatList(SearchLayout.Orbit, typing))
+            assertEquals(false, RadarLayoutPolicy.showsFlatList(SearchLayout.Filmstrip, typing))
         }
-        assertEquals(false, RadarLayoutPolicy.showsFlatList(SearchLayout.Filmstrip, false))
-        assertEquals(true, RadarLayoutPolicy.showsFlatList(SearchLayout.Filmstrip, true))
     }
 
     @Test @Config(sdk = [35], qualifiers = "w411dp-h891dp-port-xhdpi")

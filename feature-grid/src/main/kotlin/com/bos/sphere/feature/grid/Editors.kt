@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,10 +26,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bos.sphere.core.data.ActionApps
@@ -49,6 +57,29 @@ import com.bos.sphere.feature.search.AppSearch
 
 private enum class SlotKind(val label: String) {
     Action("Action"), App("App"), Shortcut("Shortcut"), Palette("Palette"), Complication("Complication"), Cluster("Cluster"), Widget("Widget"), None("Nothing")
+}
+
+/** The corner editor's kind picker, as text tabs (the selected one bold with an accent underline) rather than pills: there are up to eight of
+ *  them, more than a chip row reads well as, and this is the same look the rest of the app uses for a row of exclusive choices (see [PageEditorTabRow]). */
+@Composable
+private fun <T> SlotKindTabs(options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+        options.forEach { o ->
+            val on = o == selected
+            Column(
+                Modifier.defaultMinSize(minHeight = 44.dp).clickable(role = Role.Tab, onClickLabel = label(o)) { onSelect(o) }
+                    .padding(horizontal = 10.dp)
+                    .semantics { role = Role.Tab; this.selected = on; contentDescription = label(o) },
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    label(o), fontSize = 13.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
+                    color = if (on) HyleColors.InkBright else HyleColors.InkDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                Box(Modifier.padding(top = 4.dp).height(2.dp).fillMaxWidth().background(if (on) HyleColors.Violet else Color.Transparent))
+            }
+        }
+    }
 }
 
 private fun kindOf(slot: CornerSlot): SlotKind = when (slot) {
@@ -110,9 +141,7 @@ fun CornerEditorDialog(
             color = HyleColors.InkDim,
             fontSize = 11.5.sp,
         )
-        Row(Modifier.padding(vertical = 8.dp)) {
-            ChipRow(SlotKind.entries, kind, { L10n.tr(it.label) }) { kind = it }
-        }
+        SlotKindTabs(SlotKind.entries, kind, { L10n.tr(it.label) }) { kind = it }
         when (kind) {
             SlotKind.Action -> ActionList(apps, selected = ((current as? CornerSlot.Single)?.item as? CornerItem.Action)?.id) {
                 onSave(CornerSlot.Single(it))

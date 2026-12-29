@@ -38,6 +38,10 @@ fun GlanceHomeForTest(
     var awake by remember { mutableIntStateOf(0) }
     Box(modifier.fillMaxSize()) {
         GlanceSurface(prefs, hasLaunchpad, Modifier.fillMaxSize(), onOpenLaunchpad, indicator = indicator, onAwake = { awake++ }, dark = dark, onClockTap = onClockTap)
-        FixedHomeChrome(media, prefs.showMusic, prefs.glanceControlsSeconds, onPrevious, onPlayPause, onNext, dark = dark, corners = { MinimalHotspotLayer(hotspots, appsByKey, showHints = false, onRun = onRun, showIcons = true, iconTint = GlanceInk.secondary(dark)) })
+        FixedHomeChrome(
+            media, prefs.showMusic, prefs.glanceControlsSeconds, onPrevious, onPlayPause, onNext, dark = dark,
+            corners = { MinimalHotspotLayer(hotspots, appsByKey, showHints = false, onRun = onRun, showIcons = true, iconTint = GlanceInk.secondary(dark)) },
+            edgePeekStyle = prefs.edgePeekStyle,
+        )
     }
 }

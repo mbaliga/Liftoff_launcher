@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollTo
@@ -153,12 +155,14 @@ class GlanceClockEditW50Test {
 
     @Test fun HOM_23_optionsApplyLiveWhileEditing() {
         show(); longPressClock()
-        rule.onNodeWithContentDescription("Small").performScrollTo().performClick(); assertEquals(ClockSize.Small, cur.value.glanceClockSize)
+        rule.onNode(hasContentDescription("Clock size,", substring = true)).performScrollTo()
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        assertEquals(ClockSize.Small, cur.value.glanceClockSize)
         rule.onNodeWithTag(GlanceClockEditTags.DATE).performScrollTo().performClick(); assertTrue(cur.value.glanceClockDate)
         rule.onNodeWithContentDescription("Accent").performScrollTo().performClick(); assertTrue(cur.value.glanceClockAccent)
         rule.onNodeWithContentDescription("24-hour").performScrollTo().performClick(); assertEquals(ClockFormat.Hour24, cur.value.clockFormat)
         rule.onNodeWithTag(GlanceClockEditTags.STYLE).performScrollTo().performClick(); rule.waitForIdle()
-        rule.onNodeWithTag(OneUiDialogTags.option(2)).performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("${GlanceClockEditTags.STYLE_PAGE}.AnalogClassic").performClick(); rule.waitForIdle()
         assertEquals(ClockStyle.AnalogClassic, cur.value.clockStyle)
         assertEquals("the clock shows the new style at once", 1, rule.onAllNodesWithTag("glance.clock.analogClassic", useUnmergedTree = true).fetchSemanticsNodes().size)
         assertEquals("the format row is for the digital styles only", 0, rule.onAllNodesWithTag("oneui.segment.2", useUnmergedTree = true).fetchSemanticsNodes().filter { false }.size)
@@ -169,7 +173,9 @@ class GlanceClockEditW50Test {
         val start = LauncherPrefs(clockStyle = ClockStyle.BigDigital).withClockPos(false, ClockPlacement.Pos(0.4f, 0.3f))
         show(start); longPressClock(); val c = clockBounds().center
         drag(Offset(c.x, c.y), 120f, 200f)
-        rule.onNodeWithContentDescription("Small").performScrollTo().performClick(); rule.onNodeWithTag(GlanceClockEditTags.DATE).performScrollTo().performClick()
+        rule.onNode(hasContentDescription("Clock size,", substring = true)).performScrollTo()
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        rule.onNodeWithTag(GlanceClockEditTags.DATE).performScrollTo().performClick()
         assertNotEquals(start, cur.value)
         rule.onNodeWithTag(GlanceClockEditTags.CANCEL).performClick(); rule.waitForIdle()
         assertEquals(start, cur.value); assertEquals(0, panel()); assertFalse(editing.value)
@@ -184,7 +190,9 @@ class GlanceClockEditW50Test {
 
     @Test fun HOM_23_doneKeepsTheChanges() {
         show(); longPressClock(); val c = clockBounds().center
-        drag(Offset(c.x, c.y), 0f, 300f); rule.onNodeWithContentDescription("Small").performScrollTo().performClick()
+        drag(Offset(c.x, c.y), 0f, 300f)
+        rule.onNode(hasContentDescription("Clock size,", substring = true)).performScrollTo()
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
         val edited = cur.value
         rule.onNodeWithTag(GlanceClockEditTags.DONE).performClick(); rule.waitForIdle()
         assertEquals(edited, cur.value); assertEquals(0, panel()); assertTrue(portraitPos().y > ClockPlacement.DEFAULT_Y)

@@ -43,6 +43,7 @@ object SettingsArtHome {
     val scrollAxis = ArtSet(ScrollAxis.entries) { scrollAxisArt(it) }
     val density = ArtSet(DensityPreset.entries) { densityArt(it) }
     val musicWidth = ArtSet(com.bos.sphere.core.data.MusicLineWidth.entries) { musicWidthArt(it) }
+    val edgePeekStyle = ArtSet(com.bos.sphere.core.data.EdgePeekStyle.entries) { edgePeekStyleArt(it) }
     val cornerStyle = ArtSet(CornerStyle.entries) { cornerStyleArt(it) }
     val cornerIcon = ArtSet(CornerIconMode.entries) { cornerIconArt(it) }
     val leftPage = ArtSet(LeftPage.entries) { leftPageArt(it) }
@@ -125,6 +126,29 @@ object SettingsArtHome {
             drawLine(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(ink.strong, Color.Transparent), x1 - f, x1), Offset(x1 - f, y), Offset(x1, y), dp(1.4f))
         }
         drawCircle(ink.soft, r, Offset(o.x + inset, y)); drawCircle(ink.soft, r, Offset(o.x + sz.width - inset, y))
+    }
+
+    /**
+     * Wave 88 (edgePeekStyle): Notch tapers to the screen edge (a bulge, rounded all round); Peek sits flush with the edge (flat top, rounded
+     * only at the bottom) - the same panel, the same footprint, only the shape differs.
+     */
+    fun edgePeekStyleArt(s: com.bos.sphere.core.data.EdgePeekStyle): VisualArt = { ink ->
+        val (o, sz) = phoneFrame(ink)
+        val w = sz.width * 0.46f; val h = sz.height * 0.14f
+        val x = o.x + (sz.width - w) / 2f; val y = o.y
+        val path = Path()
+        if (s == com.bos.sphere.core.data.EdgePeekStyle.Peek) {
+            path.addRoundRect(
+                androidx.compose.ui.geometry.RoundRect(
+                    androidx.compose.ui.geometry.Rect(x, y, x + w, y + h),
+                    topLeft = CornerRadius.Zero, topRight = CornerRadius.Zero,
+                    bottomLeft = CornerRadius(dp(8f)), bottomRight = CornerRadius(dp(8f)),
+                ),
+            )
+        } else {
+            path.addRoundRect(androidx.compose.ui.geometry.RoundRect(androidx.compose.ui.geometry.Rect(x, y, x + w, y + h), CornerRadius(dp(8f))))
+        }
+        drawPath(path, ink.strong)
     }
 
     // ---- Right side: the panel, the dock rail, nothing --------------------------------------------------------------------------------------------

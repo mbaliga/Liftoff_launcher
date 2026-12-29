@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.bos.sphere.feature.sphere"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 31

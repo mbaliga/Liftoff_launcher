@@ -1313,6 +1313,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
                     topLeftHotspot = com.bos.sphere.core.data.Corner.TopLeft in glanceDrawn, topRightHotspot = com.bos.sphere.core.data.Corner.TopRight in glanceDrawn,
                     musicWidth = prefs.musicLineWidth, // wave 59: Fit around corners or Full width
                     regular = if (regularShown) signalReading to batteryReading else null, low = prefs.indicatorLow, // wave 55: the regular battery and signal indicators
+                    edgePeekStyle = prefs.edgePeekStyle, // wave 88: Notch (default) or Peek
                 )
                 if (glanceClockEditing) com.bos.sphere.feature.grid.GlanceClockEditShield() // wave 50: dimmed like the home editor does, and inert
             }
@@ -1387,7 +1388,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
         // Wave 22 (tour): also not while the Recents panel is open: the pushed-aside home card's sliver sits on the left edge, and the handle drawn over it opened Launchpad instead of returning home.
         if (!leftOpen && !rightOpen && !homeEdit.active && HomeChromeRules.shows(landing, ChromeElement.LeftHandle, chromeSettings)) { // W45: the left notification tray (and the handles) are hidden while editing
             if (HomeChromeRules.shows(landing, ChromeElement.Rail, chromeSettings)) {
-                com.bos.sphere.ui.LaunchpadRail(onOpen = { leftOpen = true }, modifier = Modifier.align(leftEdge))
+                com.bos.sphere.ui.LaunchpadRail(onOpen = { leftOpen = true }, modifier = Modifier.align(leftEdge), peekStyle = prefs.edgePeekStyle)
             }
             if (HomeChromeRules.shows(landing, ChromeElement.WaitingIndicator, chromeSettings)) {
                 if (quietLeft) com.bos.sphere.ui.LaunchpadWaitingIndicator(onOpen = { leftOpen = true }, quiet = true, modifier = Modifier.align(leftEdge).offset(y = (-(HomeChromeRules.HANDLE_HEIGHT_DP / 2f + 20f)).dp))

@@ -1111,6 +1111,9 @@ fun LaunchpadRail(
     source: kotlinx.coroutines.flow.Flow<List<HubNotification>> = NotificationProvider.notifications,
     /** Overrides the notification-access check; null reads the real grant. */
     accessOverride: Boolean? = null,
+    /** Wave 88 (edgePeekStyle): Notch (default) keeps the organic bulge below; Peek draws a flat panel flush with
+     *  the left edge instead, as if the screen had shrunk away to reveal it. */
+    peekStyle: com.bos.sphere.core.data.EdgePeekStyle = com.bos.sphere.core.data.EdgePeekStyle.Notch,
 ) {
     rememberLaunchpadInit()
     val grant = rememberNotificationAccess()
@@ -1143,7 +1146,14 @@ fun LaunchpadRail(
             // in, still inside the ~50dp taper - sat on bare background with no backdrop at all. The shape itself
             // (flare/corner) is unchanged; the vertical padding below grows so the first/last icon clears the taper
             // before it starts, landing on backdrop wide enough to cover it (see docs/decisions/launchpadRailEdgeBulge4.md).
-            .background(Color(0xE60B0D14), EdgeBulgeShape(flare = 32f, corner = 18f))
+            // W88 (owner, Notch vs Peek reference image): Peek swaps the organic bulge for a flat panel flush with
+            // the edge (no taper at all, so there is no near-zero-width zone to spill out of in the first place) -
+            // same fill, same footprint, only the shape differs (see docs/decisions/edgePeekStyle.md).
+            .background(
+                Color(0xE60B0D14),
+                if (peekStyle == com.bos.sphere.core.data.EdgePeekStyle.Peek) RoundedCornerShape(topStart = 0.dp, bottomStart = 0.dp, topEnd = 18.dp, bottomEnd = 18.dp)
+                else EdgeBulgeShape(flare = 32f, corner = 18f),
+            )
             .semantics(mergeDescendants = true) { contentDescription = L10n.tr("%d unread. Comms", total) }
             .clickable(onClick = onOpen, onClickLabel = L10n.tr("Open"))
             .pointerInput(Unit) {

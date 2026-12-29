@@ -34,6 +34,23 @@ object GlanceNotch {
     /** The straight-sided body is this wide: the top is wider by a flare on each side. */
     fun bottomWidth(topWidth: Float, flare: Float = FLARE_DP): Float = topWidth - 2f * flare
     fun heightDp(cutoutTopDp: Float): Float = cutoutTopDp.coerceAtLeast(0f) + BODY_HEIGHT_DP
+
+    // Wave 93 (edgePeekStyle = Peek, owner reference image "Reveal_status_bar"): Peek's own card is wider and taller than Notch's -
+    // it holds the album art, title/artist, a progress line and the three transport targets in one open, airy row, not just the targets.
+    const val PEEK_WIDTH_SHARE = 0.76f
+    const val PEEK_MIN_WIDTH_DP = 260f
+    const val PEEK_MAX_WIDTH_DP = 360f
+    const val PEEK_BODY_HEIGHT_DP = 72f
+    const val PEEK_ART_DP = 40f
+    const val PEEK_ART_CORNER_DP = 9f
+    const val PEEK_BUTTON_DP = 38f
+    const val PEEK_ICON_DP = 18f
+    const val PEEK_PROGRESS_HEIGHT_DP = 3f
+    /** Room kept free on each side of the card for the corner hotspots, same spirit as [TITLE_SIDE_DP]. */
+    const val PEEK_SIDE_DP = 20f
+
+    fun peekWidthDp(areaWidthDp: Float): Float = (areaWidthDp * PEEK_WIDTH_SHARE).coerceIn(PEEK_MIN_WIDTH_DP, PEEK_MAX_WIDTH_DP).coerceAtMost(areaWidthDp)
+    fun peekHeightDp(cutoutTopDp: Float): Float = cutoutTopDp.coerceAtLeast(0f) + PEEK_BODY_HEIGHT_DP
 }
 
 // W25/W60: the shape itself (com.bos.sphere.core.design.NotchShape) now lives in core-design, shared with the Launchpad waiting
