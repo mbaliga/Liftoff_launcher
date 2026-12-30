@@ -50,6 +50,7 @@ class DeviceKitAuditTest {
             "android.permission.QUERY_ALL_PACKAGES", "android.permission.REQUEST_DELETE_PACKAGES", "android.permission.RECORD_AUDIO", "android.permission.PACKAGE_USAGE_STATS", "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
             // Wave 58 (defects58): the Health Connect reads, ACTIVITY_RECOGNITION and READ_MEDIA_* had no live consumer and were removed (PermissionConsumersW58AuditTest).
             "com.bos.sphere.permission.READ_SEARCH",
+            "xyz.mdhv.ebbflow.permission.READ_RHYTHM_NOW", // ebbflowNow: normal, no prompt; only lists Liftoff in Ebbflow
             "android.permission.READ_CONTACTS",
             "android.permission.ACCESS_NETWORK_STATE", "android.permission.ACCESS_WIFI_STATE", "android.permission.VIBRATE", "android.permission.ACCESS_NOTIFICATION_POLICY",
             "android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_SPECIAL_USE", "android.permission.POST_NOTIFICATIONS",
