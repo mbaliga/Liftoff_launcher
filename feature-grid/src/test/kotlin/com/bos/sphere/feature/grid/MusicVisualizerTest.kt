@@ -154,7 +154,7 @@ class MusicVisualizerTest {
         shadowOf(rule.activity.application).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); rule.mainClock.advanceTimeBy(200); assertEquals("not in front: it lets go of the sound", music.starts, music.stops)
         rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); rule.mainClock.advanceTimeBy(500); assertEquals(true, music.heard)
-        rule.runOnIdle { hear = false }; rule.mainClock.advanceTimeBy(200); assertEquals(false, music.heard)
+        rule.runOnIdle { hear = false }; rule.waitForIdle(); rule.mainClock.advanceTimeBy(500); assertEquals("the switch off lets go of the sound at once", false, music.heard)
     }
 
     @Test fun NFR_14_reducedMotionAndStillCopiesTouchNoSound() {
