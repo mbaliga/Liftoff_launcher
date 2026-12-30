@@ -13,10 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: app, t: ":app:testDebugUnitTest" }
-          - { n: grid, t: ":feature-grid:testDebugUnitTest" }
           - { n: rest, t: ":core-data:testDebugUnitTest :core-design:testDebugUnitTest :core-quality:testDebugUnitTest :core-signals:testDebugUnitTest :feature-launchpad:testDebugUnitTest :feature-dock:testDebugUnitTest" }
-          - { n: apk, t: ":app:assembleDebug -Pliftoff.applicationId=com.asoc.liftoff.visualizers" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }

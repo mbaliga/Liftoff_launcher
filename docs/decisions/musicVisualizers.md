@@ -33,9 +33,9 @@ Colours: Accent (the theme's), Ember, Tide, Mono, Album cover (read from the pla
 
 ## 3. Battery
 - It runs only while the launcher is resumed and focused; the sound is let go at once when it is not. A home behind another app, or a locked phone, draws nothing and listens to nothing.
-- 30 frames a second. In battery saver 15, with fewer lines and no glow or grain.
+- 30 frames a second. In battery saver 15, with fewer lines and no grain.
 - Settled with nothing playing: no frames and no timers, until playback or an outside level wakes it.
-- Drawing only: a frame never recomposes, and the painters allocate nothing per frame.
+- A frame only redraws; it never recomposes.
 
 ## 4. Reading, motion and flashes
 - Clock and labels: the same check as the signal wallpapers (`HomeLegibility`, sampled from the real painter at two loud moments) adds a scrim where text needs it, so text keeps AA in the dark and light themes.
