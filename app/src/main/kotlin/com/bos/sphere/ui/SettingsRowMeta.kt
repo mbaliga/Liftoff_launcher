@@ -77,6 +77,7 @@ internal object SettingsRowMeta {
         "Accent" to listOf("colour", "color", "highlight", "violet"),
         "Settings backdrop" to listOf("background", "dim", "black", "wallpaper"),
         "Backdrop dimming" to listOf("dark", "brightness", "dim"),
+        "Concentration from Ebbflow" to listOf("ebbflow", "eeg", "headset", "headphones", "focus", "brain"),
         "Calm style" to listOf("vignette", "ambient", "edge glow", "indicator", "battery", "signal"),
         "Glow: intensity" to listOf("brightness", "strength", "glow"),
         "Glow: speed" to listOf("pulse", "animation", "glow"),

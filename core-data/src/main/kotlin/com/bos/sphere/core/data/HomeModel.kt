@@ -82,8 +82,12 @@ enum class LeftPage(val label: String) { Off("Off"), Launchpad("Comms"), Widget(
 enum class RadarIntensity(val label: String) { Subtle("Subtle"), Normal("Normal") }
 
 /** Wave 93: what drives a living wallpaper's brightness. Fixed leaves it to Intensity alone; Battery and Signal follow
- *  the phone's own reading live, down to a dim floor instead of black (see RadarBrightnessLogic). */
-enum class RadarBrightnessSource(val label: String) { Fixed("Fixed"), Battery("Battery"), Signal("Signal") }
+ *  the phone's own reading live, down to a dim floor instead of black (see RadarBrightnessLogic). The two Concentration ones
+ *  follow Ebbflow's reading, slowly, one way or the other (ebbflowNow). */
+enum class RadarBrightnessSource(val label: String, val concentration: Boolean = false) {
+    Fixed("Fixed"), Battery("Battery"), Signal("Signal"),
+    ConcentrationDims("Dims as I concentrate", true), ConcentrationLights("Brightens as I concentrate", true),
+}
 
 /** PAL-24: the Lab override of the live signal (Live = read the phone). Level 0..4 for the forced ones. */
 enum class SignalForce(val label: String, val level: Int) {
@@ -172,10 +176,11 @@ enum class CornerIconMode(val label: String) { Glyph("Glyph"), AppIcon("App icon
 /** One page or many. */
 enum class PageMode(val label: String) { Multiple("Multiple pages"), Single("One page") }
 
-/** What the calm style reads out: the connectivity level or the battery level; every other old measurement migrates to [Signal]. */
+/** What the calm style reads out: the connectivity level, the battery level or Ebbflow's concentration reading (ebbflowNow); every other old measurement migrates to [Signal]. */
 enum class IndicatorMetric(val label: String) {
     Signal("Signal"),
     Battery("Battery"),
+    Concentration("Concentration"),
 }
 
 /** Launcher UI palette. */

@@ -55,6 +55,9 @@ internal object IndicatorMath {
     /** How strong the style is relative to its cap: a quiet 0.7 while healthy, rising to 1 as the value falls; urgent is full. */
     fun strength(level: Float, urgent: Boolean): Float = if (urgent) 1f else 0.7f + 0.3f * level.coerceIn(0f, 1f)
 
+    /** Concentration: faint at rest, up to the healthy strength of the other two at the deepest; it is never louder than they are. */
+    fun concentrationStrength(value: Float): Float = 0.35f + 0.35f * value.coerceIn(0f, 1f)
+
     /** Brightness factor 0.8..1 of the urgent pulse at clock [t] seconds; steady 1 when not urgent or when motion is reduced (the static frame is full strength). */
     fun pulse(t: Float, urgent: Boolean, reduced: Boolean): Float =
         if (!urgent || reduced) 1f else 0.8f + 0.2f * (0.5f + 0.5f * cos(t * TWO_PI / URGENT_PERIOD_S))
@@ -135,14 +138,17 @@ fun IndicatorLayer(
         }
     }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val live = if (reading.kind == ReadingKind.Live) reading.value.let { if (it.isNaN()) 0f else it.coerceIn(0f, 1f) } else 0f
+    // ebbflowNow: concentration moves often, so the accent drifts to it; signal and battery show at once, as before.
+    val value = if (metric != IndicatorMetric.Concentration) live
+        else androidx.compose.animation.core.animateFloatAsState(live, if (still) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(com.bos.sphere.core.data.Concentration.EASE_MS), label = "concentration").value
     Canvas(modifier) {
         val cap = CalmStyles.alphaCap(intensity)
         if (cap <= 0f || ink == null) return@Canvas
         val raw = time.floatValue
         val t = raw * (0.4f + 1.2f * speed.coerceIn(0f, 1f))
-        val s = IndicatorMath.strength(severity.level, severity.urgent) * IndicatorMath.pulse(raw, severity.urgent, still || reading.kind == ReadingKind.Idle)
+        val s = (if (metric == IndicatorMetric.Concentration) IndicatorMath.concentrationStrength(value) else IndicatorMath.strength(severity.level, severity.urgent)) * IndicatorMath.pulse(raw, severity.urgent, still || reading.kind == ReadingKind.Idle)
         val a = cap * s.coerceIn(0f, 1f)
-        val value = if (reading.kind == ReadingKind.Live) reading.value.let { if (it.isNaN()) 0f else it.coerceIn(0f, 1f) } else 0f
         val moving = needsClock
         when (style) {
             CalmStyle.EdgeDots -> drawEdgeDots(ink, a, t, severity, moving)

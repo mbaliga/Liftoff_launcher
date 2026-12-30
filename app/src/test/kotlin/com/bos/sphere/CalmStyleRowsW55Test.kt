@@ -73,9 +73,9 @@ class CalmStyleRowsW55Test {
         assertTrue("Alert effect" !in titles && "Calm effect" !in titles)
     }
 
-    @Test fun PAL_24_w55_showRowIsSignalOrBatteryOnly() {
+    @Test fun PAL_24_w55_showRowIsSignalBatteryOrConcentration() {
         val row = choice<IndicatorMetric>("Show")
-        assertEquals(listOf("Signal", "Battery"), row.options.map { row.label(it) })
+        assertEquals(listOf("Signal", "Battery", "Concentration"), row.options.map { row.label(it) })
         row.onSelect(IndicatorMetric.Battery); assertEquals(IndicatorMetric.Battery, prefs.indicatorMetric)
     }
 

@@ -31,4 +31,13 @@ class RadarBrightnessLogicW93Test {
         assertEquals(1f, RadarBrightnessLogic.fraction(RadarBrightnessSource.Battery, bat(-1), null), 0.001f)
         assertEquals(1f, RadarBrightnessLogic.fraction(RadarBrightnessSource.Battery, null, null), 0.001f)
     }
+
+    @Test fun ebbflowNow_concentrationMovesTheLightEitherWayButNeverFar() {
+        val dims = RadarBrightnessSource.ConcentrationDims; val lights = RadarBrightnessSource.ConcentrationLights
+        assertEquals(1f, RadarBrightnessLogic.fraction(dims, null, null, 0f), 0.001f)
+        assertEquals(RadarBrightnessLogic.CONCENTRATION_FLOOR, RadarBrightnessLogic.fraction(dims, null, null, 1f), 0.001f)
+        assertEquals(RadarBrightnessLogic.CONCENTRATION_FLOOR, RadarBrightnessLogic.fraction(lights, null, null, 0f), 0.001f)
+        assertEquals(1f, RadarBrightnessLogic.fraction(lights, null, null, 1f), 0.001f)
+        for (s in listOf(dims, lights)) assertEquals("no reading is the wallpaper as it was set", 1f, RadarBrightnessLogic.fraction(s, bat(3), sig(0), null), 0f)
+    }
 }
