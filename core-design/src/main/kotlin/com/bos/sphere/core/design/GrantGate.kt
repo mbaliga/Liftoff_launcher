@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** The special accesses and permissions Liftoff asks for, each only when its feature is first touched (CFG-07). */
-enum class GrantKind { Notifications, UsageAccess, Contacts, Folders, Microphone }
+enum class GrantKind { Notifications, UsageAccess, Contacts, Folders, Microphone, /** The microphone permission again, asked for the Music visualizer: Android guards the sound other apps play with it. */ Music }
 
 /** The plain-English text of one grant screen. Every field is an English key that goes through [L10n.tr]. */
 data class GrantCopy(
@@ -102,6 +102,12 @@ object GrantGateLogic {
             "Listens while you hold the voice button, so you can search by speaking. Speech is turned into text on this device only.",
             STAYS_ON_DEVICE, "Allow microphone",
             "The microphone is still off, so voice search is unavailable.",
+        )
+        GrantKind.Music -> GrantCopy(
+            "Move with the music",
+            "Reads the sound that other apps play and turns it into movement while the wallpaper is on screen. Android guards that sound with the microphone permission; the microphone itself is never opened for this.",
+            STAYS_ON_DEVICE, "Allow microphone",
+            "The permission is still off, so the wallpaper moves while music plays without following its sound.",
         )
     }
 

@@ -95,6 +95,7 @@
     if (o === 'solid') return R(10, 4, 44, 36, 5, 'f-sub');
     if (o === 'gradient') return R(10, 4, 44, 36, 5, 'x', 'fill="url(#cgrad)"');
     if (o === 'live') return R(10, 4, 44, 36, 5, 'x', 'fill="#07070C"') + '<polygon points="30,40 34,40 33,8 31,8" class="f-acc" opacity=".8"/>' + C(32, 8, 2, 'f-ink');
+    if (o === 'music') return R(10, 4, 44, 36, 5, 'x', 'fill="#07070C"') + [9, 17, 25, 14, 21, 11].map(function (h, i) { return R(15 + i * 6, 36 - h, 4, h, 1.2, 'f-acc'); }).join('');
     if (o === 'system') return R(10, 4, 44, 36, 5, 'f-dim') + C(26, 16, 5, 'f-sub') + P_('M10 34 L26 24 L38 32 L54 20', 's-sub ' + NOFILL, 1.6) + T(32, 40, 'OS', 6, 'f-ink');
     return R(10, 4, 44, 36, 5, 'f-dim') + C(24, 15, 4, 'f-sub') + P_('M10 36 L24 22 L34 30 L42 24 L54 34', 's-ink ' + NOFILL, 1.6);
   }

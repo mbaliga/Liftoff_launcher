@@ -47,7 +47,7 @@ fun AccessPane() {
                     GrantSupport.markAsked(ctx, row.kind)
                     when (row.kind) {
                         GrantKind.Contacts -> contacts.launch(android.Manifest.permission.READ_CONTACTS)
-                        GrantKind.Microphone -> mic.launch(android.Manifest.permission.RECORD_AUDIO)
+                        GrantKind.Microphone, GrantKind.Music -> mic.launch(android.Manifest.permission.RECORD_AUDIO)
                         GrantKind.Folders -> folder.launch(FileGrants.pickerIntent())
                         else -> GrantSupport.request(ctx, row.kind)
                     }

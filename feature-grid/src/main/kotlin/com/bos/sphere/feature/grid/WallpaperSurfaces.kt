@@ -19,6 +19,7 @@ import com.bos.sphere.core.data.BackgroundChoice
 import com.bos.sphere.core.data.GradientSpec
 import com.bos.sphere.core.data.LauncherPrefs
 import com.bos.sphere.core.data.RadarIntensity
+import com.bos.sphere.core.data.VisualizerSpec
 import com.bos.sphere.core.data.Wallpaper
 import com.bos.sphere.core.data.WallpaperKind
 import com.bos.sphere.core.data.WallpaperSurface
@@ -67,7 +68,7 @@ internal fun FlatWallpaper(w: Wallpaper, modifier: Modifier = Modifier) {
 }
 
 /** Which background instance is on screen: the pages' own, or the Glance's, plus the kind and (live only) the choice. */
-private data class WallpaperKey(val owner: WallpaperSurface, val kind: WallpaperKind, val live: BackgroundChoice?, val pic: String = "")
+private data class WallpaperKey(val owner: WallpaperSurface, val kind: WallpaperKind, val live: BackgroundChoice?, val pic: String = "", val music: VisualizerSpec? = null)
 
 /**
  * Wave 34: the system live wallpaper kind. The launcher draws NOTHING opaque here (the window is transparent and wallpaper-backed, see themes.xml), so
@@ -115,7 +116,7 @@ fun HomeSurfaceBackground(
 ) {
     val w = prefs.wallpaper(surface)
     val owner = if (prefs.sharesWallpaper(surface)) WallpaperSurface.Glance else surface
-    val key = WallpaperKey(owner, w.kind, if (w.kind == WallpaperKind.Live) w.live else null, if (w.kind == WallpaperKind.Picture) w.picture.file else "")
+    val key = WallpaperKey(owner, w.kind, if (w.kind == WallpaperKind.Live) w.live else null, if (w.kind == WallpaperKind.Picture) w.picture.file else "", if (w.kind == WallpaperKind.Music) w.music else null)
     val latest = remember { HashMap<WallpaperKey, Wallpaper>() }.also { it[key] = w }
     val motion = rememberMotionPrefs()
     Box(modifier) {
@@ -125,6 +126,7 @@ fun HomeSurfaceBackground(
                 WallpaperKind.Live -> SignalBackground(prefs, Modifier.fillMaxSize(), dark = dark, baseFill = baseFill, animate = animate, announce = announce, choice = shown.live)
                 WallpaperKind.System -> SystemWallpaperLayer(shown)
                 WallpaperKind.Picture -> PictureWallpaper(shown, play = play && animate)
+                WallpaperKind.Music -> MusicVisualizer(shown.music, prefs.musicHear, prefs.radarIntensity, Modifier.fillMaxSize(), dark = dark, baseFill = true, animate = play && animate)
                 else -> FlatWallpaper(shown)
             }
         }
@@ -132,6 +134,7 @@ fun HomeSurfaceBackground(
             when (w.kind) {
                 WallpaperKind.Live -> HomeScrim(rememberHomeScrim(w.live, prefs.radarIntensity, dark))
                 WallpaperKind.System, WallpaperKind.Picture -> Unit // the user's own dim chips do the job; a picture or the system wallpaper has no colour the app knows
+                WallpaperKind.Music -> HomeScrim(rememberVisualizerScrim(w.music, prefs.radarIntensity, dark))
                 else -> HomeScrim(rememberFlatScrim(w))
             }
         }
@@ -144,5 +147,6 @@ fun HomeSurfaceBackground(
 fun wallpaperSummary(w: Wallpaper, tr: (String) -> String): String = when (w.kind) {
     WallpaperKind.Live -> tr(w.kind.label) + ": " + (w.live.items.joinToString(" + ") { tr(it.label) }.ifEmpty { tr("None") })
     WallpaperKind.Picture -> tr(w.kind.label) + (if (w.picture.plays) ": " + tr(if (w.picture.video) "Video" else "Animated") + ", " + tr("uses more power") else "")
+    WallpaperKind.Music -> tr(w.kind.label) + ": " + tr(w.music.style.label)
     else -> tr(w.kind.label)
 }

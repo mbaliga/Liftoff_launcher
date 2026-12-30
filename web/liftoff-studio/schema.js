@@ -1800,7 +1800,8 @@ window.LIFTOFF_SCHEMA = {
         {"id": "gradient", "label": "Gradient"},
         {"id": "live", "label": "Signal wallpaper"},
         {"id": "system", "label": "System live wallpaper"},
-        {"id": "picture", "label": "Picture"}
+        {"id": "picture", "label": "Picture"},
+        {"id": "music", "label": "Music visualizer"}
       ],
       "default": "live",
       "scene": "glance"
@@ -1895,6 +1896,58 @@ window.LIFTOFF_SCHEMA = {
       "default": "breathing-dots",
       "scene": "glance",
       "showWhen": {"key": "wpGlanceKind", "in": ["live"]}
+    },
+    {
+      "key": "wpGlanceMusic",
+      "label": "Music visualizer",
+      "tab": "look",
+      "group": "Wallpaper",
+      "row": "Home/Glance wallpaper",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "gantry", "label": "Gantry"},
+        {"id": "slipstream", "label": "Slipstream"},
+        {"id": "wormhole", "label": "Wormhole"},
+        {"id": "globe", "label": "Globe"},
+        {"id": "groove", "label": "Groove"},
+        {"id": "cells", "label": "Cells"}
+      ],
+      "default": "slipstream",
+      "scene": "glance",
+      "showWhen": {"key": "wpGlanceKind", "in": ["music"]}
+    },
+    {
+      "key": "wpGlanceMusicInk",
+      "label": "Visualizer colours",
+      "tab": "look",
+      "group": "Wallpaper",
+      "row": "Home/Glance wallpaper",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "accent", "label": "Accent"},
+        {"id": "ember", "label": "Ember"},
+        {"id": "tide", "label": "Tide"},
+        {"id": "mono", "label": "Mono"},
+        {"id": "cover", "label": "Album cover"}
+      ],
+      "default": "accent",
+      "scene": "glance",
+      "showWhen": {"key": "wpGlanceKind", "in": ["music"]}
+    },
+    {
+      "key": "musicHear",
+      "label": "Move to the sound",
+      "tab": "look",
+      "group": "Wallpaper",
+      "row": "Home/Glance wallpaper",
+      "type": "bool",
+      "scope": "settings",
+      "default": false,
+      "scene": "glance",
+      "advanced": true,
+      "showWhen": {"key": "wpGlanceKind", "in": ["music"]}
     },
     {
       "key": "wpGlancePicFit",
@@ -2069,7 +2122,8 @@ window.LIFTOFF_SCHEMA = {
         {"id": "gradient", "label": "Gradient"},
         {"id": "live", "label": "Signal wallpaper"},
         {"id": "system", "label": "System live wallpaper"},
-        {"id": "picture", "label": "Picture"}
+        {"id": "picture", "label": "Picture"},
+        {"id": "music", "label": "Music visualizer"}
       ],
       "default": "live",
       "scene": "pages",
@@ -2165,6 +2219,45 @@ window.LIFTOFF_SCHEMA = {
       "default": "breathing-dots",
       "scene": "pages",
       "showWhen": {"key": "wpPagesKind", "in": ["live"]}
+    },
+    {
+      "key": "wpPagesMusic",
+      "label": "Music visualizer",
+      "tab": "look",
+      "group": "Wallpaper",
+      "row": "Home/Pages wallpaper",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "gantry", "label": "Gantry"},
+        {"id": "slipstream", "label": "Slipstream"},
+        {"id": "wormhole", "label": "Wormhole"},
+        {"id": "globe", "label": "Globe"},
+        {"id": "groove", "label": "Groove"},
+        {"id": "cells", "label": "Cells"}
+      ],
+      "default": "slipstream",
+      "scene": "pages",
+      "showWhen": {"key": "wpPagesKind", "in": ["music"]}
+    },
+    {
+      "key": "wpPagesMusicInk",
+      "label": "Visualizer colours",
+      "tab": "look",
+      "group": "Wallpaper",
+      "row": "Home/Pages wallpaper",
+      "type": "enum",
+      "scope": "settings",
+      "options": [
+        {"id": "accent", "label": "Accent"},
+        {"id": "ember", "label": "Ember"},
+        {"id": "tide", "label": "Tide"},
+        {"id": "mono", "label": "Mono"},
+        {"id": "cover", "label": "Album cover"}
+      ],
+      "default": "accent",
+      "scene": "pages",
+      "showWhen": {"key": "wpPagesKind", "in": ["music"]}
     },
     {
       "key": "wpPagesPicFit",

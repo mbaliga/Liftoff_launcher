@@ -39,8 +39,8 @@ internal object SettingsRowMeta {
         "Calm home screen (Glance)" to listOf("glance", "calm", "clock screen", "empty home", "first screen"),
         "Order" to listOf("direction", "right to left", "rtl", "left handed", "mirror", "columns fill"),
         "Right side" to listOf("edge swipe", "recents panel", "dock rail"),
-        "Glance wallpaper" to listOf("background", "image", "picture", "gradient", "solid colour", "live wallpaper"),
-        "Pages wallpaper" to listOf("background", "image", "picture", "gradient", "solid colour"),
+        "Glance wallpaper" to listOf("background", "image", "picture", "gradient", "solid colour", "live wallpaper", "music", "visualizer"),
+        "Pages wallpaper" to listOf("background", "image", "picture", "gradient", "solid colour", "music", "visualizer"),
         "Recent apps shown" to listOf("history", "recents", "count", "how many"),
         "Clock style" to listOf("time", "analog", "digital", "watch", "big clock"),
         "Clock format" to listOf("12 hour", "24 hour", "am pm", "military time"),
@@ -186,6 +186,7 @@ internal object SettingsRowMeta {
         GrantKind.Contacts to listOf("contacts", "people", "phone book"),
         GrantKind.Folders to listOf("files", "folders", "storage", "documents"),
         GrantKind.Microphone to listOf("microphone", "mic", "voice", "speak"),
+        GrantKind.Music to listOf("music", "visualizer", "sound", "wallpaper"),
     )
 
     /** The English titles of the panes and the rows each one holds; the row titles are translated here. */
