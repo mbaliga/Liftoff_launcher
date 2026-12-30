@@ -128,6 +128,7 @@ dependencies {
     implementation(project(":feature-dock"))
     implementation(project(":feature-desktop"))
     implementation(project(":feature-launchpad"))
+    implementation(project(":feature-homewidgets"))
     implementation(project(":crash-recovery"))
 
     implementation(libs.androidx.core.ktx)

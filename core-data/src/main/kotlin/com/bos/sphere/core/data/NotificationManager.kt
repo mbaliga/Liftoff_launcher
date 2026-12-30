@@ -127,7 +127,18 @@ internal class BoundSlot<T : Any> {
     fun owns(instance: T): Boolean = current === instance
 }
 
+/**
+ * One active notification reduced to what a count needs: the posting package, the profile it was posted in and two flags. No title, text,
+ * people or extras: Liftoff's own home screen widgets count with it. [userSerial] is the profile's `UserManager` serial number, -1 when unknown.
+ */
+data class ActiveNotification(val packageName: String, val isGroupSummary: Boolean, val isOngoing: Boolean, val userSerial: Long = -1L)
+
 object NotificationProvider {
+    private val _active = MutableStateFlow<List<ActiveNotification>?>(null)
+    /** Every active notification as [ActiveNotification], or null until the listener has connected (access not granted, or not bound yet). */
+    val active: kotlinx.coroutines.flow.StateFlow<List<ActiveNotification>?> = _active.asStateFlow()
+    internal fun activeBy(svc: NotificationListenerService, list: List<ActiveNotification>?) { if (slot.owns(svc)) _active.value = list }
+
     private val slot = BoundSlot<NotificationListenerService>()
     private val _state = MutableStateFlow<List<HubNotification>>(emptyList())
 
@@ -159,10 +170,10 @@ object NotificationProvider {
     internal fun listedBy(svc: NotificationListenerService, notifs: List<HubNotification>) { if (slot.owns(svc)) { _state.value = notifs; NotificationIntents.observe(notifs); NotificationHistory.observe(notifs) } }
 
     /** [svc] lost its connection: its list is no longer live. A late disconnect of an old instance leaves the new one's list alone. */
-    internal fun disconnectedBy(svc: NotificationListenerService) { if (slot.owns(svc)) _state.value = emptyList() }
+    internal fun disconnectedBy(svc: NotificationListenerService) { if (slot.owns(svc)) { _state.value = emptyList(); _active.value = null } }
 
     /** The service went away. Only the instance that is bound now may clear the feed. */
-    internal fun releaseListener(svc: NotificationListenerService) { if (slot.release(svc)) _state.value = emptyList() }
+    internal fun releaseListener(svc: NotificationListenerService) { if (slot.release(svc)) { _state.value = emptyList(); _active.value = null } }
 
     /** Remove one notification from the system shade (no-op if the listener is not bound). */
     fun dismiss(key: String) {
@@ -218,7 +229,9 @@ class SphereNotificationListener : NotificationListenerService() {
     private val labelCache = HashMap<String, String>()
 
     private fun updateNotifications() {
-        val all = runCatching { activeNotifications }.getOrNull()?.toList() ?: emptyList()
+        val listed = runCatching { activeNotifications }.getOrNull()?.toList()
+        NotificationProvider.activeBy(this, listed?.map { it.reduced() })
+        val all = listed ?: emptyList()
         val groupsWithChildren = all
             .filter { it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
             .map { it.packageName to it.notification.group }
@@ -230,6 +243,16 @@ class SphereNotificationListener : NotificationListenerService() {
             else runCatching { parseNotification(sbn) }.getOrNull()
         }.sortedByDescending { it.timestamp }
         NotificationProvider.listedBy(this, current)
+    }
+
+    private val serials = HashMap<android.os.UserHandle, Long>()
+
+    private fun StatusBarNotification.reduced(): ActiveNotification {
+        val flags = notification?.flags ?: 0
+        return ActiveNotification(
+            packageName, flags and Notification.FLAG_GROUP_SUMMARY != 0, flags and Notification.FLAG_ONGOING_EVENT != 0,
+            serials.getOrPut(user) { runCatching { getSystemService(android.os.UserManager::class.java).getSerialNumberForUser(user) }.getOrDefault(-1L) },
+        )
     }
 
     private fun appLabelOf(pkg: String): String = labelCache.getOrPut(pkg) {

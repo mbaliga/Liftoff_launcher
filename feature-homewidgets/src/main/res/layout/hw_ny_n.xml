@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Needs you as one number: the total as big as the card allows, then what it counts and when it was read. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/hw_bg"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/hw_padding"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/hw_ny_total"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:autoSizeMaxTextSize="72sp"
+        android:autoSizeMinTextSize="20sp"
+        android:autoSizeTextType="uniform"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/hw_ink_bright"
+        android:layout_weight="1"
+        android:fontFamily="sans-serif-light"
+        android:fontFeatureSettings="tnum"
+        android:gravity="start|center_vertical"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:id="@+id/hw_ny_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/hw_ink"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/hw_ny_message_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/hw_ink_dim"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/hw_ny_asof"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/hw_ink_dim"
+        android:textSize="12sp" />
+
+</LinearLayout>

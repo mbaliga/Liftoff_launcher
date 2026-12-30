@@ -156,7 +156,7 @@ private fun WidgetCard(choice: WidgetChoice, index: Int, cardH: androidx.compose
             .launcherItem("addbrowse.widget.$index", focusable = false, onActivate = { onPick(choice) }, ringRadiusDp = 14f)
             .clickable(onClickLabel = L10n.tr("Add to home")) { onPick(choice) }
             .padding(4.dp).testTag(WidgetBrowserTags.CARD_PREFIX + index)
-            .semantics { role = Role.Button; contentDescription = L10n.tr("Add widget: %s, %s, %s", choice.label, choice.appLabel, size) },
+            .semantics { role = Role.Button; contentDescription = L10n.tr("Add widget: %s, %s, %s", choice.label, choice.appLabel, size) + choice.description?.let { ". $it" }.orEmpty() },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Box(
