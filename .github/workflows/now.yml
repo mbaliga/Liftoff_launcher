@@ -5,23 +5,21 @@ concurrency: { group: now2, cancel-in-progress: true }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { n: a1, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest" }
-          - { n: a2, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest" }
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0, ref: "${{ matrix.ref }}" }
+        with: { fetch-depth: 0, ref: claude/liftoff-ebbflow }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
-      - run: set -o pipefail; mkdir -p out; set -f; ./gradlew --console=plain --continue ${{ matrix.t }} 2>&1 | tee out/build.txt
-      - if: always()
-        env: { TOKEN: "${{ github.token }}" }
+      - run: |
+          sed -i 's/PRODUCER = "xyz.mdhv.ebbflow"/PRODUCER = "xyz.mdhv.ebbflow.trial"/' core-data/src/main/java/com/asystemofcells/rhythmnow/RhythmNowContract.java
+          sed -i 's/xyz.mdhv.ebbflow/xyz.mdhv.ebbflow.trial/g; s/com.bos.sphere.permission.READ_SEARCH/com.bos.sphere.trial.permission.READ_SEARCH/g' app/src/main/AndroidManifest.xml
+          grep -rl 'com.bos.sphere.permission.READ_SEARCH' --include=*.kt . | xargs -r sed -i 's/com.bos.sphere.permission.READ_SEARCH/com.bos.sphere.trial.permission.READ_SEARCH/g'
+          sed -i 's#<string name="app_name">[^<]*#<string name="app_name">Liftoff trial#' app/src/main/res/values/strings.xml
+          git diff | cat
+          ./gradlew --console=plain :app:assembleDebug -Pliftoff.applicationId=com.bos.sphere.trial
+      - env: { TOKEN: "${{ github.token }}" }
         run: |
-          mkdir -p out/x; cp app/build/test-results/testDebugUnitTest/*.xml out/x/
-          mkdir -p out/shots; cp app/build/screenshots/*look*.png app/build/screenshots/*indicator*.png out/shots/ 2>/dev/null || true
-          cd out; tail -c 100000 build.txt > b && mv b build.txt; git init -q -b ci/now-liftoff-${{ matrix.n }}; git config user.name ci; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A; git commit -qm "Run"; git push -fq "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci/now-liftoff-${{ matrix.n }}
+          mkdir out; cp app/build/outputs/apk/debug/app-debug.apk out/liftoff-trial.apk; find app/build/intermediates/merged_manifests -name AndroidManifest.xml | head -1 | xargs -I{} cp {} out/
+          cd out; git init -q -b ci/now-liftoff-trial; git config user.name ci; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A; git commit -qm "Run"; git push -fq "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci/now-liftoff-trial
