@@ -36,6 +36,12 @@
             android:textSize="12sp" />
     </LinearLayout>
 
+    <!-- Takes the spare height, so the song and its controls sit at the bottom edge. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <TextView
         android:id="@+id/hw_np_title"
         android:text="@string/hw_preview_np_app"
@@ -83,12 +89,6 @@
             android:textColor="@color/hw_ink_dim"
             android:textSize="12sp" />
     </LinearLayout>
-
-    <!-- Takes the spare height, so the controls sit at the bottom edge. -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
 
     <LinearLayout
         android:layout_width="match_parent"
