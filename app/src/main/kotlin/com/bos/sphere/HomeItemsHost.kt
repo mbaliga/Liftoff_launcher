@@ -203,7 +203,10 @@ class HomeItems internal constructor(
         val info = host.providerInfo(id) ?: return
         if (pageFull()) return
         val d = context.resources.displayMetrics.density
-        val span = WidgetSizing.spanFor((info.minWidth / d).toInt(), (info.minHeight / d).toInt(), 80f)
+        // The size its app asks for on a home grid; else worked out from its smallest size.
+        val (cols, rows) = gridDims()
+        val span = if (info.targetCellWidth > 0 && info.targetCellHeight > 0) com.bos.sphere.core.catalog.WidgetSpan(info.targetCellWidth.coerceAtMost(cols.coerceAtLeast(1)), info.targetCellHeight.coerceAtMost(rows.coerceAtLeast(1)))
+        else WidgetSizing.spanFor((info.minWidth / d).toInt(), (info.minHeight / d).toInt(), 80f)
         edit { HomeEdit.add(it, ItemDef(ItemKeys.widget(id), ItemKind.Widget, label, info.provider.flattenToString()), page(), capacityOf, span) }
         onPlaced()
     }
@@ -472,6 +475,8 @@ class HomeItems internal constructor(
 
     private fun reconfigure(key: String) {
         val id = ItemKeys.widgetId(key) ?: return
+        // Through the host, so a settings screen its app doesn't export, or a work app's, opens too.
+        if (com.bos.sphere.feature.grid.reconfigureWidget(context, host, id)) return
         val info = host.providerInfo(id) ?: return
         val cfg = info.configure ?: return
         runCatching {
@@ -516,7 +521,7 @@ class HomeItems internal constructor(
     @Composable
     private fun HostedBody(key: String, modifier: Modifier) {
         val id = ItemKeys.widgetId(key)
-        val rev = restoreRev
+        val rev = restoreRev + host.widgetNews
         val available = remember(id, rev) { id != null && host.providerInfo(id) != null }
         if (available && id != null) HostedWidget(host, id, modifier)
         else WidgetPlaceholder(extrasState.items[key]?.label.orEmpty(), onRestore = { restoreRev++ }, modifier = modifier)
@@ -573,11 +578,12 @@ class HomeItems internal constructor(
 
     /** Rebinds saved widgets whose id was lost (reboot, provider update) and keeps their slots (HOM-07). */
     internal suspend fun restoreWidgets(allowPrompt: ((SavedRebind) -> Unit)?) {
-        val st = store.state.value
-        val saved = WidgetStartup.saved(st)
-        if (saved.isEmpty()) return
+        if (WidgetStartup.saved(store.state.value).isEmpty()) return
         val awm = AppWidgetManager.getInstance(context)
         val installed = withContext(Dispatchers.IO) { runCatching { awm.installedProviders.map { it.provider.flattenToString() }.toSet() }.getOrDefault(emptySet()) }
+        // Read after the wait: another pass may have bound a widget again meanwhile.
+        val st = store.state.value
+        val saved = WidgetStartup.saved(st)
         val hosted = saved.filter { host.providerInfo(it.appWidgetId) != null }.map { it.appWidgetId }.toSet()
         for (a in WidgetStartup.plan(st, hosted, installed)) {
             if (a !is RestoreAction.Rebind) continue
@@ -641,6 +647,8 @@ class HomeItems internal constructor(
                 }
             }
         }
+        // An app that was reinstalled, or updated while the home was away: bind its widgets again where that needs no question.
+        LaunchedEffect(host.providerNews) { if (host.providerNews > 0) restoreWidgets(null) }
         if (sheetOpen) HomeItemsSheet(
             onWidget = { sheetOpen = false; picker.launch() },
             onFolder = { sheetOpen = false; folderOpen = true },

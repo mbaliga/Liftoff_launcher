@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="digest_surface">#FF161922</color>
+    <color name="digest_ink_bright">#FFE7E9F0</color>
+    <color name="digest_ink">#FFC9CDD6</color>
+    <color name="digest_ink_dim">#FF9AA1B2</color>
+    <color name="digest_pad">#0FFFFFFF</color>
+    <color name="digest_pad_stroke">#1AFFFFFF</color>
+</resources>

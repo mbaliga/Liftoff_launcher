@@ -7,8 +7,19 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.LauncherApps
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Path
+import android.os.Build
 import android.os.Process
 import android.os.UserManager
+import android.text.format.DateFormat
+import android.view.ContextThemeWrapper
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.RemoteViews
+import android.widget.TextClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -55,6 +66,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.graphics.drawable.toBitmap
+import com.bos.sphere.core.data.PendingIntentLauncher
 import com.bos.sphere.core.design.HyleColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -90,6 +102,8 @@ data class WidgetChoice(
     val label: String,
     val appLabel: String,
     val isWork: Boolean,
+    /** The provider's own one-line description, when it gives one. */
+    val description: String? = null,
 )
 
 /**
@@ -148,7 +162,7 @@ fun rememberWidgetPicker(
         // [WidgetConfigureResults], collected below, so a cancel still deletes the widget.
         val activity = context.findActivity()
         val ok = activity != null && runCatching {
-            host.host.startAppWidgetConfigureActivityForResult(activity, id, 0, REQUEST_CONFIGURE, null)
+            host.host.startAppWidgetConfigureActivityForResult(activity, id, 0, REQUEST_CONFIGURE, PendingIntentLauncher.options())
         }.isSuccess
         if (!ok) finish(false)
     }
@@ -212,7 +226,7 @@ fun reconfigureWidget(context: Context, host: LauncherWidgetHost, appWidgetId: I
     val info = host.providerInfo(appWidgetId) ?: return false
     if (info.configure == null) return false
     val activity = context.findActivity() ?: return false
-    return runCatching { host.host.startAppWidgetConfigureActivityForResult(activity, appWidgetId, 0, REQUEST_CONFIGURE, null) }.isSuccess
+    return runCatching { host.host.startAppWidgetConfigureActivityForResult(activity, appWidgetId, 0, REQUEST_CONFIGURE, PendingIntentLauncher.options()) }.isSuccess
 }
 
 /** Wave 52: whether the provider of a bound widget has a configure screen to open ([reconfigureWidget]). */
@@ -242,6 +256,7 @@ internal fun loadWidgetChoices(context: Context): List<WidgetChoice> {
         runCatching { manager.getInstalledProvidersForProfile(user) }.getOrDefault(emptyList())
     }
         .filter { it.widgetCategory and AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN != 0 }
+        .filter { it.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_HIDE_FROM_PICKER == 0 } // its app places it itself
         .map { info ->
             val pkg = info.provider.packageName
             val appLabel = runCatching {
@@ -252,6 +267,7 @@ internal fun loadWidgetChoices(context: Context): List<WidgetChoice> {
                 label = runCatching { info.loadLabel(pm) }.getOrNull()?.takeIf { it.isNotBlank() } ?: appLabel,
                 appLabel = appLabel,
                 isWork = info.profile != me,
+                description = runCatching { info.loadDescription(context)?.toString() }.getOrNull()?.takeIf { it.isNotBlank() },
             )
         }
         .sortedWith(compareBy({ it.appLabel.lowercase() }, { it.isWork }, { it.label.lowercase() }))
@@ -281,12 +297,6 @@ private fun WidgetPickerDialog(onDismiss: () -> Unit, onSelect: (WidgetChoice) -
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 4.dp),
-            )
-            Text(
-                "It will peek out of the corner; tap it to pop it out.",
-                color = HyleColors.InkDim,
-                fontSize = 12.sp,
-                modifier = Modifier.padding(horizontal = 20.dp),
             )
             Spacer(Modifier.height(12.dp))
             Box(Modifier.fillMaxWidth().height(1.dp).background(HyleColors.Hairline))
@@ -390,6 +400,7 @@ private fun WidgetChoiceRow(choice: WidgetChoice, onClick: () -> Unit) {
                     )
                 }
             }
+            choice.description?.let { Text(it, color = HyleColors.InkDim, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
     }
 }
@@ -401,15 +412,22 @@ private fun sizeHint(info: AppWidgetProviderInfo): String =
         ""
     }
 
-/** W51: the preview bitmap of a provider (its preview image, else its icon), loaded off the main thread and fitted into [w] x [h]; null while loading or when there is none. Shared by the dialog and [WidgetBrowser]. */
+/**
+ * W51: the preview of a provider, fitted into [w] x [h]; null while loading or when there is none. What the app draws for itself comes first (the
+ * preview it generated on Android 15, else its preview layout, which most apps ship since Android 12 instead of a picture), then its preview
+ * image, then its icon. Shared by the dialog and [WidgetBrowser].
+ */
 @Composable
 internal fun rememberWidgetPreview(info: AppWidgetProviderInfo, w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp): ImageBitmap? {
     val context = LocalContext.current
     val dpi = context.resources.displayMetrics.densityDpi
     val pxW = (w.value * context.resources.displayMetrics.density).roundToInt()
     val pxH = (h.value * context.resources.displayMetrics.density).roundToInt()
-    val preview by produceState<ImageBitmap?>(null, info) {
-        value = withContext(Dispatchers.Default) {
+    val preview by produceState<ImageBitmap?>(null, info, pxW, pxH) {
+        val views = withContext(Dispatchers.Default) { runCatching { previewViews(context, info) }.getOrNull() }
+        // Views are inflated and drawn on the main thread, one card at a time as it scrolls in.
+        val drawn = views?.let { runCatching { drawPreview(context, it, info, pxW, pxH) }.getOrNull() }
+        value = drawn ?: withContext(Dispatchers.Default) {
             runCatching {
                 val d = info.loadPreviewImage(context, dpi) ?: info.loadIcon(context, dpi) ?: return@runCatching null
                 val iw = d.intrinsicWidth.takeIf { it > 0 } ?: pxW
@@ -424,6 +442,48 @@ internal fun rememberWidgetPreview(info: AppWidgetProviderInfo, w: androidx.comp
     }
     return preview
 }
+
+private fun previewViews(context: Context, info: AppWidgetProviderInfo): RemoteViews? {
+    val homeScreen = AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && info.generatedPreviewCategories and homeScreen != 0) {
+        AppWidgetManager.getInstance(context).getWidgetPreview(info.provider, info.profile, homeScreen)?.let { return it }
+    }
+    return if (info.previewLayout != 0) RemoteViews(info.provider.packageName, info.previewLayout) else null
+}
+
+/** Draws [views] at the widget's own size on a common phone grid, scaled down into [maxW] x [maxH] and clipped to the system's widget corners. */
+private fun drawPreview(context: Context, views: RemoteViews, info: AppWidgetProviderInfo, maxW: Int, maxH: Int): ImageBitmap {
+    val themed = ContextThemeWrapper(context, android.R.style.Theme_DeviceDefault_DayNight)
+    val view = views.apply(themed, FrameLayout(themed))
+    fillClocks(view)
+    val density = context.resources.displayMetrics.density
+    val (cols, rows) = widgetCellsOf(info)
+    val w = ((cols * PREVIEW_CELL_W - PREVIEW_CELL_GAP) * density).roundToInt()
+    val h = ((rows * PREVIEW_CELL_H - PREVIEW_CELL_GAP) * density).roundToInt()
+    view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+    view.layout(0, 0, w, h)
+    val scale = min(maxW.toFloat() / w, maxH.toFloat() / h)
+    val bitmap = Bitmap.createBitmap((w * scale).roundToInt().coerceAtLeast(1), (h * scale).roundToInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap)
+    canvas.scale(scale, scale)
+    val radius = context.resources.getDimension(android.R.dimen.system_app_widget_background_radius)
+    canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w.toFloat(), h.toFloat(), radius, radius, Path.Direction.CW) })
+    view.draw(canvas)
+    return bitmap.asImageBitmap()
+}
+
+/** A clock has no text until it is on screen, and a preview never is. */
+private fun fillClocks(view: View) {
+    if (view is TextClock && view.text.isNullOrEmpty()) {
+        view.text = DateFormat.format((if (view.is24HourModeEnabled) view.format24Hour else view.format12Hour) ?: "HH:mm", System.currentTimeMillis())
+    }
+    if (view is ViewGroup) for (i in 0 until view.childCount) fillClocks(view.getChildAt(i))
+}
+
+/** One cell of a common phone grid in dp, and the gap between widgets. */
+private const val PREVIEW_CELL_W = 73
+private const val PREVIEW_CELL_H = 118
+private const val PREVIEW_CELL_GAP = 16
 
 /** W51: the provider's size in home cells, "5x2": its target cells when it declares them, else the usual (dp + 30) / 70 rule from its minimum size. */
 fun widgetCellsOf(info: AppWidgetProviderInfo): Pair<Int, Int> =

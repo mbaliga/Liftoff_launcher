@@ -104,8 +104,10 @@ object StateSchema {
     const val THEME_UNDO_FILE = "theme_undo"
     /** Wave 58: when each access was asked for on this device (the "asked before and still off" text); a new device has not asked, so it stays here. */
     const val GRANT_HISTORY_FILE = "grant_history"
+    /** Options of Liftoff's own home screen widgets, keyed by app widget id: the ids belong to one device. */
+    const val HOME_WIDGETS_FILE = "home_widgets"
 
-    val BACKUP_EXCLUDED_PREF_FILES: Set<String> = setOf("palette", "liftoff_spikes", "desktop_surface", "liftoff_misc", "device_checks", DeviceBound.FILE, GroupsSettings.FILE, COMMS_WIDGETS_FILE, "preview_window", EditChromeStore.FILE, THEME_UNDO_FILE, GRANT_HISTORY_FILE)
+    val BACKUP_EXCLUDED_PREF_FILES: Set<String> = setOf("palette", "liftoff_spikes", "desktop_surface", "liftoff_misc", "device_checks", DeviceBound.FILE, GroupsSettings.FILE, COMMS_WIDGETS_FILE, "preview_window", EditChromeStore.FILE, THEME_UNDO_FILE, GRANT_HISTORY_FILE, HOME_WIDGETS_FILE)
     val BACKUP_EXCLUDED_FILES: Set<String> = setOf("palette-files.idx", "crash-reports", "usage", "wallpapers", LegacyHomeBackup.FILE)
 
     /**

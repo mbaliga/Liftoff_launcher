@@ -34,8 +34,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -88,7 +90,19 @@ class LauncherWidgetHost(context: Context) {
     @Synchronized fun release() { if (users > 0) { users--; if (users == 0) stopListening() } }
 
     val appWidgetManager: AppWidgetManager = AppWidgetManager.getInstance(appContext)
-    val host: AppWidgetHost = AppWidgetHost(appContext, HOST_ID)
+    val host: AppWidgetHost = object : AppWidgetHost(appContext, HOST_ID) {
+        // The system's own news, on the main thread: a widget whose app was uninstalled or disabled loses its id, and one whose app came back can be bound again.
+        override fun onProvidersChanged() { super.onProvidersChanged(); providerNews++; widgetNews++ }
+        override fun onAppWidgetRemoved(appWidgetId: Int) { super.onAppWidgetRemoved(appWidgetId); widgetNews++ }
+    }
+
+    /** Grows when a bound widget may have gained or lost its provider: read it where [providerInfo] is remembered. */
+    var widgetNews by mutableIntStateOf(0)
+        private set
+    /** Grows only when providers may have come back (not when this launcher deletes an id), so a restore pass can follow it without calling itself. */
+    var providerNews by mutableIntStateOf(0)
+        private set
+    private var listenedBefore = false
 
     private var listening = false
 
@@ -97,6 +111,9 @@ class LauncherWidgetHost(context: Context) {
         if (listening) return
         // Can throw (e.g. TransactionTooLargeException wrapped, or a dead system service).
         listening = runCatching { host.startListening() }.isSuccess
+        // Installs and uninstalls while the home was away are not announced one by one.
+        if (listening && listenedBefore) { providerNews++; widgetNews++ }
+        listenedBefore = true
     }
 
     fun stopListening() {
@@ -330,7 +347,7 @@ fun PeekWidget(
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val info = remember(host, appWidgetId) { host.providerInfo(appWidgetId) }
+    val info = remember(host, appWidgetId, host.widgetNews) { host.providerInfo(appWidgetId) }
     val available = info != null
     val isExpanded = expanded && available
 

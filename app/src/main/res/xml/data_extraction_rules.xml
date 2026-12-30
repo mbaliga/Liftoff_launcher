@@ -23,6 +23,7 @@
         <exclude domain="sharedpref" path="edit_chrome.xml" />
         <exclude domain="sharedpref" path="theme_undo.xml" />
         <exclude domain="sharedpref" path="grant_history.xml" />
+        <exclude domain="sharedpref" path="home_widgets.xml" />
         <exclude domain="file" path="palette-files.idx" />
         <exclude domain="file" path="crash-reports" />
         <exclude domain="file" path="crash_recovery_report.txt" />
@@ -56,6 +57,7 @@
         <exclude domain="sharedpref" path="edit_chrome.xml" />
         <exclude domain="sharedpref" path="theme_undo.xml" />
         <exclude domain="sharedpref" path="grant_history.xml" />
+        <exclude domain="sharedpref" path="home_widgets.xml" />
         <exclude domain="file" path="palette-files.idx" />
         <exclude domain="file" path="crash-reports" />
         <exclude domain="file" path="crash_recovery_report.txt" />

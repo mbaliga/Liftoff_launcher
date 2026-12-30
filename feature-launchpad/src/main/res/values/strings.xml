@@ -2,4 +2,13 @@
 <resources>
     <string name="digest_widget_label">Liftoff digest</string>
     <string name="digest_widget_description">Notifications batched for your digest, on the home screen.</string>
+
+    <!-- Picker preview only: sample content, never shown as data. -->
+    <string name="digest_preview_title" translatable="false">Digest</string>
+    <string name="digest_preview_summary" translatable="false">6 in the digest</string>
+    <string name="digest_preview_switch" translatable="false">Show</string>
+    <string name="digest_preview_row0" translatable="false">Mail · 3</string>
+    <string name="digest_preview_row1" translatable="false">Calendar · 1</string>
+    <string name="digest_preview_row2" translatable="false">Shop · 1</string>
+    <string name="digest_preview_row3" translatable="false">Bank · 1</string>
 </resources>

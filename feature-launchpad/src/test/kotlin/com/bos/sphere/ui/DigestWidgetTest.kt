@@ -12,7 +12,9 @@ import com.bos.sphere.core.data.LaunchpadPrefs
 import com.bos.sphere.core.data.LaunchpadViewBuilder
 import com.bos.sphere.feature.launchpad.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,19 +29,23 @@ class DigestWidgetTest {
     private val now = 1_710_000_000_000L
     private val zone = ZoneOffset.UTC
 
+    private fun access(on: Boolean) = android.provider.Settings.Secure.putString(app.contentResolver, "enabled_notification_listeners", if (on) "${app.packageName}/x.Listener" else "")
+    @Before fun grantAccess() { access(true) }
+
     private fun n(key: String, pkg: String, label: String, title: String, agoMin: Long) =
         HubNotification(id = key, key = key, source = label, title = title, summary = "", timestamp = now - agoMin * 60_000, packageName = pkg, appLabel = label)
 
     private fun view(items: List<HubNotification>, vararg policies: AppPolicy) =
         LaunchpadViewBuilder.build(items, emptyList(), LaunchpadPrefs(), policies.toList(), emptyMap(), now, zone)
 
-    @Test fun STR_11_releasedDigestItemsBecomeRowsNewestFirstCappedAtFour() {
-        val items = (1..6).map { n("k$it", "demo.mail", "Mail", "Mail $it", 60L + it) }
+    @Test fun STR_11_releasedDigestItemsBecomeRowsNewestFirstCappedAtTheMost() {
+        val items = (1..10).map { n("k$it", "demo.mail", "Mail", "Mail $it", 60L + it) }
         val p = AppPolicy("demo.mail", DeliveryMode.Digest, listOf(15 * 60))   // released at 15:00; now is 16:00, the items are older
         val m = DigestWidgetLogic.model(view(items, p), now, zone)
         assertEquals(DigestWidgetLogic.MAX_ROWS, m.rows.size)
         assertEquals("Mail · Mail 1", m.rows.first())
-        assertEquals("6 in the digest", m.summary)
+        assertEquals("10 in the digest", m.summary)
+        assertEquals("without the titles", listOf("Mail · 10"), m.apps)
     }
 
     @Test fun STR_11_heldItemsAreCountedWithTheirReleaseTimeNotShown() {
@@ -58,14 +64,41 @@ class DigestWidgetTest {
     }
 
     @Test fun STR_11_remoteViewsCarryTheModelAndHideUnusedRows() {
-        val model = DigestWidgetModel("Digest", "2 in the digest", listOf("Mail · One", "Chat · Two"))
-        val rv = DigestWidget.views(app, model)
-        val root = rv.apply(app, FrameLayout(app))
+        val model = DigestWidgetModel("Digest", "2 in the digest", listOf("Mail · One", "Chat · Two"), listOf("Mail · 1", "Chat · 1"))
+        fun draw(shown: Boolean, size: DigestSize) = DigestWidget.views(app, model, 7, shown, size).apply(app, FrameLayout(app))
+        val hidden = draw(shown = false, DigestSize.Rows4)
+        assertEquals("titles wait for Show", "Mail · 1", hidden.findViewById<TextView>(R.id.digest_row0).text.toString())
+        assertEquals("Show", hidden.findViewById<TextView>(R.id.digest_switch).text.toString())
+        assertEquals("no switch here, so no titles", "Mail · 1", draw(shown = true, DigestSize.NarrowTall).findViewById<TextView>(R.id.digest_row0).text.toString())
+        assertEquals("2 in the digest", draw(shown = true, DigestSize.Tiny).findViewById<TextView>(R.id.digest_title).text.toString())
+        val root = draw(shown = true, DigestSize.Rows4)
         assertEquals("Digest", root.findViewById<TextView>(R.id.digest_title).text.toString())
         assertEquals("2 in the digest", root.findViewById<TextView>(R.id.digest_summary).text.toString())
         assertEquals("Mail · One", root.findViewById<TextView>(R.id.digest_row0).text.toString())
         assertEquals(android.view.View.VISIBLE, root.findViewById<TextView>(R.id.digest_row1).visibility)
         assertEquals(android.view.View.GONE, root.findViewById<TextView>(R.id.digest_row2).visibility)
+    }
+
+    @Test fun STR_11_withoutNotificationAccessItSaysSoInsteadOfAnEmptyDigest() {
+        access(false)
+        val m = DigestWidget.currentModel(app, emptyList(), now)
+        assertTrue(m.needsAccess)
+        assertEquals("Needs notification access", m.summary)
+    }
+
+    @Test fun STR_11_itWaitsForTheNextReleaseSnoozeOrExpiryAndForNothingWhenNothingIsDue() {
+        val held = listOf(n("a", "demo.chat", "Chat", "Hi", 5))
+        val p = AppPolicy("demo.chat", DeliveryMode.Digest, listOf(23 * 60 + 59))
+        val v = view(held, p)
+        assertEquals(v.nextRelease, DigestWidgetLogic.nextChange(v, held, emptyList(), emptyMap(), now))
+        assertEquals(now + 1_000, DigestWidgetLogic.nextChange(v, held, emptyList(), mapOf("z" to now + 1_000), now))
+        val expires = com.bos.sphere.core.data.Rule("r", packageName = "demo.chat", action = com.bos.sphere.core.data.RuleAction.Hide, minutes = 6)
+        assertEquals(now + 60_000, DigestWidgetLogic.nextChange(v, held, listOf(expires), emptyMap(), now))
+        assertNull(DigestWidgetLogic.nextChange(view(emptyList()), emptyList(), emptyList(), mapOf("old" to now - 1), now))
+    }
+
+    @Test fun STR_11_aBiggerTextNeedsMoreRoomForEachLayout() {
+        DigestSize.entries.forEach { assertTrue(it.name, it.key(1.5f).height > it.key(1f).height && it.key(0.85f) == it.key(1f)) }
     }
 
     @Test fun STR_11_theProviderIsDeclaredForTheHomeScreenAndPaintsPlacedWidgets() {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The digest widget by day: the same colours as Liftoff's other widgets (feature-homewidgets). -->
+<resources>
+    <color name="digest_surface">#FFF6F5FB</color>
+    <color name="digest_ink_bright">#FF15171E</color>
+    <color name="digest_ink">#FF2B2F3A</color>
+    <color name="digest_ink_dim">#FF585E6E</color>
+    <color name="digest_pad">#0D15171E</color>
+    <color name="digest_pad_stroke">#1F15171E</color>
+</resources>

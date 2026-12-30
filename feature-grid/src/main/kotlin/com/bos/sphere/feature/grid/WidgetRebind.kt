@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.bos.sphere.core.data.PendingIntentLauncher
 import com.bos.sphere.core.data.PendingWidget
 
 /** Why a re-add did not finish; [Done] means the widget is bound and (if it needs it) configured. */
@@ -80,7 +81,7 @@ fun rememberWidgetRebinder(
         // `onActivityResult` and arrives through [WidgetConfigureResults], collected below.
         val activity = context.findActivity()
         val ok = activity != null && runCatching {
-            host.host.startAppWidgetConfigureActivityForResult(activity, id, 0, REQUEST_CONFIGURE, null)
+            host.host.startAppWidgetConfigureActivityForResult(activity, id, 0, REQUEST_CONFIGURE, PendingIntentLauncher.options())
         }.isSuccess
         if (!ok) finish(RebindOutcome.Failed)
     }

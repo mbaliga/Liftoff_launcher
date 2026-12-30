@@ -3,6 +3,7 @@ package com.bos.sphere
 import android.app.Application
 import com.bos.sphere.core.quality.CrashFreeLedger
 import com.bos.sphere.core.quality.DebugStrictMode
+import com.bos.sphere.feature.homewidgets.HomeWidgets
 import dev.aarso.crashrecovery.CrashRecovery
 import java.io.File
 
@@ -33,6 +34,15 @@ class LiftoffApplication : Application() {
             }.apply { name = "liftoff-signal-force-reset"; isDaemon = true }.start()
         }
         runCatching { wireCrashFreeLedger(File(filesDir, "crash-reports")) }
+        // Liftoff's own home screen widgets: their sources run whenever the process does, also when Android starts it only for the notification listener.
+        runCatching { HomeWidgets.init(this, MainActivity::class.java) }
+        runCatching { com.bos.sphere.ui.DigestWidget.startIfPlaced(this) }
+    }
+
+    /** The widgets' layouts follow the text size. */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        HomeWidgets.onFontScale(this, newConfig.fontScale)
     }
 
     companion object {

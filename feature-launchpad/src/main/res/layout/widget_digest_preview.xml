@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview (sample content): the digest with three apps. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/digest_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_digest_bg"
+    android:clipToOutline="true"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/digest_title"
+                android:text="@string/digest_preview_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/digest_ink_bright"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/digest_summary"
+                android:text="@string/digest_preview_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/digest_ink_dim"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/digest_switch"
+            android:text="@string/digest_preview_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_digest_switch"
+            android:gravity="center"
+            android:maxLines="1"
+            android:minWidth="64dp"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/digest_ink_bright"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/digest_row0" style="@style/DigestWidgetRow" android:text="@string/digest_preview_row0" />
+    <TextView android:id="@+id/digest_row1" style="@style/DigestWidgetRow" android:text="@string/digest_preview_row1" />
+    <TextView android:id="@+id/digest_row2" style="@style/DigestWidgetRow" android:text="@string/digest_preview_row2" />
+    <TextView android:id="@+id/digest_row3" style="@style/DigestWidgetRow" android:text="@string/digest_preview_row3" />
+</LinearLayout>
