@@ -15,7 +15,7 @@
         android:id="@+id/digest_title"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:autoSizeMaxTextSize="16sp"
+        android:autoSizeMaxTextSize="13sp"
         android:autoSizeMinTextSize="12sp"
         android:autoSizeTextType="uniform"
         android:ellipsize="end"

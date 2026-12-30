@@ -19,6 +19,12 @@
         android:textColor="@color/digest_ink_bright"
         android:textSize="14sp" />
 
+    <!-- Takes the spare height. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <TextView
         android:id="@+id/digest_summary"
         android:layout_width="match_parent"

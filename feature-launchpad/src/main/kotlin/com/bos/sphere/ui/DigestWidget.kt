@@ -103,21 +103,21 @@ object DigestWidget {
     fun views(context: Context, model: DigestWidgetModel, widgetId: Int, shown: Boolean): RemoteViews =
         RemoteViews(DigestSize.entries.associate { it.key(context.resources.configuration.fontScale) to views(context, model, widgetId, shown, it) })
 
-    internal fun views(context: Context, model: DigestWidgetModel, widgetId: Int, shown: Boolean, size: DigestSize): RemoteViews = RemoteViews(context.packageName, size.layout).apply {
+    internal fun views(context: Context, model: DigestWidgetModel, widgetId: Int, shown: Boolean, size: DigestSize): RemoteViews = RemoteViews(context.packageName, if (size.layout == R.layout.widget_digest && model.rows.isEmpty()) R.layout.widget_digest_state else size.layout).apply {
         if (size == DigestSize.Tiny) setTextViewText(R.id.digest_title, model.summary)
         else {
             setTextViewText(R.id.digest_title, model.title)
             setTextViewText(R.id.digest_summary, model.summary)
         }
-        val titles = shown && size.layout == R.layout.widget_digest
+        val full = size.layout == R.layout.widget_digest && model.rows.isNotEmpty()
+        val titles = shown && full
         val lines = if (titles) model.rows else model.apps
-        if (size.rows > 0) rowIds.take(if (size == DigestSize.NarrowTall) 3 else rowIds.size).forEachIndexed { i, id ->
+        if (full || size == DigestSize.NarrowTall) rowIds.take(if (full) rowIds.size else 3).forEachIndexed { i, id ->
             val text = lines.getOrNull(i)?.takeIf { i < size.rows }
             setTextViewText(id, text ?: "")
             setViewVisibility(id, if (text == null) View.GONE else View.VISIBLE)
         }
-        if (size.layout == R.layout.widget_digest) {
-            setViewVisibility(R.id.digest_switch, if (model.rows.isEmpty()) View.GONE else View.VISIBLE)
+        if (full) {
             setTextViewText(R.id.digest_switch, L10n.tr(if (shown) "Hide" else "Show"))
             setOnClickPendingIntent(R.id.digest_switch, DigestWidgetProvider.switchIntent(context, widgetId, !shown))
         }

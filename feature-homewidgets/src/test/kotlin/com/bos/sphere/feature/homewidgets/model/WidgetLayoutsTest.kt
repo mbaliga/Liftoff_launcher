@@ -137,7 +137,7 @@ class WidgetLayoutsTest {
 
     private fun dp(value: String?): Float = when {
         value == null -> 0f
-        value == "@dimen/hw_padding" -> 12f
+        value == "@dimen/hw_padding" -> 11f
         value == "@dimen/hw_touch" -> 48f
         value.endsWith("dp") -> value.removeSuffix("dp").toFloat()
         else -> throw AssertionError("unknown dimension $value")

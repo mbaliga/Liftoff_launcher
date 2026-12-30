@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Inner padding of every widget card. -->
-    <dimen name="hw_padding">12dp</dimen>
+    <dimen name="hw_padding">11dp</dimen>
     <!-- Every tappable pad, control and row is at least this tall and wide. -->
     <dimen name="hw_touch">48dp</dimen>
     <dimen name="hw_glyph">20dp</dimen>

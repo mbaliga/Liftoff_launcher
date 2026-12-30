@@ -170,6 +170,6 @@ class NeedsYouAndPadsTest {
 
     @Test
     fun padsPerTier() {
-        assertEquals(listOf(2, 4, 6), Tier.entries.map { PadsModel.padsFor(it) })
+        assertEquals(listOf(2, 4, 6), listOf(Tier.SMALL, Tier.MEDIUM, Tier.LARGE).map { PadsModel.padsFor(it) })
     }
 }

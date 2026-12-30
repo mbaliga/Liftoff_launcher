@@ -150,15 +150,4 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/hw_ny_footer"
-        android:text="@string/hw_preview_asof"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="@color/hw_ink_dim"
-        android:textSize="12sp" />
 </LinearLayout>

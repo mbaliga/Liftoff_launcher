@@ -63,8 +63,8 @@ internal object Renderers {
 
     private fun time(c: Context, millis: Long): String = DateFormat.getTimeFormat(c).format(Date(millis))
 
-    /** "at 8:15", which never breaks across lines. */
-    private fun asOf(c: Context, millis: Long) = c.getString(R.string.hw_as_of, time(c, millis)).replace(' ', '\u00A0')
+    /** "at 8:15 AM"; the time itself never breaks across lines. */
+    private fun asOf(c: Context, millis: Long) = c.getString(R.string.hw_as_of, time(c, millis).replace(' ', '\u00A0'))
 
     /** The smallest size: the most important words, one sentence. */
     private fun tiny(c: Context, vararg parts: String?) = layout(c, R.layout.hw_tiny).apply {
@@ -278,7 +278,7 @@ internal object Renderers {
             }
             when (tier) {
                 Tier.TINY -> Unit
-                Tier.SMALL -> setTextViewText(R.id.hw_np_sub, listOfNotNull(word, if (t.title != null) app else null, asOf).joinToString(" · "))
+                Tier.SMALL -> setTextViewText(R.id.hw_np_sub, listOfNotNull(if (t.title != null) app else null, "$word $asOf").joinToString(" · "))
                 Tier.NARROW -> {
                     setTextViewText(R.id.hw_np_state, word)
                     setTextViewText(R.id.hw_np_asof, asOf)

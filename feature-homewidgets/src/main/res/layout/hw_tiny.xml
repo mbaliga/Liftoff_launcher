@@ -14,11 +14,11 @@
         android:id="@+id/hw_tiny_text"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:autoSizeMaxTextSize="16sp"
+        android:autoSizeMaxTextSize="14sp"
         android:autoSizeMinTextSize="12sp"
         android:autoSizeTextType="uniform"
         android:ellipsize="end"
-        android:maxLines="3"
+        android:maxLines="4"
         android:textColor="@color/hw_ink_bright"
         android:gravity="start|center_vertical"
         android:includeFontPadding="false" />
