@@ -5,7 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
-import android.util.Log
+import android.content.Intent
 import android.widget.RemoteViews
 import com.bos.sphere.core.data.CornerActionId
 import com.bos.sphere.feature.homewidgets.model.WidgetKind
@@ -28,8 +28,6 @@ object HomeWidgets {
      */
     const val EXTRA_ACTION = "com.bos.sphere.extra.ACTION"
     val OPEN_COMMS: String = CornerActionId.Notifications.name
-
-    private const val TAG = "LiftoffWidgets"
 
     @Volatile
     private var homeActivity: ComponentName? = null
@@ -71,7 +69,13 @@ object HomeWidgets {
         executor.execute { which.forEach { draw(app, it, ids(app, it), force = true) } }
     }
 
-    internal fun homeComponent(context: Context): ComponentName? =
+    /** Opens Liftoff's home, or Comms on it. */
+    internal fun homeIntent(context: Context, comms: Boolean): Intent? = homeComponent(context)?.let { home ->
+        Intent(Intent.ACTION_MAIN).setComponent(home).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .apply { if (comms) putExtra(EXTRA_ACTION, OPEN_COMMS) }
+    }
+
+    private fun homeComponent(context: Context): ComponentName? =
         homeActivity ?: context.packageManager.getLaunchIntentForPackage(context.packageName)?.component
 
     internal fun providerClass(kind: WidgetKind): Class<out AppWidgetProvider> = when (kind) {
@@ -101,8 +105,7 @@ object HomeWidgets {
         val manager = AppWidgetManager.getInstance(context)
         val drawn: List<Pair<Int, Drawn>> = try {
             Renderers.render(context, kind, ids)
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "Couldn't draw $kind", e)
+        } catch (_: RuntimeException) {
             ids.map { it to Drawn(Renderers.error(context, it), "error") }
         }
         for ((id, d) in drawn) {
@@ -110,7 +113,6 @@ object HomeWidgets {
             if (!force && same) continue
             runCatching { manager.updateAppWidget(id, d.views) }
                 .onSuccess { synchronized(lastDrawn) { lastDrawn[id] = d.key } }
-                .onFailure { Log.w(TAG, "updateAppWidget failed for $kind", it) }
         }
     }
 

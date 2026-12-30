@@ -122,16 +122,14 @@ object DigestWidget {
             setOnClickPendingIntent(R.id.digest_switch, DigestWidgetProvider.switchIntent(context, widgetId, !shown))
         }
         setContentDescription(R.id.digest_root, "${model.title}. ${model.summary}")
-        open(context, model)?.let { setOnClickPendingIntent(R.id.digest_root, it) }
+        open(context)?.let { setOnClickPendingIntent(R.id.digest_root, it) }
     }
 
-    /** Opens Comms (the launcher's own action extra), or the notification access setting while access is off. No content in the intent. */
-    private fun open(context: Context, model: DigestWidgetModel): PendingIntent? {
-        val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        if (model.needsAccess) return PendingIntent.getActivity(context, 1, SphereNotificationListener.notificationAccessIntent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)
+    /** Opens Comms (the launcher's own action extra). While access is off, Comms is where it is explained and asked for (CFG-07). No content in the intent. */
+    private fun open(context: Context): PendingIntent? {
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("com.bos.sphere.extra.ACTION", CornerActionId.Notifications.name)
-        return PendingIntent.getActivity(context, 0, launch, flags)
+        return PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 
     private fun view(context: Context, items: List<HubNotification>, now: Long, zone: ZoneId): LaunchpadView {

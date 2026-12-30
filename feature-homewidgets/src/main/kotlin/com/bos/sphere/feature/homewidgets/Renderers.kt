@@ -231,7 +231,7 @@ internal object Renderers {
             val views = when (view) {
                 NowPlayingView.NotConnected -> state(
                     c, R.drawable.hw_ic_link_off, c.getString(R.string.hw_access_off_title), c.getString(R.string.hw_access_off_short), c.getString(R.string.hw_np_off_body),
-                    Taps.notificationAccess(c, id),
+                    Taps.openHome(c, id, comms = true),
                 )
                 NowPlayingView.Nothing -> state(
                     c, R.drawable.hw_ic_note, c.getString(R.string.hw_np_nothing_title), "", c.getString(R.string.hw_np_nothing_body),
@@ -329,7 +329,7 @@ internal object Renderers {
             val views = when (large) {
                 NeedsYouView.NotConnected -> state(
                     c, R.drawable.hw_ic_link_off, c.getString(R.string.hw_access_off_title), c.getString(R.string.hw_access_off_short), c.getString(R.string.hw_ny_off_body),
-                    Taps.notificationAccess(c, id),
+                    Taps.openHome(c, id, comms = true),
                 )
                 NeedsYouView.Connecting -> state(
                     c, R.drawable.hw_ic_clock, c.getString(R.string.hw_ny_connecting_title), "", c.getString(R.string.hw_ny_connecting_body),

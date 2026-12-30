@@ -17,18 +17,12 @@ import com.bos.sphere.feature.homewidgets.model.WidgetAction
 internal object Taps {
     private const val FLAGS = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 
-    /** Liftoff's home, optionally with Comms open. */
-    fun openHome(c: Context, id: Int, comms: Boolean): PendingIntent? {
-        val home = HomeWidgets.homeComponent(c) ?: return null
-        val intent = Intent(Intent.ACTION_MAIN).setComponent(home)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        if (comms) intent.putExtra(HomeWidgets.EXTRA_ACTION, HomeWidgets.OPEN_COMMS)
-        return PendingIntent.getActivity(c, WidgetAction.requestCode(id, WidgetAction.OPEN), intent, FLAGS)
-    }
-
-    /** The system's notification-access setting for Liftoff. */
-    fun notificationAccess(c: Context, id: Int): PendingIntent =
-        tap(c, id, WidgetAction.OPEN, WidgetTapActivity.ACTION_ACCESS) {}
+    /**
+     * Liftoff's home, optionally with Comms open. With notification access off, Comms explains what the
+     * access is for before Android's own page opens (CFG-07), so "Tap to allow" goes there too.
+     */
+    fun openHome(c: Context, id: Int, comms: Boolean): PendingIntent? =
+        HomeWidgets.homeIntent(c, comms)?.let { PendingIntent.getActivity(c, WidgetAction.requestCode(id, WidgetAction.OPEN), it, FLAGS) }
 
     /**
      * An app by package: its main activity in the profile with [userSerial] (null: Liftoff's own

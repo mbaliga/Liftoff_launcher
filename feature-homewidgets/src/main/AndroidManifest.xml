@@ -87,7 +87,7 @@
             android:name="com.bos.sphere.feature.homewidgets.WidgetActionReceiver"
             android:exported="false" />
 
-        <!-- Taps that open another app or a system setting: checks the target, starts it, finishes. -->
+        <!-- Taps that open another app: checks the target, starts it, finishes. -->
         <activity
             android:name="com.bos.sphere.feature.homewidgets.WidgetTapActivity"
             android:excludeFromRecents="true"

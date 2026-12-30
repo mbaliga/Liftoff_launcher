@@ -21,7 +21,8 @@ The first five are `:feature-homewidgets`. The digest is `DigestWidget.kt` in `:
   with the text size, so large text gets a simpler layout and not a cut one.
 - **Refresh.** No timer and no alarm. Liftoff redraws when the data changes, while its process runs. Values that can grow old print their
   time ("at 8:15"). The digest looks at the clock only while something is due.
-- **Taps.** Explicit, immutable intents to Liftoff's own parts, which check the target before they open it. Nothing deletes or sends.
+- **Taps.** Explicit, immutable intents to Liftoff's own parts, which check the target before they open it. "Tap to allow" opens Comms, which explains the
+  access before it asks. Nothing deletes or sends.
 - **States.** Access off, starting, nothing playing, nothing waiting, no apps picked, no reading: each has its own words. Made-up content is only
   in the picker previews.
 - **Languages.** The five widgets' texts are in English only. The digest uses Liftoff's own eight languages.
