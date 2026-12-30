@@ -173,6 +173,10 @@ Nothing here has been confirmed on a device. Compare every item with the owner's
 - [ ] HOM-16, NFR-05, NFR-14: 10 minutes on the home with a living wallpaper plus Breathing dots against both slots None, screen on: note the battery difference. Dev options > Profile GPU rendering stays under the 16 ms line. Lock the phone and switch to another app: no frames are drawn (the clock stops). Remove animations on: every item is one still picture at the current level.
 - [ ] HOM-16: Settings backdrop "Background, dimmed" shows the chosen items still, dimmed, behind Ground Control; "Pitch black" stays black.
 - [ ] HOM-16: Intensity Subtle is visibly fainter than Normal for every item.
+- [ ] HOM-16 (Music visualizer): with "Move to the sound" off, play a track: the wallpaper moves; pause: it settles within a few seconds. Nothing asks for a permission.
+- [ ] HOM-16, CFG-07 (Music visualizer): turn "Move to the sound" on: Liftoff's explanation comes first, then the system's question. Allow it and play music in Runout, Spotify and YouTube, on the speaker, wired and Bluetooth: bars and beats follow the sound. Note any delay, and whether the green microphone dot shows and when it goes. Refuse it: the switch goes back to off and the wallpaper still moves.
+- [ ] HOM-16, NFR-05 (Music visualizer): 10 minutes on the home with music and each design against Solid colour, screen on: note the battery difference and any dropped frames. Open another app, then lock the phone: the green dot goes and no frames are drawn. Battery saver: visibly simpler and slower.
+- [ ] HOM-16, NFR-14, NFR-15 (Music visualizer): clock and labels stay readable over each design at a loud moment, dark and light theme, upright and sideways; Remove animations on: one still picture; Album cover colours follow the playing track.
 - [ ] NFR-13: with TalkBack on, the home and Radar announce the signal once ("Signal: good, Wi-Fi") and the background is not focusable.
 ## Recents panel (wave 15, STR-14)
 
