@@ -10,10 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: a1, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest --tests *Settings* --tests *CalmStyle* --tests *Backup* --tests *Studio* --tests *Looks* --tests *Themes*" }
-          - { n: a2, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest --tests *AppSmokeTest* --tests *Tour* --tests *GlanceSmokeTest* --tests *FixedBackdrop* --tests *A11y*" }
-          - { n: b1, ref: claude/clever-mccarthy-804ej7, t: ":app:testDebugUnitTest --tests *Settings* --tests *CalmStyle* --tests *Backup* --tests *Studio* --tests *Looks* --tests *Themes*" }
-          - { n: b2, ref: claude/clever-mccarthy-804ej7, t: ":app:testDebugUnitTest --tests *AppSmokeTest* --tests *Tour* --tests *GlanceSmokeTest* --tests *FixedBackdrop* --tests *A11y*" }
+          - { n: a1, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest" }
+          - { n: a2, ref: ci/now-liftoff2, t: ":app:testDebugUnitTest" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, ref: "${{ matrix.ref }}" }
@@ -23,7 +21,7 @@ jobs:
       - if: always()
         env: { TOKEN: "${{ github.token }}" }
         run: |
-          grep -l "<failure\|<error" */build/test-results/testDebugUnitTest/*.xml 2>/dev/null | xargs -r -I{} cp {} out/
+          mkdir -p out/x; cp app/build/test-results/testDebugUnitTest/*.xml out/x/
           mkdir -p out/shots; cp app/build/screenshots/*look*.png app/build/screenshots/*indicator*.png out/shots/ 2>/dev/null || true
           cd out; tail -c 100000 build.txt > b && mv b build.txt; git init -q -b ci/now-liftoff-${{ matrix.n }}; git config user.name ci; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add -A; git commit -qm "Run"; git push -fq "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci/now-liftoff-${{ matrix.n }}
