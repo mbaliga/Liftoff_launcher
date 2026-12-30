@@ -18,6 +18,7 @@ class PermissionConsumersW58AuditTest {
         "android.permission.QUERY_ALL_PACKAGES" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/ActionRunner.kt", "queryIntentActivities"),
         "android.permission.REQUEST_DELETE_PACKAGES" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/AppUninstall.kt", "ACTION_DELETE"),
         "android.permission.RECORD_AUDIO" to Consumer("feature-grid/src/main/kotlin/com/bos/sphere/feature/grid/VoiceEntry.kt", "RECORD_AUDIO"),
+        "android.permission.MODIFY_AUDIO_SETTINGS" to Consumer("core-signals/src/main/kotlin/com/bos/sphere/core/signals/MusicSource.kt", "Visualizer(OUTPUT_MIX)"),
         "android.permission.PACKAGE_USAGE_STATS" to Consumer("core-signals/src/main/kotlin/com/bos/sphere/core/signals/Recents.kt", "UsageStatsManager"),
         "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/NotificationManager.kt", "NotificationListenerService"),
         "com.bos.sphere.permission.READ_SEARCH" to Consumer("feature-search/src/main/kotlin/com/bos/sphere/feature/search/palette/ThirdPartyProviders.kt", "READ_SEARCH"),

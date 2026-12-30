@@ -205,6 +205,8 @@ class StudioSchemaW56Test {
         )
         // ---- LOOK > Wallpaper
         val kinds = WallpaperKind.entries.map { Opt(it.id, it.label) }
+        val visualizers = VisualizerStyle.entries.map { Opt(it.id, it.label) }
+        val visualizerInks = VisualizerColours.entries.map { Opt(it.id, it.label) }
         val bgSlot1 = BgItem.entries.filter { it == BgItem.None || it.living }.map { Opt(it.id, it.label) }
         val bgSlot2 = BgItem.entries.filter { it == BgItem.None || !it.living }.map { Opt(it.id, it.label) }
         add(
@@ -215,6 +217,9 @@ class StudioSchemaW56Test {
             Fd("wpGlanceAngle", "Gradient angle", "int", min = 0.0, max = 359.0, step = 15.0, unit = "deg", showWhen = "wpGlanceKind" to listOf("gradient")),
             Fd("bgSlot1", "Signal wallpaper", "enum", options = bgSlot1, showWhen = "wpGlanceKind" to listOf("live")),
             Fd("bgSlot2", "Signal effect", "enum", options = bgSlot2, showWhen = "wpGlanceKind" to listOf("live")),
+            Fd("wpGlanceMusic", "Music visualizer", "enum", options = visualizers, showWhen = "wpGlanceKind" to listOf("music")),
+            Fd("wpGlanceMusicInk", "Visualizer colours", "enum", options = visualizerInks, showWhen = "wpGlanceKind" to listOf("music")),
+            Fd("musicHear", "Move to the sound", "bool", advanced = true, showWhen = "wpGlanceKind" to listOf("music")),
         )
         l += pic("wpGlance", "Glance", "wpGlanceKind")
         add(
@@ -226,6 +231,8 @@ class StudioSchemaW56Test {
             Fd("wpPagesAngle", "Gradient angle", "int", min = 0.0, max = 359.0, step = 15.0, unit = "deg", scene = "pages", showWhen = "wpPagesKind" to listOf("gradient")),
             Fd("wpPagesSlot1", "Signal wallpaper", "enum", options = bgSlot1, scene = "pages", showWhen = "wpPagesKind" to listOf("live")),
             Fd("wpPagesSlot2", "Signal effect", "enum", options = bgSlot2, scene = "pages", showWhen = "wpPagesKind" to listOf("live")),
+            Fd("wpPagesMusic", "Music visualizer", "enum", options = visualizers, scene = "pages", showWhen = "wpPagesKind" to listOf("music")),
+            Fd("wpPagesMusicInk", "Visualizer colours", "enum", options = visualizerInks, scene = "pages", showWhen = "wpPagesKind" to listOf("music")),
         )
         l += pic("wpPages", "Pages", "wpPagesKind").map { Fd(it.key, it.label, it.type, scene = "pages", options = it.options, min = it.min, max = it.max, step = it.step, unit = it.unit, advanced = it.advanced, deviceBound = it.deviceBound, showWhen = it.showWhen) }
         // ---- LOOK > Calm style (signal and battery)
@@ -321,7 +328,7 @@ class StudioSchemaW56Test {
         Corner.entries.firstOrNull { key == "corners." + it.name }?.let { return "Corners/Hotspots" } // wave 59: the Hotspots editor edits every corner
         HomeGesture.entries.firstOrNull { key == "gestures." + it.name }?.let { return (if (it.kind == GestureKind.Motion) "Motion/" else "Gestures/") + it.label }
         if (key.startsWith("dock.")) return "Desktop & dock/Dock"
-        if (key.startsWith("wpGlance") || key == "bgSlot1" || key == "bgSlot2") return "Home/Glance wallpaper"
+        if (key.startsWith("wpGlance") || key == "bgSlot1" || key == "bgSlot2" || key == "musicHear") return "Home/Glance wallpaper"
         if (key == "wpPagesSame") return "Home/Pages use the same wallpaper as Glance"
         if (key.startsWith("wpPages")) return "Home/Pages wallpaper"
         return APP_ROWS[key] ?: error("$key has no app Settings row in appRowOf: name the row that edits it")

@@ -54,7 +54,7 @@ import com.bos.sphere.core.signals.SignalState
 
 /**
  * HOM-16, PAL-24, CFG-17 (wave 15, wave 26): Ground Control > Home > Glance wallpaper / Pages wallpaper. [surface] picks which
- * of the two wallpapers the pane edits. A wallpaper is exactly one of three kinds: a solid colour (the shared [ColorPicker]), a
+ * of the two wallpapers the pane edits. A wallpaper is exactly one kind, among them a solid colour (the shared [ColorPicker]), a
  * two-stop linear gradient (two colours, an angle, a preview) or a live wallpaper (two slot pickers: at most one living
  * wallpaper plus an effect, with a live thumbnail on every option, a "Preview signal" control that only changes what the pane shows,
  * and the Intensity). While the pages share the Glance wallpaper, the Pages pane only says so and shows it.
@@ -81,6 +81,10 @@ fun BackgroundPane(prefs: LauncherPrefs, surface: WallpaperSurface = WallpaperSu
             WallpaperKind.Gradient -> GradientEditor(wp.gradient) { g -> edit { it.copy(gradient = g) } }
             WallpaperKind.System -> SystemEditor(wp) { n -> edit { n } }
             WallpaperKind.Picture -> PictureEditor(surface, wp, { n -> edit { n } }) { name -> Thread { PictureFiles.delete(ctx, name) }.start() }
+            WallpaperKind.Music -> MusicVisualizerEditor(
+                wp.music, prefs.musicHear, prefs.radarIntensity,
+                { s -> edit { it.copy(music = s) } }, { v -> update { it.copy(musicHear = v) } }, { v -> update { it.copy(radarIntensity = v) } },
+            )
             WallpaperKind.Live -> LiveWallpaperEditor(
                 wp.live, prefs.radarIntensity, prefs.radarBrightnessSource,
                 { c -> edit { it.copy(live = c) } }, { v -> update { it.copy(radarIntensity = v) } }, { v -> update { it.copy(radarBrightnessSource = v) } },
@@ -138,6 +142,7 @@ private fun LiveWallpaperEditor(
 internal fun WallpaperPreview(w: Wallpaper, intensity: RadarIntensity, modifier: Modifier = Modifier) {
     when (w.kind) {
         WallpaperKind.Live -> BackgroundPreview(w.live, SignalForce.Good, intensity, modifier)
+        WallpaperKind.Music -> MusicVisualizerPreview(w.music, intensity, modifier)
         WallpaperKind.Picture -> Box(modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(14.dp)).background(Color.Black).semantics { contentDescription = L10n.tr("Preview") }) { PictureWallpaper(w, play = false) }
         WallpaperKind.System -> Box(modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xFF202028)).semantics { contentDescription = L10n.tr("Preview") }, contentAlignment = Alignment.Center) {
             Text(L10n.tr("Your system wallpaper shows here"), color = HyleColors.InkDim, fontSize = 12.sp)

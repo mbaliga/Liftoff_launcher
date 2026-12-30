@@ -132,6 +132,8 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             .putLong("wpPagesFrom", next.pagesGradFrom).putLong("wpPagesTo", next.pagesGradTo).putInt("wpPagesAngle", next.pagesGradAngle)
             .putString("wpPagesSlot1", next.pagesSlot1.id).putString("wpPagesSlot2", next.pagesSlot2.id)
             .also { WallpaperPictureKeys.write(it, "wpGlance", next.glancePicture, next.glanceSystemDim); WallpaperPictureKeys.write(it, "wpPages", next.pagesPicture, next.pagesSystemDim) }
+            .putString("wpGlanceMusic", next.glanceMusic.style.id).putString("wpGlanceMusicInk", next.glanceMusic.colours.id)
+            .putString("wpPagesMusic", next.pagesMusic.style.id).putString("wpPagesMusicInk", next.pagesMusic.colours.id).putBoolean("musicHear", next.musicHear)
             .putString("radarIntensity", next.radarIntensity.name).putString("radarBrightnessSource", next.radarBrightnessSource.name)
             .putString("radarSignalForce", next.radarSignalForce.name).putString("radarBackground", next.radarBackground.name)
             .putBoolean("radarMicOnHeadset", next.radarMicOnHeadset)
@@ -241,6 +243,9 @@ class LauncherPrefsStore internal constructor(private val sp: SharedPreferences,
             pagesSlot1 = pagesBg.slot1, pagesSlot2 = pagesBg.slot2,
             glancePicture = WallpaperPictureKeys.readPicture(sp, "wpGlance"), pagesPicture = WallpaperPictureKeys.readPicture(sp, "wpPages"),
             glanceSystemDim = WallpaperPictureKeys.readDim(sp, "wpGlance"), pagesSystemDim = WallpaperPictureKeys.readDim(sp, "wpPages"),
+            glanceMusic = VisualizerSpec(VisualizerStyle.forId(sp.getString("wpGlanceMusic", null)) ?: d.glanceMusic.style, VisualizerColours.forId(sp.getString("wpGlanceMusicInk", null)) ?: d.glanceMusic.colours),
+            pagesMusic = VisualizerSpec(VisualizerStyle.forId(sp.getString("wpPagesMusic", null)) ?: d.pagesMusic.style, VisualizerColours.forId(sp.getString("wpPagesMusicInk", null)) ?: d.pagesMusic.colours),
+            musicHear = sp.getBoolean("musicHear", d.musicHear),
             homeStyle = enumOr(sp.getString("style", null), d.homeStyle),
             homePages = pagesMode,
             scrollAxis = enumOr(sp.getString("scrollAxis", null), d.scrollAxis),
