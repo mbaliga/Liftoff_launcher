@@ -466,6 +466,19 @@ test('CFG-72: the Signal wallpaper is drawn in the theme colours, not as a place
   assert.ok(Prev.render('glance', Object.assign({}, D, { wpGlanceKind: 'live', bgSlot1: 'none', bgSlot2: 'breathing-dots' })).match(/<circle/g).length > 40, 'the dots');
 });
 
+test('HOM-16: the Music visualizer wallpaper is drawn in its own colours, a different picture for every design', () => {
+  const opts = (k) => ix.byKey[k].options.map((o) => o.id);
+  const seen = new Set();
+  for (const style of opts('wpGlanceMusic')) for (const themeMode of ['Dark', 'Light']) {
+    const svg = Prev.render('glance', Object.assign({}, D, { wpGlanceKind: 'music', wpGlanceMusic: style, wpGlanceMusicInk: 'accent', themeMode, accent: 0xFF112233 }));
+    assert.ok(svg.includes('rgb(17,34,51)'), style + ' uses the accent');
+    assert.ok(!/NaN|undefined|Picture \(placeholder\)/.test(svg), style + ' is drawn whole');
+    if (themeMode === 'Dark') seen.add(svg);
+  }
+  assert.equal(seen.size, opts('wpGlanceMusic').length);
+  assert.ok(Prev.render('glance', Object.assign({}, D, { wpGlanceKind: 'music', wpGlanceMusicInk: 'ember' })).includes('#FF7A3D'));
+});
+
 test('CFG-72: landscape draws the home surfaces wide, with the dock at the side edge the settings say', () => {
   const v = Object.assign({}, D, { 'dock.enabled': 'on', 'dock.edge': 'Left', homePages: 'Paginated' });
   const land = Prev.render('glance', v, { landscape: true });

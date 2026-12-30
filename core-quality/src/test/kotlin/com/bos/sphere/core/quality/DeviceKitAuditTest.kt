@@ -55,6 +55,8 @@ class DeviceKitAuditTest {
             "android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_SPECIAL_USE", "android.permission.POST_NOTIFICATIONS",
             // Wave 43 (radarWeb): the one deliberate addition, for Radar's live web suggestions (docs/decisions/radarWebSuggest.md); not a side effect of the device checks.
             "android.permission.INTERNET",
+            // musicVisualizers: the second deliberate addition, a normal permission Android asks for beside RECORD_AUDIO before the output mix can be drawn (docs/decisions/musicVisualizers.md).
+            "android.permission.MODIFY_AUDIO_SETTINGS",
         ).toSortedSet()
         assertEquals(expected, declared)
     }

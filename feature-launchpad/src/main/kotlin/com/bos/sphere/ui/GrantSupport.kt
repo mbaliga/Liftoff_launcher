@@ -34,7 +34,7 @@ object GrantSupport {
             ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName) == AppOpsManager.MODE_ALLOWED
         }.getOrDefault(false)
         GrantKind.Contacts -> ctx.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
-        GrantKind.Microphone -> ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        GrantKind.Microphone, GrantKind.Music -> ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         GrantKind.Folders -> ctx.contentResolver.persistedUriPermissions.any { it.isReadPermission }
     }
 
@@ -42,7 +42,7 @@ object GrantSupport {
     fun settingsIntent(ctx: Context, kind: GrantKind): Intent? = when (kind) {
         GrantKind.Notifications -> SphereNotificationListener.notificationAccessIntent()
         GrantKind.UsageAccess -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
-        GrantKind.Contacts, GrantKind.Microphone ->
+        GrantKind.Contacts, GrantKind.Microphone, GrantKind.Music ->
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null))
         GrantKind.Folders -> null
     }?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

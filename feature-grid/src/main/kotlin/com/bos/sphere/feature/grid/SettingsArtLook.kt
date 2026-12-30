@@ -332,6 +332,14 @@ object SettingsArtLook {
                 for (i in 0 until 8) { val a = (PI / 4 * i).toFloat(); drawLine(Color.White.copy(alpha = 0.8f), Offset(c.x + dp(6f) * cos(a), c.y + dp(6f) * sin(a)), Offset(c.x + dp(9f) * cos(a), c.y + dp(9f) * sin(a)), dp(1.4f)) }
                 drawCircle(Color.White.copy(alpha = 0.8f), dp(6f), c, style = Stroke(dp(1.3f)))
             }
+            WallpaperKind.Music -> {
+                drawRoundRect(Color(0xFF0B0A1A), o, sz, r)
+                val n = 7; val pitch = sz.width / (n + 1f); val rise = floatArrayOf(0.30f, 0.52f, 0.40f, 0.74f, 0.58f, 0.36f, 0.22f)
+                for (i in 0 until n) {
+                    val x = o.x + pitch * (i + 1); val steps = (rise[i] * 9f).toInt()
+                    for (k in 0..steps) { val y = o.y + sz.height * (0.92f - k * 0.075f); drawLine(ink.accent.copy(alpha = 0.55f + 0.45f * k / 9f), Offset(x - pitch * 0.32f, y + dp(0.7f)), Offset(x + pitch * 0.32f, y - dp(0.7f)), dp(1.5f)) }
+                }
+            }
             WallpaperKind.Picture -> {
                 drawRoundRect(Color(0xFF3A5E8C), o, sz, r)
                 val m = Path().apply {

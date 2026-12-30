@@ -178,6 +178,34 @@
     'radar-sweep': function (a) { return '<path d="M180 370 L 360 300 A 190 190 0 0 1 340 470 Z" fill="' + a + '" fill-opacity="0.16"/>' + circle(180, 370, 120, 'none', 'stroke="' + a + '" stroke-opacity="0.25"') + circle(180, 370, 60, 'none', 'stroke="' + a + '" stroke-opacity="0.25"'); },
   };
 
+  /* The Music visualizer wallpaper: one still moment of each design, drawn simply. The app draws the real ones, moving with the music (docs/decisions/musicVisualizers.md). */
+  function musicInk(id, T, light) {
+    if (id === 'ember') return '#FF7A3D';
+    if (id === 'tide') return '#35C2D6';
+    if (id === 'mono') return light ? '#3A3A44' : '#D6D6E0';
+    return css(T.accent); // Album cover falls back to the accent: Studio plays nothing
+  }
+  function musicArt(style, ink) {
+    var s = '', i, j, a, r, x, y;
+    var level = function (k) { return 0.25 + 0.75 * Math.abs(Math.sin(k * 0.9) * Math.cos(k * 0.37)); };
+    var line = function (pts, w, o, close) { return '<path d="M' + pts.join('L') + (close ? 'Z' : '') + '" fill="none" stroke="' + ink + '" stroke-width="' + w + '" stroke-opacity="' + o + '" stroke-linejoin="round"/>'; };
+    var pt = function (px, py) { return px.toFixed(1) + ' ' + py.toFixed(1); };
+    if (style === 'gantry') {
+      for (i = 0; i < 24; i++) { y = 220 * level(i); s += rect(12 + i * 14, H - 60 - y, 9, y, 2, ink, 'fill-opacity="' + (0.2 + 0.35 * level(i)).toFixed(2) + '"') + rect(12 + i * 14, H - 70 - y, 9, 2, 1, ink, 'fill-opacity="0.8"'); }
+    } else if (style === 'wormhole') {
+      for (i = 0; i < 14; i++) { var ring = []; r = 10 * Math.pow(1.32, i); for (j = 0; j < 40; j++) { a = j / 40 * Math.PI * 2; ring.push(pt(180 + r * 0.8 * (1 + 0.09 * Math.sin(a * 3 + i)) * Math.cos(a), 330 + r * (1 + 0.09 * Math.sin(a * 3 + i)) * Math.sin(a))); } s += line(ring, 1 + i * 0.12, i % 4 === 1 ? 0.75 : 0.35, true); }
+    } else if (style === 'globe') {
+      for (i = 0; i < 260; i++) { y = 1 - 2 * (i + 0.5) / 260; a = i * 2.39996; r = Math.sqrt(1 - y * y); var z = r * Math.sin(a), k = 140 * (1 + 0.16 * level(i * 0.05)); s += circle((180 + k * r * Math.cos(a)).toFixed(1), (330 + k * y).toFixed(1), (0.8 + 0.8 * (z + 1)).toFixed(2), ink, 'fill-opacity="' + (0.15 + 0.35 * (z + 1)).toFixed(2) + '"'); }
+    } else if (style === 'groove') {
+      for (i = 0; i < 22; i++) { var gr = []; r = 60 + i * 15; for (j = 0; j <= 60; j++) { a = j / 60 * Math.PI * 2; gr.push(pt(300 + (r + 4 * level(i + j * 0.6)) * Math.cos(a), 470 + (r + 4 * level(i + j * 0.6)) * Math.sin(a))); } s += line(gr, 1.1, (0.18 + 0.4 * level(i)).toFixed(2), true); }
+    } else if (style === 'cells') {
+      for (j = 0; j < 14; j++) for (i = 0; i < 8; i++) { x = i * 52 + (j % 2 ? 26 : 0); y = j * 52 + 10; var hex = []; for (var q = 0; q < 6; q++) hex.push(pt(x + (24 + 3 * level(i + q)) * Math.cos(q * Math.PI / 3 + 0.5), y + (26 + 3 * level(j + q)) * Math.sin(q * Math.PI / 3 + 0.5))); s += '<path d="M' + hex.join('L') + 'Z" fill="' + ink + '" fill-opacity="' + (0.04 + 0.28 * Math.pow(level(i * 3 + j * 5), 3)).toFixed(2) + '" stroke="' + ink + '" stroke-opacity="0.35" stroke-linejoin="round"/>'; }
+    } else { // slipstream
+      for (i = 0; i < 5; i++) { var rib = []; for (j = 0; j <= 36; j++) { x = j * 10; rib.push(pt(x, 330 + (i - 2) * 26 + (50 + 14 * i) * Math.sin(x / 62 + i * 0.7) * Math.sin(Math.PI * j / 36))); } s += line(rib, 9, 0.10) + line(rib, 1.8, 0.75); }
+    }
+    return s;
+  }
+
   /**
    * The wallpaper layer for the surface ("glance" or "pages"). Returns {defs, body, ink}: ink is the text colour that reads on it.
    * Signal is an approximation in the theme colours; System and Picture are placeholders and the drawing says so on the canvas itself.
@@ -197,6 +225,10 @@
     } else if (kind === 'system') {
       defs = gradientDef(id, 0xFF22384D, 0xFF4A2F55, 70); body = rect(0, 0, W, H, 0, 'url(#' + id + ')') + text(180, 30, 'System live wallpaper shows through (placeholder)', 8.5, 'rgba(255,255,255,0.45)', 'text-anchor="middle"');
       var sd = g(v, P + 'SysDim', 0); if (sd) body += rect(0, 0, W, H, 0, '#000', 'opacity="' + sd / 100 + '"'); base = 0xFF30364F;
+    } else if (kind === 'music') {
+      var ML = !T.dark;
+      base = ML ? 0xFFF3F3F6 : 0xFF000000;
+      body = rect(0, 0, W, H, 0, css(base)) + musicArt(g(v, P + 'Music', 'slipstream'), musicInk(g(v, P + 'MusicInk', 'accent'), T, ML));
     } else { // picture
       var fit = g(v, P + 'PicFit', 'fill'), dim = g(v, P + 'PicDim', 0), inset = fit === 'fit' ? 54 : 0;
       defs = '<pattern id="' + id + '" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#2B2F3A"/><rect width="7" height="14" fill="#323746"/></pattern>';

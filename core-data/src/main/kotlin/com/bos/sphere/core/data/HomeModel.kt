@@ -281,6 +281,10 @@ data class LauncherPrefs(
     val pagesPicture: PictureSpec = PictureSpec(),
     val glanceSystemDim: Int = 0,
     val pagesSystemDim: Int = 0,
+    // --- musicVisualizers: which drawing moves with the music, per surface, and whether it may move to the sound itself (needs the microphone permission; off = it only knows that music plays)
+    val glanceMusic: VisualizerSpec = VisualizerSpec(),
+    val pagesMusic: VisualizerSpec = VisualizerSpec(),
+    val musicHear: Boolean = false,
 
     // --- search
     val webEngine: WebEngine = WebEngine.DuckDuckGo,

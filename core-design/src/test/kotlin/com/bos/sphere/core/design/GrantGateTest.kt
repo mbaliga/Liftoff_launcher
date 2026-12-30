@@ -23,7 +23,7 @@ class GrantGateTest {
     }
 
     @Test fun CFG_07_coversNotificationUsageContactsFoldersAndMicrophone() {
-        assertEquals(5, GrantKind.entries.size)
+        assertEquals(6, GrantKind.entries.size)
         assertTrue(GrantGateLogic.opensSettingsPage(GrantKind.Notifications))
         assertTrue(GrantGateLogic.opensSettingsPage(GrantKind.UsageAccess))
         assertFalse(GrantGateLogic.opensSettingsPage(GrantKind.Contacts))
