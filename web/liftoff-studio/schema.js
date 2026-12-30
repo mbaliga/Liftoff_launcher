@@ -2359,7 +2359,8 @@ window.LIFTOFF_SCHEMA = {
       "scope": "settings",
       "options": [
         {"id": "Signal", "label": "Signal"},
-        {"id": "Battery", "label": "Battery"}
+        {"id": "Battery", "label": "Battery"},
+        {"id": "Concentration", "label": "Concentration"}
       ],
       "default": "Signal",
       "scene": "glance"
@@ -2661,7 +2662,9 @@ window.LIFTOFF_SCHEMA = {
       "options": [
         {"id": "Fixed", "label": "Fixed"},
         {"id": "Battery", "label": "Battery"},
-        {"id": "Signal", "label": "Signal"}
+        {"id": "Signal", "label": "Signal"},
+        {"id": "ConcentrationDims", "label": "Dims as I concentrate"},
+        {"id": "ConcentrationLights", "label": "Brightens as I concentrate"}
       ],
       "default": "Fixed",
       "scene": "radar"

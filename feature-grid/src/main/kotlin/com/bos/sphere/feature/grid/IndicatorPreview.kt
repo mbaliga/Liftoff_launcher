@@ -39,7 +39,7 @@ const val INDICATOR_PREVIEW_TAG = "indicator-preview"
 fun IndicatorPreview(prefs: LauncherPrefs, modifier: Modifier = Modifier, initialLevel: Float = 1f) {
     var level by remember { mutableFloatStateOf(initialLevel) }
     val reading = IndicatorPreviewReading.of(prefs.indicatorMetric, level)
-    val color = IndicatorColors.argb(reading, prefs.indicatorLow, prefs.indicatorMid, prefs.indicatorHigh, prefs.indicatorIdle, false)
+    val color = IndicatorColors.forMetric(prefs.indicatorMetric, reading, prefs.indicatorLow, prefs.indicatorMid, prefs.indicatorHigh, prefs.indicatorIdle)
     Column(modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(12.dp)).background(Color.Black).testTag(INDICATOR_PREVIEW_TAG)) {
             val style = CalmStyles.resolve(prefs.calmStyle, WallpaperKind.Live)
@@ -49,10 +49,7 @@ fun IndicatorPreview(prefs: LauncherPrefs, modifier: Modifier = Modifier, initia
                 modifier = Modifier.fillMaxSize(), low = prefs.indicatorLow, mid = prefs.indicatorMid,
             )
             if (CalmStyles.showsRegular(style, prefs.calmAlsoRegular)) {
-                val sim = IndicatorPreviewReading.of(prefs.indicatorMetric, level)
-                val other = IndicatorPreviewReading.of(if (prefs.indicatorMetric == IndicatorMetric.Signal) IndicatorMetric.Battery else IndicatorMetric.Signal, level)
-                val (sig, bat) = if (prefs.indicatorMetric == IndicatorMetric.Signal) sim to other else other to sim
-                RegularIndicators(sig, bat, dark = true, modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp), low = prefs.indicatorLow)
+                RegularIndicators(IndicatorPreviewReading.of(IndicatorMetric.Signal, level), IndicatorPreviewReading.of(IndicatorMetric.Battery, level), dark = true, modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp), low = prefs.indicatorLow)
             }
         }
         LabeledSlider(L10n.tr("Simulated level"), level, 0f..1f, "${(level * 100).toInt()}%") { level = it }

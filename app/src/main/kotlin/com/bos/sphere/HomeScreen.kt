@@ -811,7 +811,13 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     val batterySource = remember { IndicatorSource(context).also { it.setMetric(com.bos.sphere.core.data.IndicatorMetric.Battery) } }
     val signalReading by signalSource.reading.collectAsStateWithLifecycle()
     val batteryReading by batterySource.reading.collectAsStateWithLifecycle()
-    val reading = if (prefs.indicatorMetric == com.bos.sphere.core.data.IndicatorMetric.Battery) batteryReading else signalReading
+    val concentrationSource = remember { IndicatorSource(context).also { it.setMetric(com.bos.sphere.core.data.IndicatorMetric.Concentration) } } // ebbflowNow
+    val concentrationReading by concentrationSource.reading.collectAsStateWithLifecycle()
+    val reading = when (prefs.indicatorMetric) {
+        com.bos.sphere.core.data.IndicatorMetric.Battery -> batteryReading
+        com.bos.sphere.core.data.IndicatorMetric.Signal -> signalReading
+        com.bos.sphere.core.data.IndicatorMetric.Concentration -> concentrationReading
+    }
     val glanceStyle = com.bos.sphere.core.data.CalmStyles.resolve(prefs.calmStyle, prefs.wallpaper(com.bos.sphere.core.data.WallpaperSurface.Glance).kind)
     val pagesStyle = com.bos.sphere.core.data.CalmStyles.resolve(prefs.calmStyle, prefs.wallpaper(com.bos.sphere.core.data.WallpaperSurface.Pages).kind)
     val regularShown = com.bos.sphere.core.data.CalmStyles.showsRegular(glanceStyle, prefs.calmAlsoRegular)
@@ -820,7 +826,11 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
     val needBattery = regularShown || (ambientNeeded && prefs.indicatorMetric == com.bos.sphere.core.data.IndicatorMetric.Battery)
     androidx.lifecycle.compose.LifecycleStartEffect(needSignal) { if (needSignal) signalSource.start(); onStopOrDispose { signalSource.stop() } }
     androidx.lifecycle.compose.LifecycleStartEffect(needBattery) { if (needBattery) batterySource.start(); onStopOrDispose { batterySource.stop() } }
-    val indicatorTarget = IndicatorColors.argb(reading, prefs.indicatorLow, prefs.indicatorMid, prefs.indicatorHigh, prefs.indicatorIdle, false)
+    // ebbflowNow: read only while the calm style or a living wallpaper follows it; also what decides whether a made-up headset is named on the home.
+    val needConcentration = (ambientNeeded && prefs.indicatorMetric == com.bos.sphere.core.data.IndicatorMetric.Concentration) || (prefs.radarBrightnessSource.concentration &&
+        com.bos.sphere.core.data.WallpaperSurface.entries.any { prefs.wallpaper(it).kind == com.bos.sphere.core.data.WallpaperKind.Live })
+    androidx.lifecycle.compose.LifecycleStartEffect(needConcentration) { if (needConcentration) concentrationSource.start(); onStopOrDispose { concentrationSource.stop() } }
+    val indicatorTarget = IndicatorColors.forMetric(prefs.indicatorMetric, reading, prefs.indicatorLow, prefs.indicatorMid, prefs.indicatorHigh, prefs.indicatorIdle)
     val indicatorColor by androidx.compose.animation.animateColorAsState(Color(indicatorTarget.toInt()), com.bos.sphere.core.design.rememberMotionPrefs().gate(androidx.compose.animation.core.tween(800)), label = "indicator")
 
     val mediaInfo by com.bos.sphere.feature.grid.rememberMediaInfo(com.bos.sphere.feature.grid.FixedHomeChrome.listensToMedia(prefs.showMusic)) // STR-06, HOM-23: W38: the media line and its controls are part of the fixed chrome on every page, no strip and nothing in the dock
@@ -932,6 +942,7 @@ fun HomeScreen(homeSignal: Int, externalAction: ExternalAction? = null) {
             modifier = Modifier.fillMaxSize(),
             low = prefs.indicatorLow, mid = prefs.indicatorMid,
         )
+        com.bos.sphere.feature.grid.SampleMark(needConcentration && concentrationReading.sample)
         com.bos.sphere.feature.grid.ComicAlertLayer(
             on = prefs.comicAlertOn,
             dark = com.bos.sphere.feature.grid.isDarkSurface(),

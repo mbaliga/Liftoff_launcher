@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 enum class ReadingKind { Live, Idle, Off }
 
 /** [value] is 0..1 where 1 means "high". */
-data class IndicatorReading(val kind: ReadingKind, val value: Float, val label: String, val charging: Boolean = false)
+data class IndicatorReading(val kind: ReadingKind, val value: Float, val label: String, val charging: Boolean = false, val sample: Boolean = false)
 
 /** Pure colour mapping (no Android types) so it can be unit-tested on the JVM. */
 object IndicatorColors {
@@ -35,6 +35,11 @@ object IndicatorColors {
                 if (v < 0.5f) lerp(low, mid, v / 0.5f) else lerp(mid, high, (v - 0.5f) / 0.5f)
             }
         }
+
+    /** The colour of [metric]'s reading. Signal and battery run the low, middle, high ramp; concentration only goes from idle to high: there is no bad end, so never amber or red. */
+    fun forMetric(metric: IndicatorMetric, reading: IndicatorReading, low: Long, mid: Long, high: Long, idle: Long): Long =
+        if (metric != IndicatorMetric.Concentration) argb(reading, low, mid, high, idle, false)
+        else if (reading.kind == ReadingKind.Live) lerp(idle, high, reading.value.let { if (it.isNaN()) 0f else it.coerceIn(0f, 1f) }) else idle
 
     /** Always this red when the value is lost (wave 35); the palette colours the rest of the alert. */
     const val URGENT_RED = 0xFFFF2D2DL
@@ -121,6 +126,7 @@ class IndicatorSource(context: Context) {
                 val sticky = register(Intent.ACTION_BATTERY_CHANGED) { publishBattery(it) }
                 publishBattery(sticky)
             }
+            IndicatorMetric.Concentration -> jobs += sc.launch { EbbflowSource(ctx).readings().collect { _reading.value = it.reading() } }
         }
     }
 

@@ -21,6 +21,7 @@ class PermissionConsumersW58AuditTest {
         "android.permission.PACKAGE_USAGE_STATS" to Consumer("core-signals/src/main/kotlin/com/bos/sphere/core/signals/Recents.kt", "UsageStatsManager"),
         "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/NotificationManager.kt", "NotificationListenerService"),
         "com.bos.sphere.permission.READ_SEARCH" to Consumer("feature-search/src/main/kotlin/com/bos/sphere/feature/search/palette/ThirdPartyProviders.kt", "READ_SEARCH"),
+        "xyz.mdhv.ebbflow.permission.READ_RHYTHM_NOW" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/Concentration.kt", "RhythmNowReader"),
         "android.permission.READ_CONTACTS" to Consumer("core-data/src/main/kotlin/com/bos/sphere/core/data/Contacts.kt", "READ_CONTACTS"),
         "android.permission.ACCESS_NETWORK_STATE" to Consumer("core-signals/src/main/kotlin/com/bos/sphere/core/signals/RadarSignal.kt", "getNetworkCapabilities"),
         "android.permission.ACCESS_WIFI_STATE" to Consumer("feature-launchpad/src/main/kotlin/com/bos/sphere/ui/ConnectivityState.kt", "WifiManager"),

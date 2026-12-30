@@ -791,6 +791,7 @@ internal fun buildSettingsTopics(m: SettingsModel): List<SettingCategory> {
                     hint = x("Charging counts as healthy"),
                 ) { v -> upd { it.copy(indicatorMetric = v) } }.asCards({ SettingsArtLook.metric.art(it) }, "cfg.metric"),
             )
+            add(SettingItem.Pane(x("Concentration from Ebbflow"), Glyphs.Dial, "") { com.bos.sphere.feature.grid.EbbflowPane() }) // ebbflowNow
             add(SettingItem.Slider(x("Glow: intensity"), Glyphs.Dial, p.indicatorIntensity, 0f..1f, pct(p.indicatorIntensity)) { v -> upd { it.copy(indicatorIntensity = v) } })
             add(SettingItem.Slider(x("Glow: speed"), Glyphs.Dial, p.indicatorSpeed, 0f..1f, pct(p.indicatorSpeed)) { v -> upd { it.copy(indicatorSpeed = v) } })
             add(SettingItem.Pane(x("Glow: preview"), Glyphs.Dial, "") { com.bos.sphere.feature.grid.IndicatorPreview(p) })

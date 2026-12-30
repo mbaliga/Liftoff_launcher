@@ -131,6 +131,7 @@ private fun LiveWallpaperEditor(
         color = HyleColors.InkDim, fontSize = 11.sp,
     )
     ChipRow(RadarBrightnessSource.entries.toList(), brightnessSource, { L10n.tr(it.label) }, onBrightnessSource)
+    if (brightnessSource.concentration) EbbflowPane()
 }
 
 /** The strip at the top of the pane: the wallpaper as it will be drawn (live ones animate unless reduced motion is on, then one still frame). */

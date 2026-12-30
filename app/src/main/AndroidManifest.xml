@@ -19,6 +19,8 @@
     <permission android:name="com.bos.sphere.permission.READ_SEARCH" android:protectionLevel="normal" />
     <uses-permission android:name="com.bos.sphere.permission.READ_SEARCH" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- ebbflowNow: normal permission, no prompt. It only puts Liftoff on Ebbflow's list; the switch the user turns on there is what lets it read one word and one number. -->
+    <uses-permission android:name="xyz.mdhv.ebbflow.permission.READ_RHYTHM_NOW" />
     <!-- Network-aware dot grid -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Wave 34: WifiManager.isWifiEnabled for the Connectivity sheet (normal permission, no prompt). -->
@@ -35,6 +37,7 @@
     <!-- Query other launchable activities so LauncherApps can enumerate the inventory. -->
     <queries>
         <package android:name="com.whatsapp" />
+        <package android:name="xyz.mdhv.ebbflow" />
         <package android:name="io.github.mbaliga.fylz" />
         <package android:name="io.github.mbaliga.fylz.debug" />
         <package android:name="com.fotoxplorr.app" />

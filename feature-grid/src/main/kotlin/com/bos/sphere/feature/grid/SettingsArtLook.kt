@@ -258,6 +258,12 @@ object SettingsArtLook {
                 rect(ink.soft, 0.76f, 0.44f, 0.06f, 0.14f, 0.3f)
                 rect(Healthy, 0.24f, 0.4f, 0.32f, 0.22f, 0.15f)
             }
+            // three rings drawing in to one filled middle
+            IndicatorMetric.Concentration -> {
+                rect(ink.faint, 0.24f, 0.24f, 0.52f, 0.52f, 0.5f, stroke = 1.1f)
+                rect(ink.soft, 0.33f, 0.33f, 0.34f, 0.34f, 0.5f, stroke = 1.1f)
+                rect(ink.strong, 0.42f, 0.42f, 0.16f, 0.16f, 0.5f)
+            }
         }
     }
 

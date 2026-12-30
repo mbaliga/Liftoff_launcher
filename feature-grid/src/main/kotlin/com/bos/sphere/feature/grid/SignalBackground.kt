@@ -42,6 +42,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.collectLatest
 import com.bos.sphere.core.data.BackgroundChoice
 import com.bos.sphere.core.data.BgItem
 import com.bos.sphere.core.data.LauncherPrefs
@@ -296,7 +297,17 @@ internal fun rememberRadarBrightness(source: RadarBrightnessSource, wanted: Bool
         val src = injectedSignal ?: AndroidSignalSource(context)
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { src.states().collect { signal.value = it } }
     }
-    return remember(source) { derivedStateOf { RadarBrightnessLogic.fraction(source, battery.value, signal.value) } }
+    // ebbflowNow: a reading that moves often, so the light drifts to it, and back to full when there is none.
+    val injectedNow = LocalConcentrationSource.current
+    val drift = remember { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(source, wanted, injectedNow, owner) {
+        if (!wanted || !source.concentration) return@LaunchedEffect
+        val src = injectedNow ?: com.bos.sphere.core.data.EbbflowSource(context)
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            src.readings().collectLatest { drift.animateTo(RadarBrightnessLogic.fraction(source, null, null, it.level), tween(com.bos.sphere.core.data.Concentration.EASE_MS)) }
+        }
+    }
+    return remember(source) { derivedStateOf { if (source.concentration) drift.value else RadarBrightnessLogic.fraction(source, battery.value, signal.value) } }
 }
 
 /** The words of the TalkBack description, translated ("Signal: good, Wi-Fi"). */

@@ -82,6 +82,7 @@ data class IndicatorSeverity(val level: Float, val urgent: Boolean) {
         /** Severity of a plain value 0..1 (the Preview slider uses it too). Falls linearly from 0 at the healthy line to 1 at nothing. */
         fun ofValue(metric: IndicatorMetric, value: Float, charging: Boolean = false): IndicatorSeverity {
             val v = if (value.isNaN()) 0f else value.coerceIn(0f, 1f)
+            if (metric == IndicatorMetric.Concentration) return Healthy // ebbflowNow: resting is not a fault, so it never alerts
             if (metric == IndicatorMetric.Battery && charging) return Healthy
             val line = healthyAt(metric)
             val urgent = metric == IndicatorMetric.Battery && v <= BATTERY_URGENT

@@ -15,7 +15,7 @@ class CalmStylesW55Test {
         assertEquals("four ambient styles", 4, CalmStyle.entries.count { it.ambient })
         assertTrue(CalmStyles.MAX_ALPHA <= 0.35f)
         assertEquals(0f, CalmStyles.alphaCap(0f), 0f); assertEquals(0.35f, CalmStyles.alphaCap(1f), 1e-6f); assertEquals(0.35f, CalmStyles.alphaCap(9f), 1e-6f)
-        assertEquals(listOf(IndicatorMetric.Signal, IndicatorMetric.Battery), IndicatorMetric.entries)
+        assertEquals(listOf(IndicatorMetric.Signal, IndicatorMetric.Battery, IndicatorMetric.Concentration), IndicatorMetric.entries)
     }
 
     @Test fun PAL_24_w55_theDefaultIsTheSubtlestForTheWallpaperAndNeverCoversAnotherKind() {
