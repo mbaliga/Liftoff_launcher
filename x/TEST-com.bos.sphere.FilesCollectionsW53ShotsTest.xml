@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.FilesCollectionsW53ShotsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:40" hostname="runnervmee2he" time="1.721">
+  <properties/>
+  <testcase name="HOM_15_w53_screenshotCollectionDocuments" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.309"/>
+  <testcase name="HOM_15_w53_screenshotRtlGridByFolder" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.308"/>
+  <testcase name="HOM_15_w53_screenshotGridGroupedByType" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.291"/>
+  <testcase name="HOM_15_w53_screenshotChooserRtl" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.101"/>
+  <testcase name="HOM_15_w53_screenshotEditorNew" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.093"/>
+  <testcase name="HOM_15_w53_screenshotListGroupedByDate" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.294"/>
+  <testcase name="HOM_15_w53_screenshotSortGroupSheet" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.082"/>
+  <testcase name="HOM_15_w53_screenshotChooser" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.085"/>
+  <testcase name="HOM_15_w53_screenshotEditorEditing" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.084"/>
+  <testcase name="HOM_15_w53_screenshotEmptyNoFolder" classname="com.bos.sphere.FilesCollectionsW53ShotsTest" time="0.074"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

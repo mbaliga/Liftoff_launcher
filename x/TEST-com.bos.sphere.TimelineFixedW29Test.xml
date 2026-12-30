@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.TimelineFixedW29Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:34" hostname="runnervmee2he" time="0.418">
+  <properties/>
+  <testcase name="HOM_18_w29_theRemovedPreferencesAreNoLongerReadOrWrittenByAnyCode" classname="com.bos.sphere.TimelineFixedW29Test" time="0.08"/>
+  <testcase name="HOM_18_w29_theListIsTheLast100OpensWithScheduledLaunchesInNewestFirst" classname="com.bos.sphere.TimelineFixedW29Test" time="0.234"/>
+  <testcase name="HOM_18_w29_theTimelineHasNoFilterRowAndNoRangeOrKindControl" classname="com.bos.sphere.TimelineFixedW29Test" time="0.104"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

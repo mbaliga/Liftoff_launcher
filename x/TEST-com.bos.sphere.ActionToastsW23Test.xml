@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ActionToastsW23Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:26:47" hostname="runnervmee2he" time="1.12">
+  <properties/>
+  <testcase name="INP_15_aToastOfAnActionGoesThroughTheTranslator" classname="com.bos.sphere.ActionToastsW23Test" time="1.081"/>
+  <testcase name="INP_15_withoutATranslatorTheEnglishWordsStayAsTheyAre" classname="com.bos.sphere.ActionToastsW23Test" time="0.039"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

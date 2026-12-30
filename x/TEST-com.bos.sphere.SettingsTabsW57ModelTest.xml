@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsTabsW57ModelTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:22" hostname="runnervmee2he" time="0.388">
+  <properties/>
+  <testcase name="CFG_41_deepLinksLandOnTheirTabAndRow" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.04"/>
+  <testcase name="CFG_40_everyRowOfThePlacementTableIsNamedOnceAndExists" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.037"/>
+  <testcase name="CFG_40_everyTabResetsItsOwnFieldsOnly" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.03"/>
+  <testcase name="CFG_43_launcherVibrationIsTheSharedStore" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.034"/>
+  <testcase name="CFG_41_searchCrossesEveryTabAndNamesTheSection" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.036"/>
+  <testcase name="CFG_44_thePageListPicksThePageTheRowsBelowEdit" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.027"/>
+  <testcase name="CFG_44_groundControlIsSettingsInTheUi" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.031"/>
+  <testcase name="CFG_40_theRowCountsPerTab" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.027"/>
+  <testcase name="CFG_40_everyBuiltRowLandsInExactlyOneTab" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.041"/>
+  <testcase name="CFG_40_movedRowsLiveInTheirNewTab" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.029"/>
+  <testcase name="CFG_40_settingsAreSixTabsInTheOwnersOrder" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.031"/>
+  <testcase name="CFG_40_theSectionsOfEachTabAreTheOwnersSections" classname="com.bos.sphere.SettingsTabsW57ModelTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

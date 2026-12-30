@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.FilesChipsW54Test" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:38" hostname="runnervmee2he" time="1.173">
+  <properties/>
+  <testcase name="HOM_15_w54_aFolderChipMovesAmongFoldersAndIsStored" classname="com.bos.sphere.FilesChipsW54Test" time="0.092"/>
+  <testcase name="HOM_15_w54_screenshots" classname="com.bos.sphere.FilesChipsW54Test" time="0.087"/>
+  <testcase name="HOM_15_w54_theStartFadesOnlyAfterScrollingAndTheEndStopsAtTheLastChip" classname="com.bos.sphere.FilesChipsW54Test" time="0.067"/>
+  <testcase name="HOM_15_w54_allIsFixedAndCannotBePickedUp" classname="com.bos.sphere.FilesChipsW54Test" time="0.051"/>
+  <testcase name="HOM_15_w54_theLastChipRestsBesideTheAddTileAndEarlierOnesScrollUnderTheEdge" classname="com.bos.sphere.FilesChipsW54Test" time="0.051"/>
+  <testcase name="HOM_15_w54_onlyTheEndFadesAtRestWhenMoreIsHidden" classname="com.bos.sphere.FilesChipsW54Test" time="0.038"/>
+  <testcase name="HOM_15_w54_dragLeftMovesAChipEarlier" classname="com.bos.sphere.FilesChipsW54Test" time="0.09"/>
+  <testcase name="HOM_15_w54_longPressAndDragMovesACollectionChipAndThePlaceIsKept" classname="com.bos.sphere.FilesChipsW54Test" time="0.065"/>
+  <testcase name="HOM_15_w54_holdingAChipAtTheEdgeScrollsTheRowUnderIt" classname="com.bos.sphere.FilesChipsW54Test" time="0.048"/>
+  <testcase name="HOM_15_w54_aShortSwipeStillScrollsTheRowInsteadOfDragging" classname="com.bos.sphere.FilesChipsW54Test" time="0.04"/>
+  <testcase name="HOM_15_w54_theLiftedChipFollowsTheFingerAndItsNeighboursSlideAside" classname="com.bos.sphere.FilesChipsW54Test" time="0.047"/>
+  <testcase name="HOM_15_w54_rtlMirrorsTheRowAndTheAddTile" classname="com.bos.sphere.FilesChipsW54Test" time="0.038"/>
+  <testcase name="HOM_15_w54_rtlDragTowardsTheLeftMovesAChipLaterAndDragRightMovesItEarlier" classname="com.bos.sphere.FilesChipsW54Test" time="0.052"/>
+  <testcase name="HOM_15_w54_noFadeAtRestWhenEveryChipFits" classname="com.bos.sphere.FilesChipsW54Test" time="0.042"/>
+  <testcase name="HOM_15_w54_theChooserListsFoldersInTheSameOrder" classname="com.bos.sphere.FilesChipsW54Test" time="0.064"/>
+  <testcase name="HOM_15_w54_theAddTileStaysAtTheEndWhileTheRowScrollsAndKeepsTheInset" classname="com.bos.sphere.FilesChipsW54Test" time="0.045"/>
+  <testcase name="HOM_15_w54_eachMovableChipOffersMoveEarlierAndMoveLaterWhereThatIsPossible" classname="com.bos.sphere.FilesChipsW54Test" time="0.037"/>
+  <testcase name="HOM_15_w54_theRowRunsUnderTheWholePageWidthAndTheFirstChipKeepsTheInset" classname="com.bos.sphere.FilesChipsW54Test" time="0.05"/>
+  <testcase name="HOM_15_w54_theMoveActionsReorderAndPersist" classname="com.bos.sphere.FilesChipsW54Test" time="0.037"/>
+  <testcase name="HOM_15_w54_aTapStillSelectsASourceAndADragDoesNot" classname="com.bos.sphere.FilesChipsW54Test" time="0.041"/>
+  <testcase name="HOM_15_w54_screenshotRtl" classname="com.bos.sphere.FilesChipsW54Test" time="0.053"/>
+  <testcase name="HOM_15_w54_theSavedFolderOrderComesBackAndNewFoldersFollow" classname="com.bos.sphere.FilesChipsW54Test" time="0.038"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

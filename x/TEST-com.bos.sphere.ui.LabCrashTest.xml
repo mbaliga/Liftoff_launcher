@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.LabCrashTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:02" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="NFR_09_theFirstTapOnlyArmsAndTheSecondThrows" classname="com.bos.sphere.ui.LabCrashTest" time="0.006"/>
+  <testcase name="NFR_09_theErrorIsThrownUncaughtFromABackgroundThread" classname="com.bos.sphere.ui.LabCrashTest" time="0.001"/>
+  <testcase name="NFR_09_aSecondTapWithinFiveSecondsConfirms" classname="com.bos.sphere.ui.LabCrashTest" time="0.001"/>
+  <testcase name="CFG_17_theRowIsInTheLabListOnly" classname="com.bos.sphere.ui.LabCrashTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

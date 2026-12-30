@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.PagesExplicitW30FlowTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:14" hostname="runnervmee2he" time="2.843">
+  <properties/>
+  <testcase name="PGX_deletingAPageThatHoldsItemsAsksThenRemovesThemAndUndoBringsThePageBack" classname="com.bos.sphere.PagesExplicitW30FlowTest" time="0.463"/>
+  <testcase name="PGX_aHandBuiltHomeIsKeptAndShowsNoNotice" classname="com.bos.sphere.PagesExplicitW30FlowTest" time="0.061"/>
+  <testcase name="PGX_pagesAreAddedOneEmptyPageAtATimeIconsAreOnlyThePlacedOnesAndDeleteRemovesThePageForGood" classname="com.bos.sphere.PagesExplicitW30FlowTest" time="1.83"/>
+  <testcase name="PGX_anAutoFilledLegacyHomeIsResetToOneEmptyPageWithANoticeAndRestoreBringsItBack" classname="com.bos.sphere.PagesExplicitW30FlowTest" time="0.489"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

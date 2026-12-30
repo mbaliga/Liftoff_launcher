@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HubPanelReadStyleW33Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:10" hostname="runnervmee2he" time="0.167">
+  <properties/>
+  <testcase name="HOM_W33_10_anUnreadShadeRowHasTheDotAndTheSemiBoldHeadlineAReadRowHasNeither" classname="com.bos.sphere.HubPanelReadStyleW33Test" time="0.106"/>
+  <testcase name="HOM_W33_11_theRowsSayUnreadOrReadToTalkBack" classname="com.bos.sphere.HubPanelReadStyleW33Test" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

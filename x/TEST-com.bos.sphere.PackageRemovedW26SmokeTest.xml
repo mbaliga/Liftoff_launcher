@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.PackageRemovedW26SmokeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:11" hostname="runnervmee2he" time="0.223">
+  <properties/>
+  <testcase name="UNI_05_aRemovedPackageLeavesTheDockRadarAndTheHomeLayout" classname="com.bos.sphere.PackageRemovedW26SmokeTest" time="0.223"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

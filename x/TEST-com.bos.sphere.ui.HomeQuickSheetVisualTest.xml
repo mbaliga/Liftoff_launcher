@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.HomeQuickSheetVisualTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:02" hostname="runnervmee2he" time="0.263">
+  <properties/>
+  <testcase name="HOM_21_w51_theThreeEntryTilesCallTheEditEntryPoints" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.029"/>
+  <testcase name="HOM_21_w51_thePageCardsAlignMakeHomeAndEveryTransition" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.033"/>
+  <testcase name="HOM_21_w51_cardsAndTilesAreAtLeast48dp" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.061"/>
+  <testcase name="HOM_21_w51_everyOrderCardSelectsItsValue" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.049"/>
+  <testcase name="HOM_21_w51_everyPagesCardSelectsItsValueAndExposesTheSelectedState" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.033"/>
+  <testcase name="CFG_77_theHotspotsTileOpensTheEditorAndTheOldCardsAreGone" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.03"/>
+  <testcase name="HOM_21_w51_theLabelIsTheCardsAccessibleTextAndTheRoleIsRadio" classname="com.bos.sphere.ui.HomeQuickSheetVisualTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsCoreW56ShotsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:19" hostname="runnervmee2he" time="0.819">
+  <properties/>
+  <testcase name="rootWithFinishSetup" classname="com.bos.sphere.SettingsCoreW56ShotsTest" time="0.169"/>
+  <testcase name="cornersHotCornersOff" classname="com.bos.sphere.SettingsCoreW56ShotsTest" time="0.157"/>
+  <testcase name="lookWithReset" classname="com.bos.sphere.SettingsCoreW56ShotsTest" time="0.174"/>
+  <testcase name="homeScreenPaginatedSlidersOffDefault" classname="com.bos.sphere.SettingsCoreW56ShotsTest" time="0.157"/>
+  <testcase name="homeScreenGlanceOnlyClockOff" classname="com.bos.sphere.SettingsCoreW56ShotsTest" time="0.162"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

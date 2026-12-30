@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsPolishW58ShotsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:20" hostname="runnervmee2he" time="1.811">
+  <properties/>
+  <testcase name="CFG_69_screenshotRadar" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.483"/>
+  <testcase name="CFG_69_screenshotSidePanel" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.311"/>
+  <testcase name="CFG_69_screenshotSystem" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.209"/>
+  <testcase name="CFG_69_screenshotApps" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.172"/>
+  <testcase name="CFG_69_screenshotHome" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.428"/>
+  <testcase name="CFG_69_screenshotLook" classname="com.bos.sphere.SettingsPolishW58ShotsTest" time="0.204"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

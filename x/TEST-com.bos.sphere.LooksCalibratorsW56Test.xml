@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.LooksCalibratorsW56Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:10" hostname="runnervmee2he" time="0.812">
+  <properties/>
+  <testcase name="CFG_26_w56_aLookOverAPictureOrLiveWallpaperLeavesItAloneAndTheHandEditedLookPicksNothing" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.048"/>
+  <testcase name="CFG_27_w56_twoTapsInTheControlsAreaWriteWholeSecondsAndResetGoesBackToTheDefault" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.037"/>
+  <testcase name="CFG_27_w56_theMotionAreaHasAResetThatRestoresTheDefaultSensitivity" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.03"/>
+  <testcase name="cornersPageWithTryIt" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.162"/>
+  <testcase name="lookPageDark" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.188"/>
+  <testcase name="CFG_26_w56_tappingALookAppliesItShowsTheAppliedLineAndTheUndoRowAndUndoBringsTheOldLookBack" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.073"/>
+  <testcase name="CFG_26_w56_theLookPageStartsWithTheLooksRailAboveLightDark" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.038"/>
+  <testcase name="CFG_27_w56_holdingInTheHotCornerAreaWritesTheDelayToTheSameSettingAsTheSlider" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.037"/>
+  <testcase name="lookPageLight" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.172"/>
+  <testcase name="CFG_27_w56_tryItRowsSitUnderTheirSliders" classname="com.bos.sphere.LooksCalibratorsW56Test" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

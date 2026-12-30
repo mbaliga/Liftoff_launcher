@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.FilesViewsW31Test" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:45" hostname="runnervmee2he" time="1.292">
+  <properties/>
+  <testcase name="HOM_15_w31_theToggleSwitchesBetweenListAndGridAndPersists" classname="com.bos.sphere.FilesViewsW31Test" time="0.06"/>
+  <testcase name="HOM_15_w31_tappingAFileOpensIt" classname="com.bos.sphere.FilesViewsW31Test" time="0.035"/>
+  <testcase name="HOM_15_w31_gridCellsShowARealPreviewOrTheRightTileForEachKind" classname="com.bos.sphere.FilesViewsW31Test" time="0.032"/>
+  <testcase name="HOM_15_w31_gridCellsCarryNameAndDateAndSize" classname="com.bos.sphere.FilesViewsW31Test" time="0.081"/>
+  <testcase name="HOM_15_w31_theChoiceIsRestoredOnTheNextOpen" classname="com.bos.sphere.FilesViewsW31Test" time="0.038"/>
+  <testcase name="HOM_15_w31_listRowsShowARealPreviewOrTheRightTileForEachKind" classname="com.bos.sphere.FilesViewsW31Test" time="0.034"/>
+  <testcase name="HOM_15_w31_bothViewsHoldAtFontScale2AndInRtl" classname="com.bos.sphere.FilesViewsW31Test" time="0.053"/>
+  <testcase name="HOM_15_w31_withNoFolderTheTabSaysHowToAddOneAndKeepsTheSwitcher" classname="com.bos.sphere.FilesViewsW31Test" time="0.032"/>
+  <testcase name="HOM_15_w31_screenshots" classname="com.bos.sphere.FilesViewsW31Test" time="0.257"/>
+  <testcase name="HOM_15_w31_theToggleIsA48dpButtonThatNamesItsActionAndAnnouncesTheCurrentView" classname="com.bos.sphere.FilesViewsW31Test" time="0.034"/>
+  <testcase name="HOM_15_w31_aThumbnailThatLeavesTheListIsCancelled" classname="com.bos.sphere.FilesViewsW31Test" time="0.062"/>
+  <testcase name="HOM_15_w31_aLoadedPreviewIsCachedSoAnotherOpenDoesNotAskTheLoaderAgain" classname="com.bos.sphere.FilesViewsW31Test" time="0.099"/>
+  <testcase name="HOM_15_w31_thePlaceholderShowsWhileLoadingThenThePreviewFadesIn" classname="com.bos.sphere.FilesViewsW31Test" time="0.048"/>
+  <testcase name="HOM_15_w31_thePreviewClosesWithCloseAndInTheListToo" classname="com.bos.sphere.FilesViewsW31Test" time="0.064"/>
+  <testcase name="HOM_15_w31_aFailedOrThrowingLoadFallsBackToTheTypeTileWithoutCrashing" classname="com.bos.sphere.FilesViewsW31Test" time="0.038"/>
+  <testcase name="HOM_15_w31_aThousandFilesStayLazy" classname="com.bos.sphere.FilesViewsW31Test" time="0.063"/>
+  <testcase name="HOM_15_w31_aVideoShowsItsDuration" classname="com.bos.sphere.FilesViewsW31Test" time="0.045"/>
+  <testcase name="HOM_15_w31_documentsAndOtherFilesAreNeverSentToTheLoader" classname="com.bos.sphere.FilesViewsW31Test" time="0.033"/>
+  <testcase name="HOM_15_w31_listRowsCarryNameAgeSizeAndKind" classname="com.bos.sphere.FilesViewsW31Test" time="0.051"/>
+  <testcase name="HOM_15_w31_rowsAndCellsOfferPreviewToAccessibilityServices" classname="com.bos.sphere.FilesViewsW31Test" time="0.054"/>
+  <testcase name="HOM_15_w31_aLongPressOpensALargePreviewWithDetailsAndAnOpenButton" classname="com.bos.sphere.FilesViewsW31Test" time="0.051"/>
+  <testcase name="HOM_15_w31_theDefaultViewIsTheList" classname="com.bos.sphere.FilesViewsW31Test" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

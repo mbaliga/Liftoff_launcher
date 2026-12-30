@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.GlanceAuditW20WiringTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:01" hostname="runnervmee2he" time="0.001">
+  <properties/>
+  <testcase name="PAL_24_theApplicationClosesTheLabSignalGateInBuildsWithoutTheLabAndResetsTheStoredForce" classname="com.bos.sphere.ui.GlanceAuditW20WiringTest" time="0.0"/>
+  <testcase name="GFX_38_theWeatherLayerAndItsAnimationAreGone" classname="com.bos.sphere.ui.GlanceAuditW20WiringTest" time="0.0"/>
+  <testcase name="HOM_23_theDockRailSettingReachesTheDockHostThroughTheLayer" classname="com.bos.sphere.ui.GlanceAuditW20WiringTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

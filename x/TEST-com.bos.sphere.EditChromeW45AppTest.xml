@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.EditChromeW45AppTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:17" hostname="runnervmee2he" time="3.465">
+  <properties/>
+  <testcase name="HOM_12_theHintShowsOnTheFirstThreeEntriesOnly" classname="com.bos.sphere.EditChromeW45AppTest" time="0.722"/>
+  <testcase name="HOM_12_theLeftTrayAndTheEdgeHandlesAreHiddenWhileEditingAndBackAfterwards" classname="com.bos.sphere.EditChromeW45AppTest" time="0.253"/>
+  <testcase name="HOM_12_theAppsChipOpensTheCarouselInPlaceAndATapPlacesTheAppOnTheCurrentPage" classname="com.bos.sphere.EditChromeW45AppTest" time="0.216"/>
+  <testcase name="HOM_12_editHomeShowsTheTopBarWithTheOneDoneAndTheTray" classname="com.bos.sphere.EditChromeW45AppTest" time="0.217"/>
+  <testcase name="HOM_12_cancelAfterARemovalAsksThenRestoresTheSnapshotAndDoneKeepsIt" classname="com.bos.sphere.EditChromeW45AppTest" time="0.415"/>
+  <testcase name="HOM_12_cancelWithNoChangeLeavesAtOnce" classname="com.bos.sphere.EditChromeW45AppTest" time="0.253"/>
+  <testcase name="HOM_12_thePlusPageChipAddsOneEmptyPageAndTheCountFollows" classname="com.bos.sphere.EditChromeW45AppTest" time="0.188"/>
+  <testcase name="HOM_12_theWidgetsChipOpensThePreviewCarouselDirectlyNotASheet" classname="com.bos.sphere.EditChromeW45AppTest" time="0.321"/>
+  <testcase name="HOM_12_systemBackIsCancelAndAsksOnlyWhenSomethingChanged" classname="com.bos.sphere.EditChromeW45AppTest" time="0.48"/>
+  <testcase name="HOM_12_theTitleOpensThePageEditorAndTheOldBarComesBack" classname="com.bos.sphere.EditChromeW45AppTest" time="0.202"/>
+  <testcase name="HOM_12_theTitleCountsThePagesAndAPageDotSwitchesPageInEditMode" classname="com.bos.sphere.EditChromeW45AppTest" time="0.196"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

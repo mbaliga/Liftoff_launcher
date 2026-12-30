@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.DockForcedCfg31Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:59" hostname="runnervmee2he" time="0.965">
+  <properties/>
+  <testcase name="CFG_31_theDockPageLeavesShowTheDockActiveWhenNothingForcesIt" classname="com.bos.sphere.ui.DockForcedCfg31Test" time="0.608"/>
+  <testcase name="CFG_31_theDockPageDimsShowTheDockWithWhyWhenRightSideForcesIt" classname="com.bos.sphere.ui.DockForcedCfg31Test" time="0.089"/>
+  <testcase name="CFG_31_theRealSettingsPipelineLeavesTheRowActiveWithTheDefaultRightSide" classname="com.bos.sphere.ui.DockForcedCfg31Test" time="0.163"/>
+  <testcase name="CFG_31_theReasonSettingsCategoriesComputesMatchesTheSharedDockRule" classname="com.bos.sphere.ui.DockForcedCfg31Test" time="0.031"/>
+  <testcase name="CFG_31_theRealSettingsPipelineForcesTheRowFromRightSideAloneWithNoOtherChange" classname="com.bos.sphere.ui.DockForcedCfg31Test" time="0.074"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.HomeQuickSheetShotsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:01" hostname="runnervmee2he" time="0.553">
+  <properties/>
+  <testcase name="light_portrait" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.109"/>
+  <testcase name="dark_portrait" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.083"/>
+  <testcase name="fontScale2" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.085"/>
+  <testcase name="rtl" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.105"/>
+  <testcase name="landscape" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.087"/>
+  <testcase name="page_tools" classname="com.bos.sphere.ui.HomeQuickSheetShotsTest" time="0.084"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

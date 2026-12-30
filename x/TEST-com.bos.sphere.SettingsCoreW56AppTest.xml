@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsCoreW56AppTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:18" hostname="runnervmee2he" time="0.562">
+  <properties/>
+  <testcase name="CFG_30_noPageResetTouchesTheUsersDataStores" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.086"/>
+  <testcase name="CFG_28_theRowsOfThePanesAreSearchableAndAHitNamesThePaneRow" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.025"/>
+  <testcase name="CFG_30_everyPreferenceIsInOnePageListOrExcludedWithAReason" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.016"/>
+  <testcase name="CFG_28_thePaneRowIdsTheSearchUsesAreTheIdsThePanesDrawWith" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.017"/>
+  <testcase name="CFG_28_aSynonymFindsTheRowWithoutShowingAnywhere" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.019"/>
+  <testcase name="CFG_32_theFinishSetupPageIsThereOnlyWhileSomethingIsUnfinished" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.019"/>
+  <testcase name="CFG_30_aPageResetPutsBackThatPagesPreferencesAndNothingElse" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.016"/>
+  <testcase name="CFG_31_circleAndGridRowsOfThePageStayWithTheirReason" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.014"/>
+  <testcase name="CFG_29_everySliderHasADefaultAndAReadoutWithItsUnit" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.02"/>
+  <testcase name="CFG_31_theRowIdsAreUniqueAndAssigned" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.016"/>
+  <testcase name="CFG_31_clockOptionsStayWhenTheClockIsOffAndTheFormatNeedsADigitalClock" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.054"/>
+  <testcase name="CFG_31_hotCornerDelayAndTheOtherOneOffRowsExplainThemselves" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.018"/>
+  <testcase name="CFG_29_aDerivedPreferenceReadsAutoWhileItFollows" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.014"/>
+  <testcase name="CFG_33_reportTheRowsWhoseSummaryIsLongProse" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.017"/>
+  <testcase name="CFG_30_resetAllPutsEveryPageBackButKeepsTheExcludedAndUserData" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.013"/>
+  <testcase name="CFG_29_aValueOffTheDefaultOffersTheActionAndTheActionWritesTheDefault" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.012"/>
+  <testcase name="CFG_30_everyPrefARowChangesIsInTheResetListOfItsPage" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.09"/>
+  <testcase name="CFG_31_everySectionKeepsItsHeaderWhateverThePreferencesAre" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.033"/>
+  <testcase name="CFG_32_theStepsOpenTheRightSystemPageThroughTheExistingLinks" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.016"/>
+  <testcase name="CFG_31_pagesRowsStayWithTheReasonWhenPagesIsOffOrContinuous" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.018"/>
+  <testcase name="CFG_31_aRowThatIsOffIsStillInTheSearchWithItsReason" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.013"/>
+  <testcase name="CFG_29_theDefaultsAreTheDefaultsOfThePreferences" classname="com.bos.sphere.SettingsCoreW56AppTest" time="0.016"/>
+  <system-out><![CDATA[HELP-DIET: 2 of 163 rows have a long prose summary (report only, nothing fails yet)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.EditCardStateW36Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:17" hostname="runnervmee2he" time="0.011">
+  <properties/>
+  <testcase name="HOM_12_pe43_theGlanceFocusMovesTheLivePageOutOfTheWayAndBackWhenLeft" classname="com.bos.sphere.EditCardStateW36Test" time="0.01"/>
+  <testcase name="HOM_12_pe42_reducedMotionOnlyFadesTheLivePage" classname="com.bos.sphere.EditCardStateW36Test" time="0.0"/>
+  <testcase name="HOM_12_pe40_atRestTheFrameIsExactlyTheCardTransform" classname="com.bos.sphere.EditCardStateW36Test" time="0.001"/>
+  <testcase name="HOM_12_pe41_midSwingTheLivePageIsTiltedAndOffsetFromTheSlotAndAtTheEndItIsBackAtRest" classname="com.bos.sphere.EditCardStateW36Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

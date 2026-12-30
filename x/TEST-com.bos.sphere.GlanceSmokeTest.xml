@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.GlanceSmokeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:53" hostname="runnervmee2he" time="0.608">
+  <properties/>
+  <testcase name="HOM_23_w50_aLongPressOnTheClockEditsItInPlaceAndTheRealPrefsKeepTheMovedPlaceWhileOnEmptySpaceItIsTheQuickSheet" classname="com.bos.sphere.GlanceSmokeTest" time="0.094"/>
+  <testcase name="HOM_23_glanceIsOnForNewStateAndTheQuickSheetHasNoGlanceTileButAGroundControlRow" classname="com.bos.sphere.GlanceSmokeTest" time="0.085"/>
+  <testcase name="HOM_23_theHotspotSetsShowTheirCount" classname="com.bos.sphere.GlanceSmokeTest" time="0.077"/>
+  <testcase name="HOM_23_withNoHotspotsTheEdgeSwipesAndShortcutsStillWork" classname="com.bos.sphere.GlanceSmokeTest" time="0.086"/>
+  <testcase name="STR_14_aSwipeInFromTheRightEdgeOpensTheRecentsPanelFromGlance" classname="com.bos.sphere.GlanceSmokeTest" time="0.084"/>
+  <testcase name="HOM_23_aFreshStateLandsOnTheGlanceHomeWithNoClockAndFourHotspotsAndNoHint" classname="com.bos.sphere.GlanceSmokeTest" time="0.066"/>
+  <testcase name="HOM_23_aTapOnTheMusicLinePopsTheControlsInAndTheyPopOutOnInactivity" classname="com.bos.sphere.GlanceSmokeTest" time="0.115"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

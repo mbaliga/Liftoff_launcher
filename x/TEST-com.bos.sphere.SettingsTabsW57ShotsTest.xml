@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsTabsW57ShotsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:23" hostname="runnervmee2he" time="2.274">
+  <properties/>
+  <testcase name="CFG_40_screenshotHomeTabLight" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.233"/>
+  <testcase name="CFG_42_accessAndPrivacyListsEveryGrantInOnePage" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.133"/>
+  <testcase name="CFG_40_screenshotSystemTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.148"/>
+  <testcase name="CFG_41_screenshotHomeTabScrolledDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.303"/>
+  <testcase name="CFG_40_screenshotAppsTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.148"/>
+  <testcase name="CFG_40_screenshotSidePanelTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.138"/>
+  <testcase name="CFG_43_studioPageSaysItIsAPlaceholderAndShowsItsAddress" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.058"/>
+  <testcase name="CFG_40_screenshotLookTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.425"/>
+  <testcase name="CFG_40_screenshotRadarTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.237"/>
+  <testcase name="CFG_40_screenshotHomeTabDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.225"/>
+  <testcase name="CFG_41_screenshotLandscapeRailDark" classname="com.bos.sphere.SettingsTabsW57ShotsTest" time="0.22"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

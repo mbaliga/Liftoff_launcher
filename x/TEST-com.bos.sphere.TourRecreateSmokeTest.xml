@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.TourRecreateSmokeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:49" hostname="runnervmee2he" time="1.766">
+  <properties/>
+  <testcase name="NFR_11_tourProcessRecreateRestoresTheDrawerWhenTheSettingIsOn" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.198"/>
+  <testcase name="NFR_11_tourAnActivityRecreateWithEachSurfaceOpenDoesNotCrashAndKeepsTheHome" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.426"/>
+  <testcase name="CFG_09_tourSafeModeOffersTheAppsRestoreSnapshotAndCarryOn" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.196"/>
+  <testcase name="NFR_11_tourProcessRecreateGoesHomeWhenTheSettingIsOffWhateverWasOpen" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.306"/>
+  <testcase name="CFG_09_tourThePreviewIntentShowsTheRecoveryScreenWithoutACrash" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.244"/>
+  <testcase name="CFG_09_tourSafeModeRestoreSnapshotReturnsToTheHome" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.232"/>
+  <testcase name="CFG_09_tourTheLabCrashRowLeadsToTheRecoveryScreenAndContinueGoesHome" classname="com.bos.sphere.TourRecreateSmokeTest" time="0.163"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

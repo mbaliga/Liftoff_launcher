@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.GlanceFixedW38SmokeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:51" hostname="runnervmee2he" time="1.339">
+  <properties/>
+  <testcase name="GFX_38_theHomeSettingsListShowMusicAndNoGlanceContent" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.016"/>
+  <testcase name="GFX_38_theFourHotspotsStayAtTheSameScreenPositionOnGlanceMidSwipeAndOnTheNextPage" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.407"/>
+  <testcase name="GFX_38_theMusicToggleHidesTheLineOnEveryPage" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.065"/>
+  <testcase name="GFX_38_theMusicLineShowsOnAPageWhenMediaIsActive" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.07"/>
+  <testcase name="GFX_38_theChosenCornerStyleAppliesToTheHotspotsOnEveryPageLive" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.077"/>
+  <testcase name="GFX_41_theBigClockIsOnTheGlancePageOnlyAndScrollsAwayWithItWhileTheMusicLineStays" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.69"/>
+  <testcase name="GFX_41_theClockSettingsAreStyleFormatDateColourAndSizeAndNothingWhenOff" classname="com.bos.sphere.GlanceFixedW38SmokeTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

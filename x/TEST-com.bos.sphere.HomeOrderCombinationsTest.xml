@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HomeOrderCombinationsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:55" hostname="runnervmee2he" time="0.646">
+  <properties/>
+  <testcase name="HOM_23_leftToRightOrderWithAnLtrLanguage" classname="com.bos.sphere.HomeOrderCombinationsTest" time="0.189"/>
+  <testcase name="HOM_23_leftToRightOrderWithAnRtlLanguageStaysLeftToRight" classname="com.bos.sphere.HomeOrderCombinationsTest" time="0.168"/>
+  <testcase name="HOM_23_rightToLeftOrderWithAnLtrLanguage" classname="com.bos.sphere.HomeOrderCombinationsTest" time="0.146"/>
+  <testcase name="HOM_23_rightToLeftOrderWithAnRtlLanguage" classname="com.bos.sphere.HomeOrderCombinationsTest" time="0.143"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

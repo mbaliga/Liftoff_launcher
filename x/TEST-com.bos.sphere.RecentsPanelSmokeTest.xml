@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.RecentsPanelSmokeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:17" hostname="runnervmee2he" time="0.732">
+  <properties/>
+  <testcase name="STR_14_whenRightSideIsOffThereIsNoHandleAndNoSwipe" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.09"/>
+  <testcase name="STR_14_whenRightSideIsDockRailTheEdgeSwipeDoesNotOpenThePanelAndTheDockStaysOptional" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.1"/>
+  <testcase name="STR_14_aSwipeInFromTheRightEdgeOpensThePanelAndEscapeReturnsHome" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.154"/>
+  <testcase name="STR_14_launchpadAndTheRecentsPanelAreNeverOpenTogether" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.189"/>
+  <testcase name="STR_14_theOpenRecentsShortcutOpensThePanelAndBackClosesIt" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.1"/>
+  <testcase name="STR_14_theRightSideDefaultsToTheRecentsPanelAndTheHandleOpensItAndTheSliverReturns" classname="com.bos.sphere.RecentsPanelSmokeTest" time="0.098"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

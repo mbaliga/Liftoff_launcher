@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsOneUiW40Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:28:20" hostname="runnervmee2he" time="0.339">
+  <properties/>
+  <testcase name="CFG_21_theOtherDeepLinksOpenTheirTab" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.033"/>
+  <testcase name="CFG_21_theBigTabsAreCutIntoSectionsWithHeaders" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.025"/>
+  <testcase name="CFG_21_theHomeSheetsSettingsButtonOpensSettingsHome" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.032"/>
+  <testcase name="CFG_21_everyTabIsInTheTabRowUpFront" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.036"/>
+  <testcase name="CFG_21_editHomeAndTheItemPickerStillRunThroughTheirRows" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.051"/>
+  <testcase name="CFG_21_aSearchResultOpensTheRealRowInItsTab" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.067"/>
+  <testcase name="CFG_21_hiddenAppsOpensFromTheAppsTabAndShowsItsCount" classname="com.bos.sphere.SettingsOneUiW40Test" time="0.094"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

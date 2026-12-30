@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.CommsOpenStateW33Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:26:55" hostname="runnervmee2he" time="3.051">
+  <properties/>
+  <testcase name="HOM_W33_02_aHomePressClosesCommsAndTheClosedStateIsWhatIsSaved" classname="com.bos.sphere.CommsOpenStateW33Test" time="2.873"/>
+  <testcase name="HOM_W33_04_theCommsTabAndFilterSurviveTheRecreationToo" classname="com.bos.sphere.CommsOpenStateW33Test" time="0.065"/>
+  <testcase name="HOM_W33_01_theCommsOpenStateSurvivesTheActivityBeingRecreated" classname="com.bos.sphere.CommsOpenStateW33Test" time="0.059"/>
+  <testcase name="HOM_W33_03_aNonZeroSignalAtFirstCompositionIsNotAPressSoARestoredCommsStaysOpen" classname="com.bos.sphere.CommsOpenStateW33Test" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

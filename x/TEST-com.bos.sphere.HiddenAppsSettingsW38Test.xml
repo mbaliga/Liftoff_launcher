@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HiddenAppsSettingsW38Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:54" hostname="runnervmee2he" time="0.12">
+  <properties/>
+  <testcase name="HOM_05_w38_hiddenAppsIsItsOwnRowRightAfterTheAppDrawerWithTheCountOnTheTab" classname="com.bos.sphere.HiddenAppsSettingsW38Test" time="0.025"/>
+  <testcase name="HOM_05_w38_noAccessNoRow" classname="com.bos.sphere.HiddenAppsSettingsW38Test" time="0.02"/>
+  <testcase name="HOM_05_w38_unhideEverywhereClearsTheHiddenSetAndEveryHideRuleOfThePackage" classname="com.bos.sphere.HiddenAppsSettingsW38Test" time="0.053"/>
+  <testcase name="HOM_05_w38_withNothingHiddenTheRowStillExistsWithoutABadge" classname="com.bos.sphere.HiddenAppsSettingsW38Test" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

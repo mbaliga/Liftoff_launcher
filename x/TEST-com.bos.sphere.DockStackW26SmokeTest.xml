@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DockStackW26SmokeTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:07" hostname="runnervmee2he" time="5.781">
+  <properties/>
+  <testcase name="HOM_19_W26_pagesDockAndDots_411x891" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.443"/>
+  <testcase name="DCK_10_anEmptyDockDrawsNothingOnGlanceAndTheStackHasNoRoomForIt" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.286"/>
+  <testcase name="HOM_19_W26_glanceDockAndIndicator_280x653" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.25"/>
+  <testcase name="HOM_19_W26_glanceDockAndIndicator_360x640" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.262"/>
+  <testcase name="HOM_19_W26_pagesDockAndDots_280x653" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.255"/>
+  <testcase name="HOM_19_W26_glanceDockAndIndicator_891x411" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.345"/>
+  <testcase name="HOM_19_W26_pagesDockAndDots_1280x800" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.81"/>
+  <testcase name="HOM_19_W26_glanceDockAndIndicator_1280x800" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.749"/>
+  <testcase name="HOM_19_W26_glanceDockAndIndicator_411x891" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.38"/>
+  <testcase name="DCK_10_anEmptyDockLeavesTheSpaceToThePagesAndItsFirstPinBringsTheRailBack" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.487"/>
+  <testcase name="HOM_19_W26_pagesDockAndDots_360x640" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.621"/>
+  <testcase name="HOM_19_W26_pagesDockAndDots_891x411" classname="com.bos.sphere.DockStackW26SmokeTest" time="0.89"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

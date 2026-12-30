@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.FilesCollectionsW53UiTest" tests="41" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:42" hostname="runnervmee2he" time="3.767">
+  <properties/>
+  <testcase name="HOM_15_w53_aStickyHeaderStaysOnTopWhileTheListScrolls" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.087"/>
+  <testcase name="HOM_15_w53_cancelLeavesTheEditorWithoutSaving" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.056"/>
+  <testcase name="HOM_15_w53_theEditorBackButtonReturnsToTheChooser" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.098"/>
+  <testcase name="HOM_15_w53_aSourceThatNoLongerExistsFallsBackToAll" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.043"/>
+  <testcase name="HOM_15_w53_editingACustomCollectionKeepsItsValuesAndSavesTheChange" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.129"/>
+  <testcase name="HOM_15_w53_theEditorCannotSaveWithoutANameAndARule" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.062"/>
+  <testcase name="HOM_15_w53_sortingByNameAndSizeAndTypeReordersTheList" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.107"/>
+  <testcase name="HOM_15_w53_theSwitcherListsAllTheShownCollectionsAndEachFolderThenTheAddTile" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.035"/>
+  <testcase name="HOM_15_w53_screenshots" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.366"/>
+  <testcase name="HOM_15_w53_theSortAndGroupButtonAnnouncesTheCurrentChoice" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.07"/>
+  <testcase name="HOM_15_w53_aFolderWithNoFilesSaysSo" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.089"/>
+  <testcase name="HOM_15_w53_theChooserAndEditorHoldAtFontScale2InRtl" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.074"/>
+  <testcase name="HOM_15_w53_aNewCollectionWithTypesAnAgeAndASizeIsSavedShownAndFiltersTheList" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.126"/>
+  <testcase name="HOM_15_w53_aCollectionCanLimitItselfToAFolderAndASizeRange" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.112"/>
+  <testcase name="HOM_15_w53_switchingABuiltInOnAddsItsChipAndOffRemovesIt" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.105"/>
+  <testcase name="HOM_15_w53_everyTargetIsAFocusNodeWithAnId" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.072"/>
+  <testcase name="HOM_15_w53_selectingAFolderShowsThatFoldersFiles" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.146"/>
+  <testcase name="HOM_15_w53_theGridGroupsToAndPinsTheCurrentSectionHeader" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.071"/>
+  <testcase name="HOM_15_w53_theLastSourceIsRememberedAcrossOpens" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.086"/>
+  <testcase name="HOM_15_w53_theSheetsMainActionIsAColouredBoxWithPlainTextBelowIt" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.043"/>
+  <testcase name="HOM_15_w53_theEditorSavePairIsAColouredBoxOverPlainText" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.048"/>
+  <testcase name="HOM_15_w53_theChooserIsAFullPageWithACardAndExampleForEveryBuiltIn" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.045"/>
+  <testcase name="HOM_15_w53_theChooserSaysWhenNoFolderIsAdded" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.042"/>
+  <testcase name="HOM_15_w53_aCollectionWithNoMatchSaysSoAndACustomOneOffersItsRules" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.105"/>
+  <testcase name="HOM_15_w53_theSwitcherChipsAreRadioButtonsWithTheirSelectedState" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.086"/>
+  <testcase name="HOM_15_w53_groupByTypeFolderAndSizeMakeTheirOwnSections" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.067"/>
+  <testcase name="HOM_15_w53_largeFilesOpenBiggestFirstUntilTheOwnerSetsADefault" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.099"/>
+  <testcase name="HOM_15_w53_withNoFolderTheEmptyStateSaysHowToAddOneAndItsButtonOpensThePicker" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.04"/>
+  <testcase name="HOM_15_w53_deletingACollectionAsksFirstAndForgetsItsSortChoice" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.063"/>
+  <testcase name="HOM_15_w53_eachSourceRemembersItsOwnSortAndGroup" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.314"/>
+  <testcase name="HOM_15_w53_theSortAndGroupSheetHasVisualCardsForSortOrderAndGroup" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.041"/>
+  <testcase name="HOM_15_w53_afterTheFirstReadAFreshScanReplacesTheFilesAndSaysUpdating" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.042"/>
+  <testcase name="HOM_15_w53_dateAddedAppearsOnlyWhenSomeFileHasOne" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.047"/>
+  <testcase name="HOM_15_w53_moreThanTwoThousandFilesShowTheFirstTwoThousandAndSaySo" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.045"/>
+  <testcase name="HOM_15_w53_theChooserReordersWithMoveUpAndMoveDownAndRemoves" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.082"/>
+  <testcase name="HOM_15_w53_theSwitcherAndControlsHoldAtFontScale2InRtl" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.067"/>
+  <testcase name="HOM_15_w53_theChooserListsFoldersAndOffersToAddOne" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.049"/>
+  <testcase name="HOM_15_w53_selectingACollectionShowsOnlyItsFilesAndTheCount" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.248"/>
+  <testcase name="HOM_15_w53_groupByDateShowsTheSectionsWithCountsInTheList" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.046"/>
+  <testcase name="HOM_15_w53_landscapeKeepsTheListTheSwitcherAndTheSheetUsable" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.04"/>
+  <testcase name="HOM_15_w53_aSourceCanFollowTheGlobalDefaultAndBeResetToIt" classname="com.bos.sphere.FilesCollectionsW53UiTest" time="0.17"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

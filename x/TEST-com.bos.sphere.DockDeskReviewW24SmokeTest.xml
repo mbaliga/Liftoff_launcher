@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DockDeskReviewW24SmokeTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:27:05" hostname="runnervmee2he" time="0.569">
+  <properties/>
+  <testcase name="INP_05_focusDockWithTheRecentsPanelOpenClosesItAndTheRailTakesFocus" classname="com.bos.sphere.DockDeskReviewW24SmokeTest" time="0.178"/>
+  <testcase name="STR_14_withRightSideDockRailOpenRecentsFromTheDrawerClosesItAndTheRailTakesFocus" classname="com.bos.sphere.DockDeskReviewW24SmokeTest" time="0.39"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

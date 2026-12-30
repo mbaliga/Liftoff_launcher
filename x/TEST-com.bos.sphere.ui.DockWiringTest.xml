@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.DockWiringTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:00" hostname="runnervmee2he" time="0.268">
+  <properties/>
+  <testcase name="INP_01_aDesktopOnlyInstallLeavesTheRailOffThePhoneHomeGraph" classname="com.bos.sphere.ui.DockWiringTest" time="0.037"/>
+  <testcase name="INP_01_theBridgeRegistersARailItemAsAFocusNodeOnTheHomeLayerAndForwardsFocusAndRemoval" classname="com.bos.sphere.ui.DockWiringTest" time="0.027"/>
+  <testcase name="INP_01_theDialogHookMarksTheDockDialogLayerAboveTheHomeWhileItIsComposed" classname="com.bos.sphere.ui.DockWiringTest" time="0.04"/>
+  <testcase name="INP_05_theRealControllerKeepsTheFocusRequestPendingForTheRailThatAppearsAfterTheOverlayCloses" classname="com.bos.sphere.ui.DockWiringTest" time="0.032"/>
+  <testcase name="INP_05_focusDockWithNothingOpenLeavesEverythingAloneAndStillReachesTheDock" classname="com.bos.sphere.ui.DockWiringTest" time="0.035"/>
+  <testcase name="INP_01_installPublishesTheBridgeAndHookWhileComposedAndRemovesThemWhenItLeaves" classname="com.bos.sphere.ui.DockWiringTest" time="0.038"/>
+  <testcase name="INP_01_theDesktopSurfaceInstallsTheHookButNoBridgeAndTheHomeKeepsItsBridgeWhenTheDesktopLeaves" classname="com.bos.sphere.ui.DockWiringTest" time="0.03"/>
+  <testcase name="INP_05_focusDockWithAnOverlayOpenClosesItFirstThenHandsTheCommandToTheDock" classname="com.bos.sphere.ui.DockWiringTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

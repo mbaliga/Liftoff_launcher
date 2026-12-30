@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.WallpaperRowsW26Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:31:55" hostname="runnervmee2he" time="0.131">
+  <properties/>
+  <testcase name="HOM_16_theLookCategoryNoLongerHidesTheOnlyBackgroundRow" classname="com.bos.sphere.WallpaperRowsW26Test" time="0.028"/>
+  <testcase name="HOM_16_theSwitchTurnsThePagesRowOnAndOff" classname="com.bos.sphere.WallpaperRowsW26Test" time="0.023"/>
+  <testcase name="HOM_16_theWallpaperRowsAreInTheHomeScreenCategoryInEveryState" classname="com.bos.sphere.WallpaperRowsW26Test" time="0.03"/>
+  <testcase name="HOM_16_openingEachPaneShowsTheLiveWallpapersAndSelectingOneChangesThePrefs" classname="com.bos.sphere.WallpaperRowsW26Test" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
