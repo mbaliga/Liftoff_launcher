@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.bos.sphere.trial"
+    android:versionCode="643"
+    android:versionName="0.2.0" >
+
+    <uses-sdk
+        android:minSdkVersion="31"
+        android:targetSdkVersion="36" />
+
+    <!-- Permissions -->
+    <!-- Wave 43 (radarWeb, docs/decisions/radarWebSuggest.md): normal permission, no prompt. Used by exactly one class, core-data WebSuggestHttp.kt: Radar's live web and Play Store suggestions (the typed text to the chosen engine over HTTPS), switchable off in Ground Control > Radar > Web suggestions. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- W25: ACTION_DELETE shows nothing on Android 9+ without this normal permission; it only lets the system confirmation dialog appear. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- HOM-17: usage access is a special access the user grants in system settings; read-only, never leaves the device. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+    <!--
+         Wave 58 (docs/decisions/defects58.md): the Health Connect reads and ACTIVITY_RECOGNITION are gone (the status strip that showed steps went in wave 38),
+         and so are READ_MEDIA_IMAGES/VIDEO/AUDIO (never requested: file results come from the folders the user picks). PermissionConsumersW58AuditTest lists every
+         permission below with the code that uses it.
+    -->
+    <!-- PAL-17: other apps guard a read-only search provider with this normal permission; Radar lists them and the user approves each. -->
+    <permission
+        android:name="com.bos.sphere.trial.permission.READ_SEARCH"
+        android:protectionLevel="normal" />
+
+    <uses-permission android:name="com.bos.sphere.trial.permission.READ_SEARCH" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- ebbflowNow: normal permission, no prompt. It only puts Liftoff on Ebbflow's list; the switch the user turns on there is what lets it read one word and one number. -->
+    <uses-permission android:name="xyz.mdhv.ebbflow.trial.permission.READ_RHYTHM_NOW" />
+    <!-- Network-aware dot grid -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Wave 34: WifiManager.isWifiEnabled for the Connectivity sheet (normal permission, no prompt). -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Haptic tick when a motion gesture fires -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Silent / vibrate / Do-Not-Disturb actions (user grants access in system settings) -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Optional background motion gestures -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Query other launchable activities so LauncherApps can enumerate the inventory. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="xyz.mdhv.ebbflow.trial" />
+        <package android:name="io.github.mbaliga.fylz" />
+        <package android:name="io.github.mbaliga.fylz.debug" />
+        <package android:name="com.fotoxplorr.app" />
+        <package android:name="com.fotoxplorr.app.debug" />
+        <package android:name="com.fotoxplorr.app.connect" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="org.thoughtcrime.securesms" />
+
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- PAL-17: lets Radar see apps that offer a guarded search provider (package visibility, Android 11+). -->
+        <intent>
+            <action android:name="com.bos.sphere.action.SEARCH_PROVIDER" />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <permission
+        android:name="com.bos.sphere.trial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.bos.sphere.trial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
+    <application
+        android:name="com.bos.sphere.LiftoffApplication"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:debuggable="true"
+        android:enableOnBackInvokedCallback="true"
+        android:extractNativeLibs="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SphereLauncher" >
+        <activity
+            android:name="com.bos.sphere.MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="unspecified"
+            android:stateNotNeeded="true"
+            android:theme="@style/Theme.SphereLauncher"
+            android:windowSoftInputMode="adjustNothing" >
+
+            <!-- Standard launch -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Makes this a home app: HOME + DEFAULT so the home button returns here -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity> <!-- Android 14+: Health Connect's "view permission usage" entry point -->
+        <activity-alias
+            android:name="com.bos.sphere.ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity="com.bos.sphere.MainActivity" >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Desktop surface for external displays (EXT-02): resizable, not a home app, one per display. -->
+        <activity
+            android:name="com.bos.sphere.DesktopActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection"
+            android:exported="false"
+            android:launchMode="standard"
+            android:resizeableActivity="true"
+            android:taskAffinity="com.bos.sphere.desktop"
+            android:theme="@style/Theme.SphereLauncher"
+            android:windowSoftInputMode="adjustNothing" >
+
+            <!-- EXT-05: a sensible freeform window, never smaller than the compact layout is tested for. -->
+            <layout
+                android:defaultHeight="600dp"
+                android:defaultWidth="960dp"
+                android:gravity="center"
+                android:minHeight="320dp"
+                android:minWidth="360dp" />
+        </activity>
+
+        <!-- The phone as trackpad and keyboard for the desktop surface (EXT-10). -->
+        <activity
+            android:name="com.bos.sphere.PhoneInputActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SphereLauncher" />
+
+        <!-- Wave 39 (dockThemes): a .liftofftheme file opened from elsewhere lands on the theme preview; nothing is applied until Apply is tapped. -->
+        <activity
+            android:name="com.bos.sphere.ThemeImportActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.SphereLauncher" >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data
+                    android:mimeType="application/x-liftofftheme"
+                    android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data
+                    android:host="*"
+                    android:mimeType="*/*"
+                    android:pathPattern=".*\\.liftofftheme"
+                    android:scheme="content" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.bos.sphere.core.data.SphereNotificationListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.bos.sphere.MotionGestureService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse" >
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Listens to the accelerometer and gyroscope for user-configured motion gestures (shake, flick, flip) that toggle ringer mode, flashlight and shortcuts while the launcher is not in the foreground." />
+        </service>
+        <!-- WSP-11: a timed trigger posts a notification with an Open action. -->
+        <receiver
+            android:name="com.bos.sphere.feature.dock.ScheduledLaunchReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.bos.sphere.feature.dock.BootReceiver"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver> <!-- WSP-12: explicit intents for workspaces, sessions and groups (Tasker-style tools). -->
+        <receiver
+            android:name="com.bos.sphere.feature.dock.AutomationReceiver"
+            android:exported="true" />
+
+        <activity
+            android:name="com.bos.sphere.feature.dock.RunActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!--
+             PAL-11: reconciles the on-device file index in the background (constrained, not persisted across reboot;
+             the index itself is on disk and the job is rescheduled whenever the launcher starts).
+        -->
+        <service
+            android:name="com.bos.sphere.feature.search.palette.FileIndexJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" /> <!-- Handles the Always / Never actions of the "open the desktop here?" notification (EXT-02). -->
+        <receiver
+            android:name="com.bos.sphere.feature.desktop.DesktopOfferReceiver"
+            android:exported="false" /> <!-- Reopens the desktop surface from a Radar result or the dock item (EXT-02). -->
+        <activity
+            android:name="com.bos.sphere.feature.desktop.DesktopOpenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" /> <!-- STR-11: the digest as a home widget (AppWidgetProvider and RemoteViews; no service, no network). -->
+        <receiver
+            android:name="com.bos.sphere.ui.DigestWidgetProvider"
+            android:exported="false"
+            android:label="@string/digest_widget_label" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/digest_widget_info" />
+        </receiver>
+
+        <activity
+            android:name="dev.aarso.crashrecovery.CrashRecoveryActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.NoTitleBar" />
+        <activity
+            android:name="androidx.activity.ComponentActivity"
+            android:exported="true" />
+        <activity
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            android:exported="true" />
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.bos.sphere.trial.androidx-startup"
+            android:exported="false" >
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP" >
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
