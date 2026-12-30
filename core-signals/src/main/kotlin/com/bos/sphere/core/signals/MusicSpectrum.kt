@@ -154,7 +154,7 @@ class MusicSpectrum(private val size: Int = 1024) {
         /** Two steps of an eight-bit sample: below it there is no music, only rounding. */
         private const val SILENCE = 2.5f / 128f
         private const val BEAT_BANDS = 7
-        private const val BEAT_GAP_S = 0.22f
+        private const val BEAT_GAP_S = 0.34f
         private val LN2 = ln(2f)
 
         /** The lower edge of band [b]: evenly spread in pitch between [LOW_HZ] and [HIGH_HZ]. */

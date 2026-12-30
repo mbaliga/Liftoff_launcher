@@ -704,7 +704,7 @@ class StudioSchemaW56Test {
         assertEquals(listOf("Collapsed", "PinnedPlusRecent"), dockEnum("DockMode").map { it.id })
         assertEquals(listOf("Bottom", "Left", "Right"), dockEnum("DockEdge").map { it.id })
         // The ids the app writes for the id-based enums (a theme pack and a settings file spell them this way).
-        assertEquals(listOf("solid", "gradient", "live", "system", "picture"), WallpaperKind.entries.map { it.id })
+        assertEquals(listOf("solid", "gradient", "live", "system", "picture", "music"), WallpaperKind.entries.map { it.id })
         assertEquals(listOf("standard", "transparent", "3d"), DockStyle.entries.map { it.id })
         // Every key the exported default document would write for an enum parses back to one of the schema options.
         val d = exportedDefaults()

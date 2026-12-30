@@ -290,7 +290,7 @@ internal class WormholePainter(g: VisualizerCanvas) : MusicPainter(g) {
             val u = ((i + shift * 0.6f) / (SPOKES - 1f)).let { if (it > 1f) 2f - it else it }
             s[i] = (0.25f * m.at(u - 0.05f) + 0.5f * m.at(u) + 0.25f * m.at(u + 0.05f)) * k
         }
-        loud[newest] = (0.25f + 0.85f * m.level) * k * m.awake.coerceAtLeast(0.55f) + 0.55f * m.pulse
+        loud[newest] = (0.28f + 0.42f * m.level) * k + 0.75f * m.pulse
     }
 
     override fun step(m: VisualizerMix, dt: Float) {

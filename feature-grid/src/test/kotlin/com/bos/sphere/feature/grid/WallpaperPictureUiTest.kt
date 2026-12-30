@@ -47,7 +47,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Wave 34 (wallpaper): the one Wallpaper picker with its five kinds, the Picture row (Photo Picker seam and importer seam with fakes), the animated choices that only an
+ * Wave 34 (wallpaper): the one Wallpaper picker with its six kinds, the Picture row (Photo Picker seam and importer seam with fakes), the animated choices that only an
  * animated file gets (Still / Animated, Play once / Loop, Continuous / Bounce; a video has no Bounce), the power-warning dialog, the standing warning, the fallbacks and the
  * System live wallpaper row. Screenshots: build/screenshots/wallpaper34-*.png (read and judged by hand).
  */
@@ -106,10 +106,10 @@ class WallpaperPictureUiTest {
     }
     private fun file(name: String) = File(PictureFiles.dir(ctx).also { it.mkdirs() }, name).also { it.writeBytes(byteArrayOf(1)) }
 
-    @Test fun HOM_16_thereIsOneWallpaperPickerWithTheFiveKindsAndNoSeparateBackgroundRow() {
+    @Test fun HOM_16_thereIsOneWallpaperPickerWithTheSixKindsAndNoSeparateBackgroundRow() {
         show()
-        for (k in listOf("Solid colour", "Gradient", "Signal wallpaper", "System live wallpaper", "Picture")) assertTrue("$k listed", exists(k))
-        assertEquals(listOf("solid", "gradient", "live", "system", "picture"), WallpaperKind.entries.map { it.id })
+        for (k in listOf("Solid colour", "Gradient", "Signal wallpaper", "System live wallpaper", "Picture", "Music visualizer")) assertTrue("$k listed", exists(k))
+        assertEquals(listOf("solid", "gradient", "live", "system", "picture", "music"), WallpaperKind.entries.map { it.id })
         assertFalse(exists("Background")); assertFalse(exists("Live wallpaper"))
         // the existing signal wallpapers are untouched: still reachable under their kind
         assertTrue(exists("Slot 1"))

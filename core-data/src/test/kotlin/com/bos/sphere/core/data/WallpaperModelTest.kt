@@ -19,7 +19,7 @@ class WallpaperModelTest {
         assertTrue(p.pagesSameAsGlance)
         assertEquals(p.wallpaper(WallpaperSurface.Glance), p.wallpaper(WallpaperSurface.Pages))
         assertTrue(p.sharesWallpaper(WallpaperSurface.Pages))
-        assertEquals(listOf("solid", "gradient", "live", "system", "picture"), WallpaperKind.entries.map { it.id }) // wave 34: exactly these five
+        assertEquals(listOf("solid", "gradient", "live", "system", "picture", "music"), WallpaperKind.entries.map { it.id }) // wave 34, and the Music visualizer: exactly these six
     }
 
     @Test fun CFG_03_anInstallFromBeforeKeepsItsBackgroundAsTheGlanceWallpaperWithSameAsGlanceOn() {
