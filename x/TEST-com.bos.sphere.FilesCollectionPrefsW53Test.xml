@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.FilesCollectionPrefsW53Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:16" hostname="runnervmee2he" time="0.626">
+  <properties/>
+  <testcase name="HOM_15_w53_collectionsAndTheSourceAreKeptAcrossInstances" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.054"/>
+  <testcase name="HOM_15_w53_damagedStoredValuesFallBackToTheDefaults" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.084"/>
+  <testcase name="HOM_15_w53_setForAllForgetsThePerSourceChoices" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.069"/>
+  <testcase name="HOM_15_w53_theMemoryIsBoundedAndKeepsTheNewest" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.319"/>
+  <testcase name="HOM_15_w53_largeFilesStartBySizeUntilADefaultIsSet" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.03"/>
+  <testcase name="HOM_15_w53_aSourceUsesItsOwnChoiceElseTheDefault" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.048"/>
+  <testcase name="HOM_15_w53_aFreshStoreHasTheDefaultCollectionsAllAndDateModifiedNewestFirst" classname="com.bos.sphere.FilesCollectionPrefsW53Test" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

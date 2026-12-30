@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HomeUnifyReviewFlowTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:49" hostname="runnervmee2he" time="0.48">
+  <properties/>
+  <testcase name="HOM_23_w28_everyStopOfTheOneIndicatorIsAtLeast48DpToTap" classname="com.bos.sphere.HomeUnifyReviewFlowTest" time="0.071"/>
+  <testcase name="HOM_23_w28_withGlanceOffASwipeInTheMiddleOfPageOneNeverOpensComms" classname="com.bos.sphere.HomeUnifyReviewFlowTest" time="0.124"/>
+  <testcase name="HOM_23_w28_aSwipeBackFromPageOneInEditModeStaysInEditMode" classname="com.bos.sphere.HomeUnifyReviewFlowTest" time="0.207"/>
+  <testcase name="HOM_23_w28_anEdgeSwipeThatOpensTheDockRailOnGlanceDoesNotAlsoPageTheHome" classname="com.bos.sphere.HomeUnifyReviewFlowTest" time="0.078"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

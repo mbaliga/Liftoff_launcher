@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.TourBusySmokeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:26" hostname="runnervmee2he" time="3.973">
+  <properties/>
+  <testcase name="HOM_01_busyTourDrawerOpensRotatesAndCloses" classname="com.bos.sphere.TourBusySmokeTest" time="0.358"/>
+  <testcase name="CFG_09_busyTourGroundControlWalksEveryCategoryAndGlanceOnAndOffRenderOnABusyState" classname="com.bos.sphere.TourBusySmokeTest" time="0.454"/>
+  <testcase name="PAL_18_busyTourRadarFindsAmong500AppsKeepsTheOrbitAndEnterLaunches" classname="com.bos.sphere.TourBusySmokeTest" time="0.501"/>
+  <testcase name="STR_02_busyTourLaunchpadShowsGroupsAndATapOnANotificationSendsItsPendingIntent" classname="com.bos.sphere.TourBusySmokeTest" time="1.299"/>
+  <testcase name="HOM_23_busyTourStartsOnGlanceWithTheControlsAndLongPressWorks" classname="com.bos.sphere.TourBusySmokeTest" time="0.545"/>
+  <testcase name="STR_14_busyTourRecentsListsHistoryOpensAnAppClearsAndCloses" classname="com.bos.sphere.TourBusySmokeTest" time="0.815"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

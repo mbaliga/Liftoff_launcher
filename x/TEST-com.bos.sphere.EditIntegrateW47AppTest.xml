@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.EditIntegrateW47AppTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:06" hostname="runnervmee2he" time="8.667">
+  <properties/>
+  <testcase name="HOM_12_w47_z4_shotItemSheet" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.73"/>
+  <testcase name="HOM_12_w47_z1_shotEditEntry" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.573"/>
+  <testcase name="HOM_07_w47_b4b_aWidgetBlocksItCannotGrowOverAnotherItem" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.191"/>
+  <testcase name="HOM_07_w47_z3_shotWidgetSelectedWithHandles" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.937"/>
+  <testcase name="HOM_12_w47_z5_shotPageEditor" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.407"/>
+  <testcase name="HOM_12_w47_z2_shotIconSelectedWithTheBar" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.553"/>
+  <testcase name="HOM_07_w47_b5_aLimitShowsTheRedStateAndTheWidgetStays" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.19"/>
+  <testcase name="HOM_12_w47_a6_cancelRestoresTheSnapshotAfterABarRemovalAndDoneSaves" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.36"/>
+  <testcase name="HOM_12_w47_c4_cancelInThePageEditorRestoresTheSessionSnapshotAndAsksOnlyWhenSomethingChanged" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.313"/>
+  <testcase name="HOM_12_w47_c3_addAPageReorderAPageAndDeleteWithUndo" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.263"/>
+  <testcase name="HOM_12_w47_a2_aLongPressSelectsAnIconWithTheActionBarAndOneSelectionAtATime" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.184"/>
+  <testcase name="HOM_12_w47_a1_editEntryShowsTheBarTheTrayAndTheHint" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.19"/>
+  <testcase name="HOM_07_w48_e1_aSizePresetThatWouldCoverANeighbourIsRefusedLikeAHandleDrag" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.234"/>
+  <testcase name="HOM_12_w48_e3_cancelPutsTheWidgetSizeBackNotOnlyTheLayout" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.245"/>
+  <testcase name="HOM_07_w47_b3_theBarsResizeKeepsTheHandlesAndAnnouncesWithoutAnyDoneMode" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.179"/>
+  <testcase name="HOM_12_w47_c5_doneInThePageEditorKeepsTheChanges" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.191"/>
+  <testcase name="HOM_12_w47_c1_thePageEditorUsesTheOneEditBarAndHasNoTrayNoOldPills" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.223"/>
+  <testcase name="HOM_12_w48_e6_cancelWithNothingChangedStillLeavesAtOnceWithoutAsking" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.191"/>
+  <testcase name="HOM_07_w47_b1_aTapSelectsAWidgetAndShowsItsHandlesTheBarHasResize" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.192"/>
+  <testcase name="HOM_12_w47_a5_removeFromTheBarRemovesWithAnUndoAndUndoRestoresIt" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.362"/>
+  <testcase name="HOM_07_w47_b2_aHorizontalOnlyProviderShowsFewerHandles" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.251"/>
+  <testcase name="HOM_12_w47_a3_aTapAlsoSelectsAndASecondTapDeselects" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.191"/>
+  <testcase name="HOM_07_w47_b6_theSheetsSizePresetsRespectTheProviderLimits" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.173"/>
+  <testcase name="HOM_07_w48_e2_aSizePresetOverFreeCellsStillApplies" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.21"/>
+  <testcase name="HOM_12_w47_a4_settingsOpensTheItemSheetAndTheBarStaysBelowTheChrome" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.186"/>
+  <testcase name="HOM_12_w48_e4_cancelPutsFolderContentsAndTheClockTileSettingsBack" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.225"/>
+  <testcase name="HOM_12_w47_c2_theStripIsAboveTheLiveCardAndTheTabsBelowAndTheCardIsWholeAndLarge" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.158"/>
+  <testcase name="HOM_07_w47_b4_draggingAHandleShowsTheGhostTheChipAndTheGridDotsAndReleaseResizes" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.17"/>
+  <testcase name="HOM_12_w48_e5_doneKeepsTheFolderAndClockChanges" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.235"/>
+  <testcase name="HOM_12_w47_d1_theHotspotsAreInertAndTheSideTrayIsHiddenWhileEditing" classname="com.bos.sphere.EditIntegrateW47AppTest" time="0.159"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

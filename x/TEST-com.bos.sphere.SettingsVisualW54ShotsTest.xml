@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsVisualW54ShotsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:11" hostname="runnervmee2he" time="3.987">
+  <properties/>
+  <testcase name="languagePage" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.335"/>
+  <testcase name="sidePanel" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.407"/>
+  <testcase name="indicator" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.532"/>
+  <testcase name="look" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.417"/>
+  <testcase name="radar" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.398"/>
+  <testcase name="homeScreen" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.382"/>
+  <testcase name="corners" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.395"/>
+  <testcase name="appDrawer" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.366"/>
+  <testcase name="homeScreenFont2" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.38"/>
+  <testcase name="homeScreenLight" classname="com.bos.sphere.SettingsVisualW54ShotsTest" time="0.373"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

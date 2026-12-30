@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.PanelWidgetsSettingsW52Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:59" hostname="runnervmee2he" time="0.112">
+  <properties/>
+  <testcase name="STR_15_theSwitchIsThereDefaultsOffAndHidesThePositionChoice" classname="com.bos.sphere.PanelWidgetsSettingsW52Test" time="0.037"/>
+  <testcase name="STR_15_turningItOnStoresItAndOffersThePositionChoiceWhichStoresTheSlot" classname="com.bos.sphere.PanelWidgetsSettingsW52Test" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

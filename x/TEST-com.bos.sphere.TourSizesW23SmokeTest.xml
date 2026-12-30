@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.TourSizesW23SmokeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:48" hostname="runnervmee2he" time="1.265">
+  <properties/>
+  <testcase name="NFR_19_tourOnALargeTablet" classname="com.bos.sphere.TourSizesW23SmokeTest" time="0.361"/>
+  <testcase name="NFR_19_tourAtATinyWindow" classname="com.bos.sphere.TourSizesW23SmokeTest" time="0.46"/>
+  <testcase name="NFR_19_tourOnAFoldedCoverScreen" classname="com.bos.sphere.TourSizesW23SmokeTest" time="0.444"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

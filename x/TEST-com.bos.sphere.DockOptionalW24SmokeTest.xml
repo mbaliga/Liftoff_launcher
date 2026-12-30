@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DockOptionalW24SmokeTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:36" hostname="runnervmee2he" time="1.044">
+  <properties/>
+  <testcase name="STR_14_withTheRightSideOnDockRailAndTheDockOffOpenRecentsSaysTheDockIsOffInsteadOfNothing" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.131"/>
+  <testcase name="INP_05_onTheDefaultGlanceLandingFocusDockLeavesRadarOpenAndSaysTheLandingHasNoDock" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.171"/>
+  <testcase name="INP_05_withTheDockOffFocusDockLeavesRadarOpen" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.138"/>
+  <testcase name="INP_05_withTheDockOnFocusDockStillClosesTheDrawerAndTheRailTakesFocus" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.143"/>
+  <testcase name="INP_05_withNoDockToComeFocusDockClosesNothingAndReportsWhy" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.026"/>
+  <testcase name="INP_05_withTheDockOffFocusDockLeavesTheDrawerOpenAndSaysTheDockIsOff" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.159"/>
+  <testcase name="INP_05_noDockIsOffOnlyWhenTheLandingWouldDrawARailAndTheSettingIsOff" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.036"/>
+  <testcase name="STR_14_onGlanceWithTheRightSideOnDockRailOpenRecentsStillRevealsTheRailWithTheDockOff" classname="com.bos.sphere.DockOptionalW24SmokeTest" time="0.237"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

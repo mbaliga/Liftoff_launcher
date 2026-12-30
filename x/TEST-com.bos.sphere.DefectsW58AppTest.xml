@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DefectsW58AppTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:33" hostname="runnervmee2he" time="1.863">
+  <properties/>
+  <testcase name="CFG_63_glanceShowsLongPressForOptionsOnceOnAFreshInstall" classname="com.bos.sphere.DefectsW58AppTest" time="1.717"/>
+  <testcase name="CFG_61_theClockFormatRowOffersSystemFirstAndShowsItAsTheDefault" classname="com.bos.sphere.DefectsW58AppTest" time="0.026"/>
+  <testcase name="CFG_62_turningPinchDensityOffPutsTheCustomPinchBindingsBack" classname="com.bos.sphere.DefectsW58AppTest" time="0.031"/>
+  <testcase name="CFG_62_pickingARadarLayoutLeavesKeepThisLayoutWithAKeyboardAlone" classname="com.bos.sphere.DefectsW58AppTest" time="0.026"/>
+  <testcase name="CFG_63_aSilentActionWithoutAccessAsksFirstAndNeverOpensTheSystemPageOnItsOwn" classname="com.bos.sphere.DefectsW58AppTest" time="0.029"/>
+  <testcase name="CFG_62_webSuggestionsSaysWhyItDoesNothingWhileWebResultsIsOff" classname="com.bos.sphere.DefectsW58AppTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

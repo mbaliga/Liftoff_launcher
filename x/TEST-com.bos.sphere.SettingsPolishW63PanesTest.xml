@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsPolishW63PanesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:07" hostname="runnervmee2he" time="0.274">
+  <properties/>
+  <testcase name="CFG_67_everyPaneWave56NamedIsNowDeclared" classname="com.bos.sphere.SettingsPolishW63PanesTest" time="0.269"/>
+  <testcase name="CFG_67_theAppGroupsPageDeclaresItsStaticRows" classname="com.bos.sphere.SettingsPolishW63PanesTest" time="0.004"/>
+  <testcase name="CFG_67_theDockPageDeclaresItsTwoActionRows" classname="com.bos.sphere.SettingsPolishW63PanesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

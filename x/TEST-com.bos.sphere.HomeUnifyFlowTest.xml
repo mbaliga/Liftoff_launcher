@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HomeUnifyFlowTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:35" hostname="runnervmee2he" time="13.139">
+  <properties/>
+  <testcase name="HOM_01_w28_fromGlanceWithPagesOffTheQuickSheetTurnsPagedOnEditHomeAddsAnAppAndATileAndOneIndicatorStaysInPlaceWhileSwiping" classname="com.bos.sphere.HomeUnifyFlowTest" time="4.429"/>
+  <testcase name="HOM_01_w28_groundControlAddPageAddsAPageWhenPaginatedAndNeverAsksScrollOrPaginated" classname="com.bos.sphere.HomeUnifyFlowTest" time="0.12"/>
+  <testcase name="HOM_01_w28_continuousModeFollowsGlanceInTheSamePagerWithOneIndicatorAndTheColumnFill" classname="com.bos.sphere.HomeUnifyFlowTest" time="2.141"/>
+  <testcase name="HOM_23_w28_rightToLeftOrderMirrorsTheSwipesAndTheIndicator" classname="com.bos.sphere.HomeUnifyFlowTest" time="4.133"/>
+  <testcase name="HOM_01_w28_continuousLandscapeShowsMoreColumnsAndTheSameSingleIndicator" classname="com.bos.sphere.HomeUnifyFlowTest" time="2.124"/>
+  <testcase name="HOM_01_w28_withGlanceAndPagesBothOffHomeIsOneEditableFirstPageAndNoIndicator" classname="com.bos.sphere.HomeUnifyFlowTest" time="0.082"/>
+  <testcase name="HOM_23_w28_theHomeButtonReturnsToGlanceWhenOnElseToThePageAndTalkBackHearsStopPositionsIncludingGlance" classname="com.bos.sphere.HomeUnifyFlowTest" time="0.109"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

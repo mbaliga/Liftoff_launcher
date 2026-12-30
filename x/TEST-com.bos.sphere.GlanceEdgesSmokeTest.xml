@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.GlanceEdgesSmokeTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:26" hostname="runnervmee2he" time="3.523">
+  <properties/>
+  <testcase name="STR_14_withTheRightSideOnTheDockRailGlanceHasNoRecentsHandleAndNoIndicatorDot" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.075"/>
+  <testcase name="STR_01_landscapeTheLeftEdgeSwipeAndTheHandlesWorkOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.149"/>
+  <testcase name="STR_01_aFreshStateIsOnGlanceWithTheLeftPageOnLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.094"/>
+  <testcase name="STR_01_aSwipeStartingAtAHotspotCornerOnTheLeftEdgeOpensLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.114"/>
+  <testcase name="STR_01_aTouchSwipeFromTheLeftEdgeOpensLaunchpadOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.129"/>
+  <testcase name="STR_14_landscapeTheRightEdgeSwipeOpensRecentsOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.104"/>
+  <testcase name="HOM_23_theRailSettingKeepsTheQuietHandleOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.133"/>
+  <testcase name="STR_01_rightToLeftOrderTheLaunchpadHandleSitsOnTheRightEdge" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.175"/>
+  <testcase name="STR_14_aSwipeFromARightHotspotCornerOpensRecents" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.155"/>
+  <testcase name="STR_14_theRightEdgeSwipeWorksWhileTheMusicControlsArePoppedIn" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.142"/>
+  <testcase name="STR_14_aTapOnTheGlanceRightHandleOpensRecents" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.106"/>
+  <testcase name="STR_01_aTapOnTheGlanceLeftHandleOpensLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.117"/>
+  <testcase name="STR_01_theKeyboardShortcutOpensLaunchpadOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.111"/>
+  <testcase name="STR_14_withTheRightSideOffGlanceDrawsNoRecentsHandleAndTheIndicatorNeverHasARightDot" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.079"/>
+  <testcase name="STR_01_theEdgeSwipeWorksWhileTheMusicControlsArePoppedIn" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.122"/>
+  <testcase name="STR_01_rightToLeftOrderCommsOpensFromThePhysicalRightEdgeAndRecentsFromTheLeft" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.188"/>
+  <testcase name="STR_01_theEdgeSwipeWorksWithTheLeftPageAtItsDefaultExplicitlySet" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.155"/>
+  <testcase name="STR_14_rightToLeftOrderRecentsOpensFromThePhysicalLeftEdge" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.146"/>
+  <testcase name="HOM_23_theHandlesWorkAfterTheControlsPopOutToo" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.125"/>
+  <testcase name="STR_14_aSwipeFromTheRightEdgeOpensRecentsOnGlanceWhenTheRightSideIsTheRecentsPanel" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.1"/>
+  <testcase name="HOM_23_theIndicatorLaunchpadGlyphOpensLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.114"/>
+  <testcase name="HOM_22_withGlanceOffThePagesKeepTheirOwnHandles" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.075"/>
+  <testcase name="HOM_23_theIndicatorHasNoTrailingDotForTheRightPanelAndTheRightPanelStillOpensByHandleAndSwipe" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.115"/>
+  <testcase name="STR_01_aSwipeStartingBeyondTheEdgeZoneDoesNotOpenLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.097"/>
+  <testcase name="STR_01_aSwipeStartingAtTheBottomLeftHotspotCornerOpensLaunchpad" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.115"/>
+  <testcase name="STR_01_theGlanceEdgeZoneIsWideEnoughToStartWhereTheHandleIs" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.116"/>
+  <testcase name="HOM_23_glanceDrawsTheQuietLeftAndRightHandlesAndTheOldHandleIsNotThere" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.127"/>
+  <testcase name="STR_01_withLaunchpadOffGlanceDrawsNoLeftAffordanceAndNothingIsDead" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.136"/>
+  <testcase name="INP_08_theOpenLaunchpadCornerActionOpensLaunchpadOnGlance" classname="com.bos.sphere.GlanceEdgesSmokeTest" time="0.107"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

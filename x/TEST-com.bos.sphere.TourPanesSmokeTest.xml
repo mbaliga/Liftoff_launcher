@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.TourPanesSmokeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:44" hostname="runnervmee2he" time="1.789">
+  <properties/>
+  <testcase name="CFG_09_everyPaneAndVisualPickerPageOfGroundControlComposes" classname="com.bos.sphere.TourPanesSmokeTest" time="1.209"/>
+  <testcase name="CFG_09_everyCategoryOfGroundControlComposesItsRowsOnEveryHomeStyle" classname="com.bos.sphere.TourPanesSmokeTest" time="0.385"/>
+  <testcase name="CFG_77_theHotspotsRowIsTheEditorAndReadsHowManyAreOn" classname="com.bos.sphere.TourPanesSmokeTest" time="0.042"/>
+  <testcase name="HOM_23_theLaunchpadPageRowTurnsLaunchpadOffAndBack" classname="com.bos.sphere.TourPanesSmokeTest" time="0.152"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

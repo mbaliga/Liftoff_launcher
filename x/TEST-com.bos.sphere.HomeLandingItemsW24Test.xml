@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.HomeLandingItemsW24Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:33" hostname="runnervmee2he" time="1.289">
+  <properties/>
+  <testcase name="HOM_11_rotatingOnGlanceKeepsTheWidgetsAndTheStackOfTheSelectedAppsPages" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.13"/>
+  <testcase name="HOM_15_onGlanceAFilesTileThatIsAlreadyOnThePagesIsShownWhenItIsAddedAgain" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.183"/>
+  <testcase name="HOM_07_widgetsAndAStackSurviveAGlanceRoundTripAndEditModeRemovesAWidgetWithUndo" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.261"/>
+  <testcase name="HOM_12_onGlanceEditHomePagesInTheQuickSheetOpensTheEditCardOnSelectedApps" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.154"/>
+  <testcase name="HOM_18_w34_onGlanceTheFilesAndTimelinePanelsAreInTheCommsHubNotTheQuickSheetAndTheTimelineListsOpens" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.179"/>
+  <testcase name="HOM_15_onGlanceAFilesTilePlacedFromTheQuickSheetSwitchesToSelectedAppsWhereItIsShown" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.171"/>
+  <testcase name="HOM_12_aWorkspaceSwitchDuringEditModeEndsEditModeInsteadOfBecomingAnUndoableEdit" classname="com.bos.sphere.HomeLandingItemsW24Test" time="0.21"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

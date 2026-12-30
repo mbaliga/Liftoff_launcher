@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.AppSmokeTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:13" hostname="runnervmee2he" time="8.247">
+  <properties/>
+  <testcase name="NFR_19_aHomeIntentWhileTheDrawerIsOpenClosesIt" classname="com.bos.sphere.AppSmokeTest" time="0.371"/>
+  <testcase name="HOM_22_theOldCycleLandingShortcutDoesNothingAnyMore" classname="com.bos.sphere.AppSmokeTest" time="0.246"/>
+  <testcase name="HOM_22_aHotspotRunsItsAssignedAction" classname="com.bos.sphere.AppSmokeTest" time="0.521"/>
+  <testcase name="HOM_16_withBothSlotsNoneTheHomeDrawsAndAnnouncesNoBackground" classname="com.bos.sphere.AppSmokeTest" time="0.197"/>
+  <testcase name="NFR_11_theDrawerDoesNotComeBackAfterARestartWhenTheSettingIsOff" classname="com.bos.sphere.AppSmokeTest" time="0.492"/>
+  <testcase name="HOM_01_theAppStartsAndTheHomeShowsTheSeededAppsAndTheDock" classname="com.bos.sphere.AppSmokeTest" time="0.222"/>
+  <testcase name="PAL_01_aPrintableKeyDoesNotRestartRadarWhileItIsOpenAndTheDrawerKeepsItsKeys" classname="com.bos.sphere.AppSmokeTest" time="0.327"/>
+  <testcase name="INP_05_withNoOverlayOpenFocusDockFocusesTheRailAndNothingIsClosed" classname="com.bos.sphere.AppSmokeTest" time="0.22"/>
+  <testcase name="NFR_19_rotationKeepsTheOpenSurfaceAndTheHome" classname="com.bos.sphere.AppSmokeTest" time="0.303"/>
+  <testcase name="INP_05_focusDockClosesRadarAndTheRailTakesFocus" classname="com.bos.sphere.AppSmokeTest" time="0.232"/>
+  <testcase name="PAL_01_aPrintableKeyOnTheHomeOpensRadarWithThatCharacter" classname="com.bos.sphere.AppSmokeTest" time="0.262"/>
+  <testcase name="NFR_11_aRestartInSafeModeNeverRestoresAndKeepsTheRecord" classname="com.bos.sphere.AppSmokeTest" time="0.386"/>
+  <testcase name="INP_01_theComposedHomeRegistersItsRailAndCornersOnTheFocusGraphAndTheDrawerRaisesALayer" classname="com.bos.sphere.AppSmokeTest" time="0.298"/>
+  <testcase name="NFR_11_aRecreateOfTheActivityInTheSameProcessIsNotTakenForACrashLoop" classname="com.bos.sphere.AppSmokeTest" time="0.299"/>
+  <testcase name="HOM_22_glanceShowsOnlyTheClockAndTheFourHotspotsOnTheGraph" classname="com.bos.sphere.AppSmokeTest" time="0.365"/>
+  <testcase name="HOM_22_turningGlanceOnShowsTheCalmScreenAndOffBringsTheFirstPageBackWithNothingLost" classname="com.bos.sphere.AppSmokeTest" time="0.34"/>
+  <testcase name="HOM_01_aFolderOpenIntentWhileTheDrawerIsOpenClosesItAndOpensTheFolder" classname="com.bos.sphere.AppSmokeTest" time="0.289"/>
+  <testcase name="HOM_01_thePageGridShowsAppsAndAFolderAndTheFolderOpens" classname="com.bos.sphere.AppSmokeTest" time="0.198"/>
+  <testcase name="NFR_19_aHomeIntentWhileRadarIsOpenClosesIt" classname="com.bos.sphere.AppSmokeTest" time="0.224"/>
+  <testcase name="theSuiteNeverLeavesGlobalSnapshotWritesPending" classname="com.bos.sphere.AppSmokeTest" time="0.229"/>
+  <testcase name="NFR_11_aConfigurationChangeInTheSameProcessDoesNotReopenAClosedSurface" classname="com.bos.sphere.AppSmokeTest" time="0.392"/>
+  <testcase name="NFR_11_theDrawerComesBackAfterARestartWhenTheSettingIsOn" classname="com.bos.sphere.AppSmokeTest" time="0.351"/>
+  <testcase name="HOM_22_groundControlHomeHasTheGlanceSwitchAddPageAndOrderAndNoLandingRow" classname="com.bos.sphere.AppSmokeTest" time="0.515"/>
+  <testcase name="NFR_19_backClosesRadarThenTheDrawerThenDoesNothingOnTheHome" classname="com.bos.sphere.AppSmokeTest" time="0.233"/>
+  <testcase name="INP_05_focusDockClosesAnOpenDrawerAndTheRailTakesFocus" classname="com.bos.sphere.AppSmokeTest" time="0.214"/>
+  <testcase name="NFR_11_radarComesBackAfterARestartWhenTheSettingIsOn" classname="com.bos.sphere.AppSmokeTest" time="0.348"/>
+  <testcase name="HOM_16_aFreshHomeHasTheDefaultBackgroundPairAndAnnouncesTheSignalOnce" classname="com.bos.sphere.AppSmokeTest" time="0.167"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

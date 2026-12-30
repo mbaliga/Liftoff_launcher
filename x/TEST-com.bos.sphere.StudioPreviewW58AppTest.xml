@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.StudioPreviewW58AppTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:18" hostname="runnervmee2he" time="0.76">
+  <properties/>
+  <testcase name="CFG_73_theDockPreviewDrawsTheMagnificationAsASampleBulge" classname="com.bos.sphere.StudioPreviewW58AppTest" time="0.318"/>
+  <testcase name="CFG_73_theSidePanelPreviewHasNoWidgetCardsWithTheSectionOff" classname="com.bos.sphere.StudioPreviewW58AppTest" time="0.101"/>
+  <testcase name="CFG_73_theSidePanelPreviewShowsTheWidgetsSectionAsSampleCards" classname="com.bos.sphere.StudioPreviewW58AppTest" time="0.216"/>
+  <testcase name="CFG_74_theStudioRowSaysNotPublishedYetWhileItsAddressIsThePlaceholder" classname="com.bos.sphere.StudioPreviewW58AppTest" time="0.125"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

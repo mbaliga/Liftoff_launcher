@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DrawerRingW38Test" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:45" hostname="runnervmee2he" time="0.571">
+  <properties/>
+  <testcase name="CFG_15_w38_theEditorHasSixRowsAtSixSegments" classname="com.bos.sphere.DrawerRingW38Test" time="0.063"/>
+  <testcase name="CFG_15_w38_aSlotBeyondTheFourthCanBeEditedLikeTheFirstFour" classname="com.bos.sphere.DrawerRingW38Test" time="0.167"/>
+  <testcase name="CFG_15_w38_theCategoryHasTheEditorPaneTheLabelsToggleAndTheExistingDrawerOptions" classname="com.bos.sphere.DrawerRingW38Test" time="0.079"/>
+  <testcase name="CFG_15_w38_theLabelsToggleDefaultsOffAndWritesTheStore" classname="com.bos.sphere.DrawerRingW38Test" time="0.04"/>
+  <testcase name="CFG_15_w38_theEditorShowsExactlyOneRowPerSegmentForSixSevenAndEight" classname="com.bos.sphere.DrawerRingW38Test" time="0.047"/>
+  <testcase name="CFG_15_w38_theEditorHasSevenRowsAtSevenSegments" classname="com.bos.sphere.DrawerRingW38Test" time="0.046"/>
+  <testcase name="CFG_15_w38_theAppDrawerCategoryOffersRingSegmentsSixSevenOrEightWritingTheStore" classname="com.bos.sphere.DrawerRingW38Test" time="0.063"/>
+  <testcase name="CFG_15_w38_resetToDefaultPutsAllEightBackAndLeavesTheRingSize" classname="com.bos.sphere.DrawerRingW38Test" time="0.063"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

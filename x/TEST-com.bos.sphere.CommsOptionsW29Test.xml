@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.CommsOptionsW29Test" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:26" hostname="runnervmee2he" time="3.199">
+  <properties/>
+  <testcase name="STR_01_w29_confirmationButtonsStayOnScreenAtFontScale2" classname="com.bos.sphere.CommsOptionsW29Test" time="0.224"/>
+  <testcase name="STR_01_w29_backDismissesTheConfirmationNotGroundControl" classname="com.bos.sphere.CommsOptionsW29Test" time="0.184"/>
+  <testcase name="STR_01_w29_settingsSearchFindsEveryMovedRow" classname="com.bos.sphere.CommsOptionsW29Test" time="0.106"/>
+  <testcase name="STR_01_w29_everyCommsRowStringIsTranslatedIn8Languages" classname="com.bos.sphere.CommsOptionsW29Test" time="0.07"/>
+  <testcase name="STR_01_w29_theCommsCategoryListsEveryMovedOptionOnce" classname="com.bos.sphere.CommsOptionsW29Test" time="0.056"/>
+  <testcase name="STR_01_w29_theDefaultViewRowPersistsAndCommsOpensOnIt" classname="com.bos.sphere.CommsOptionsW29Test" time="0.053"/>
+  <testcase name="STR_01_w29_noChoiceNeedsTheSteppedSlabNowTheDefaultViewIsCards" classname="com.bos.sphere.CommsOptionsW29Test" time="0.059"/>
+  <testcase name="STR_17_theDefaultViewRowOffersTheCategoriesAndStoresTheChoiceWithTheExportedPrefs" classname="com.bos.sphere.CommsOptionsW29Test" time="0.059"/>
+  <testcase name="STR_01_w29_markAllReadMarksTheLiveListAndTheHistory" classname="com.bos.sphere.CommsOptionsW29Test" time="0.05"/>
+  <testcase name="STR_01_w29_theCommsSizeRowChangesTheScale" classname="com.bos.sphere.CommsOptionsW29Test" time="0.067"/>
+  <testcase name="STR_01_w29_theCommsRowsComposeAtNormalSize" classname="com.bos.sphere.CommsOptionsW29Test" time="0.41"/>
+  <testcase name="STR_01_w29_clearAllNotificationsDismissesTheLiveListOnly" classname="com.bos.sphere.CommsOptionsW29Test" time="0.063"/>
+  <testcase name="STR_16_theShowPinnedAtTheTopRowIsOnByDefaultAndStoresItsChoice" classname="com.bos.sphere.CommsOptionsW29Test" time="0.059"/>
+  <testcase name="STR_01_w29_theCommsRowsComposeAtFontScale2" classname="com.bos.sphere.CommsOptionsW29Test" time="0.323"/>
+  <testcase name="STR_01_w29_deleteHistoryAsksForConfirmationThenDeletes" classname="com.bos.sphere.CommsOptionsW29Test" time="0.189"/>
+  <testcase name="STR_01_w29_noLeftoverOptionsInTheMenuCodeOrDocs" classname="com.bos.sphere.CommsOptionsW29Test" time="0.091"/>
+  <testcase name="STR_01_w29_theCommsRowsComposeInRtl" classname="com.bos.sphere.CommsOptionsW29Test" time="0.425"/>
+  <testcase name="STR_02_w42_theShadeRowDefaultsOnPersistsAndChangesWhatDismissDoes" classname="com.bos.sphere.CommsOptionsW29Test" time="0.063"/>
+  <testcase name="STR_01_w29_theCommsSizeTitleIsNotCutAtFontScale2" classname="com.bos.sphere.CommsOptionsW29Test" time="0.077"/>
+  <testcase name="STR_01_w29_theCommsRowsComposeInRtlAtFontScale2" classname="com.bos.sphere.CommsOptionsW29Test" time="0.357"/>
+  <testcase name="STR_01_w29_everyNewStringIsTranslatedIn8Languages" classname="com.bos.sphere.CommsOptionsW29Test" time="0.103"/>
+  <testcase name="STR_01_w29_readHistoryAndGroupsAndRulesOpenCommsOnTheirScreens" classname="com.bos.sphere.CommsOptionsW29Test" time="0.04"/>
+  <testcase name="STR_01_w29_theActionRowsHaveASummaryLikeEveryOtherRow" classname="com.bos.sphere.CommsOptionsW29Test" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

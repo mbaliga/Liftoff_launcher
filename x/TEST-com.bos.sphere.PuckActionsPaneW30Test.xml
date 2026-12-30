@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.PuckActionsPaneW30Test" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:34:00" hostname="runnervmee2he" time="0.272">
+  <properties/>
+  <testcase name="CFG_15_w30_choosingAnActionForASlotChangesOnlyThatSlot" classname="com.bos.sphere.PuckActionsPaneW30Test" time="0.057"/>
+  <testcase name="CFG_15_w30_theEditorListsOneRowPerSegmentWithTheDefaultsInThem" classname="com.bos.sphere.PuckActionsPaneW30Test" time="0.033"/>
+  <testcase name="CFG_21_w48_aSlotsChoiceIsAFullRadioPageWithTheCurrentOneSelectedAndBackChangesNothing" classname="com.bos.sphere.PuckActionsPaneW30Test" time="0.043"/>
+  <testcase name="CFG_15_w30_aSlotCanBeRadarAnAppOrEmpty" classname="com.bos.sphere.PuckActionsPaneW30Test" time="0.108"/>
+  <testcase name="CFG_15_w30_resetPutsTheDefaultsBack" classname="com.bos.sphere.PuckActionsPaneW30Test" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

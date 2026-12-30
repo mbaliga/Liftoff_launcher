@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.CrashRecoveryIntegrationTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:29" hostname="runnervmee2he" time="4.324">
+  <properties/>
+  <testcase name="CFG_09_theRecoveryScreenAndSafeModeNeverRaceTheLoopGuardIsNotTouchedWhileTheReportIsShown" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.372"/>
+  <testcase name="CFG_09_continueClearsTheReportButKeepsTheStreakSoALoopCanBeSeen" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="1.127"/>
+  <testcase name="NFR_17_copyPutsTheReportOnTheClipboardOnTheUsersTap" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.347"/>
+  <testcase name="NFR_17_discardInAPreviewNeverDeletesTheRealWaitingReport" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.339"/>
+  <testcase name="CFG_09_withNoReportAtAllTheHostSaysSoAndReopenDoesNothing" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.055"/>
+  <testcase name="CFG_09_theLiveStreakAgreesWithTheLibraryForACrashJustNow" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.042"/>
+  <testcase name="NFR_09_aNativeCrashInTheExitHistorySurfacesOnTheRecoveryScreenOnce" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.047"/>
+  <testcase name="CFG_09_withAPendingReportMainActivityStartsTheRecoveryScreenAndFinishes" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.055"/>
+  <testcase name="CFG_09_theLibrarysPrivateFileNamesTheHostRelyOnStillMatch" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.038"/>
+  <testcase name="CFG_09_theHostReadsTheStreakOnlyWhileItIsRecent" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.041"/>
+  <testcase name="CFG_09_aSingleCrashDoesNotOfferTheDataReset" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.228"/>
+  <testcase name="CFG_09_theHostKeepsACopyOfTheShownReportSoSafeModeCanOpenItAfterContinue" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.041"/>
+  <testcase name="NFR_17_thePreviewIntentShowsSampleContentWithoutAnyRealCrash" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.293"/>
+  <testcase name="NFR_09_aJvmCrashIsNotReportedASecondTimeFromItsOwnExitRecord" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.045"/>
+  <testcase name="NFR_17_aSecondToastIsNotHiddenEarlyByAnEarlierOnesTimer" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.376"/>
+  <testcase name="NFR_17_shareGoesOnlyThroughTheShareSheetOnTheUsersTap" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.252"/>
+  <testcase name="NFR_17_saveFileAsksTheSystemDocumentPickerOnTheUsersTapAndWritesNothingItself" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.217"/>
+  <testcase name="NFR_09_theRecoveryScreenShowsTheReadableReportAndEveryWayToKeepOrShareIt" classname="com.bos.sphere.CrashRecoveryIntegrationTest" time="0.4"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ThemesW39Test" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:19" hostname="runnervmee2he" time="5.81">
+  <properties/>
+  <testcase name="CFG_10_packUi20_severalProblemsAreAllListed" classname="com.bos.sphere.ThemesW39Test" time="0.475"/>
+  <testcase name="CFG_10_packUi41_openingABadFileFromOutsideShowsTheErrorAndChangesNothing" classname="com.bos.sphere.ThemesW39Test" time="0.177"/>
+  <testcase name="CFG_10_packUi20_aBadColourNamesTheField" classname="com.bos.sphere.ThemesW39Test" time="0.111"/>
+  <testcase name="CFG_10_packUi20_notJsonIsRefusedInline" classname="com.bos.sphere.ThemesW39Test" time="0.145"/>
+  <testcase name="CFG_10_packUi42_aLoaderThatFailsIsAnUnreadableFileNotACrash" classname="com.bos.sphere.ThemesW39Test" time="0.119"/>
+  <testcase name="CFG_10_packUi30_exportSavesTheCurrentLookAsAThemeFileThatImportsBack" classname="com.bos.sphere.ThemesW39Test" time="0.308"/>
+  <testcase name="CFG_10_packUi31_aFailedSaveSaysSo" classname="com.bos.sphere.ThemesW39Test" time="0.137"/>
+  <testcase name="CFG_10_packUi12_cancelLeavesEverythingAsItWas" classname="com.bos.sphere.ThemesW39Test" time="0.207"/>
+  <testcase name="CFG_10_packUi20_aFileOver64KbIsRefused" classname="com.bos.sphere.ThemesW39Test" time="0.099"/>
+  <testcase name="CFG_10_packUi21_anUnreadableFileIsToldNotIgnored" classname="com.bos.sphere.ThemesW39Test" time="1.056"/>
+  <testcase name="CFG_10_packUi50_screenshotLightPreview" classname="com.bos.sphere.ThemesW39Test" time="0.233"/>
+  <testcase name="CFG_10_packUi51_screenshotThemesRows" classname="com.bos.sphere.ThemesW39Test" time="0.183"/>
+  <testcase name="CFG_10_packUi02_groundControlListsThemesUnderLookAndDockStyleUnderHomeScreen" classname="com.bos.sphere.ThemesW39Test" time="0.145"/>
+  <testcase name="CFG_10_packUi01_theThemesRowsAreImportExportResetAndNoStoreOrLinkAnywhere" classname="com.bos.sphere.ThemesW39Test" time="0.118"/>
+  <testcase name="DCK_04_style_40_theDockSettingsPageStyleCardsStoreTheChoiceInTheDockSettings" classname="com.bos.sphere.ThemesW39Test" time="1.313"/>
+  <testcase name="CFG_10_packUi22_aGoodFileAfterABadOneClearsTheError" classname="com.bos.sphere.ThemesW39Test" time="0.111"/>
+  <testcase name="CFG_10_packUi32_resetGoesToTheDefaultLookAndCanBeUndone" classname="com.bos.sphere.ThemesW39Test" time="0.087"/>
+  <testcase name="CFG_10_packUi43_theManifestHandlesViewOfAThemeFileWithoutNewPermissionsOrNetwork" classname="com.bos.sphere.ThemesW39Test" time="0.052"/>
+  <testcase name="CFG_10_packUi11_applyChangesTheLookAndOffersUndoWhichRestoresIt" classname="com.bos.sphere.ThemesW39Test" time="0.114"/>
+  <testcase name="CFG_10_packUi20_aPictureWallpaperIsRefused" classname="com.bos.sphere.ThemesW39Test" time="0.072"/>
+  <testcase name="CFG_10_packUi20_aNewerFormatIsRefused" classname="com.bos.sphere.ThemesW39Test" time="0.081"/>
+  <testcase name="CFG_10_packUi40_openingAFileFromOutsideLandsOnTheSamePreviewAndAppliesOnlyOnApply" classname="com.bos.sphere.ThemesW39Test" time="0.149"/>
+  <testcase name="CFG_10_packUi20_aStateBackupIsNotATheme" classname="com.bos.sphere.ThemesW39Test" time="0.076"/>
+  <testcase name="CFG_10_packUi10_aValidFileShowsAPreviewWithNameAuthorAndBeforeAfterChipsAndChangesNothingYet" classname="com.bos.sphere.ThemesW39Test" time="0.238"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

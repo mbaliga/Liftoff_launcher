@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.ProfilesHomeSheetW57Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:38:02" hostname="runnervmee2he" time="0.288">
+  <properties/>
+  <testcase name="CFG_48_withOneProfileTheSheetHasNoChipRow" classname="com.bos.sphere.ui.ProfilesHomeSheetW57Test" time="0.054"/>
+  <testcase name="CFG_48_theHomeSheetHasAProfileChipRowUnderItsTitleAndATapSwitches" classname="com.bos.sphere.ui.ProfilesHomeSheetW57Test" time="0.178"/>
+  <testcase name="CFG_45_theSettingsRowIsProfilesAndTheOldWordStillFindsIt" classname="com.bos.sphere.ui.ProfilesHomeSheetW57Test" time="0.056"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

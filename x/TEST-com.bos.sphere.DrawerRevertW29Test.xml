@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DrawerRevertW29Test" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:44" hostname="runnervmee2he" time="1.904">
+  <properties/>
+  <testcase name="HOM_23_w29_theDiscFansOutOfTheTappedCornerRightToLeft" classname="com.bos.sphere.DrawerRevertW29Test" time="0.177"/>
+  <testcase name="INP_18_w38_theOpenDrawerChordOpensTheDisc" classname="com.bos.sphere.DrawerRevertW29Test" time="0.138"/>
+  <testcase name="HOM_01_w29_theAppsHotspotOpensTheWheelDiscInLandscapeAndBackClosesIt" classname="com.bos.sphere.DrawerRevertW29Test" time="0.155"/>
+  <testcase name="HOM_01_w29_theAppsHotspotOnAPageOpensTheWheelDisc" classname="com.bos.sphere.DrawerRevertW29Test" time="0.15"/>
+  <testcase name="HOM_01_w29_theAppsHotspotOnGlanceOpensTheWheelDiscAndBackClosesIt" classname="com.bos.sphere.DrawerRevertW29Test" time="0.167"/>
+  <testcase name="HOM_23_w29_inTheRightToLeftOrderTheAppsHotspotStillOpensTheWheelDisc" classname="com.bos.sphere.DrawerRevertW29Test" time="0.238"/>
+  <testcase name="INP_18_w29_theOpenPuckChordOpensTheWheelDiscAndEscapeClosesIt" classname="com.bos.sphere.DrawerRevertW29Test" time="0.322"/>
+  <testcase name="HOM_23_w29_theDiscFansOutOfTheTappedCornerLeftToRight" classname="com.bos.sphere.DrawerRevertW29Test" time="0.257"/>
+  <testcase name="CFG_15_w29_aPuckRingActionOnTheRestoredDiscStillRuns" classname="com.bos.sphere.DrawerRevertW29Test" time="0.298"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

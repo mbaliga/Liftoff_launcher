@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.StudioTabsW58Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:19" hostname="runnervmee2he" time="0.47">
+  <properties/>
+  <testcase name="CFG_70_everyRowStudioNamesIsReallyBuilt" classname="com.bos.sphere.StudioTabsW58Test" time="0.104"/>
+  <testcase name="CFG_70_theRowsOwnSettersChangeOnlyFieldsStudioShowsInThatRowsSection" classname="com.bos.sphere.StudioTabsW58Test" time="0.279"/>
+  <testcase name="CFG_70_everyStudioFieldSitsInTheTabAndSectionTheAppPlacesItsRowIn" classname="com.bos.sphere.StudioTabsW58Test" time="0.087"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

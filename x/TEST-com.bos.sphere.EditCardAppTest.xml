@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.EditCardAppTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:47" hostname="runnervmee2he" time="1.842">
+  <properties/>
+  <testcase name="PGX_aReturningUserWithoutALayoutGetsNoAppsFlowedOntoThePages" classname="com.bos.sphere.EditCardAppTest" time="0.082"/>
+  <testcase name="HOM_22_theHomeButtonToGlanceEndsAnOpenEditSession" classname="com.bos.sphere.EditCardAppTest" time="0.417"/>
+  <testcase name="HOM_12_deletePageThenUndoRestoresItAndALaterEditIsNotUndoneByTheNotice" classname="com.bos.sphere.EditCardAppTest" time="0.296"/>
+  <testcase name="HOM_12_deletingTheLastPageEmptiesItAndTheAppsStayInstalledAndInTheAddCarousel" classname="com.bos.sphere.EditCardAppTest" time="0.208"/>
+  <testcase name="HOM_01_anExistingSavedLayoutIsNeverTouched" classname="com.bos.sphere.EditCardAppTest" time="0.128"/>
+  <testcase name="HOM_12_theDeleteNoticeNeverUndoesAnEditMadeAfterTheDelete" classname="com.bos.sphere.EditCardAppTest" time="0.234"/>
+  <testcase name="HOM_12_theHintOpensEditModeWithTheCarouselsAndBackLeaves" classname="com.bos.sphere.EditCardAppTest" time="0.347"/>
+  <testcase name="HOM_01_aFreshInstallStartsWithOneEmptyPageAndNoAppsPlaced" classname="com.bos.sphere.EditCardAppTest" time="0.128"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

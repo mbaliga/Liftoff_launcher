@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.PreviewAllW57AppTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:33:59" hostname="runnervmee2he" time="0.53">
+  <properties/>
+  <testcase name="CFG_54_theAllowListHoldsOnlyRowsThatResolveToNone" classname="com.bos.sphere.PreviewAllW57AppTest" time="0.035"/>
+  <testcase name="CFG_54_everyCategoryOfTheRealSettingsHasATopicAndOnlySystemPagesHaveNone" classname="com.bos.sphere.PreviewAllW57AppTest" time="0.025"/>
+  <testcase name="CFG_51_theDockIsTheRealRailWithItsSettings" classname="com.bos.sphere.PreviewAllW57AppTest" time="0.254"/>
+  <testcase name="CFG_54_everySettingThatChangesAVisualPreferenceMapsToAPreviewTopic" classname="com.bos.sphere.PreviewAllW57AppTest" time="0.038"/>
+  <testcase name="CFG_53_theSidePanelIsTheRealCommsColumnWithSampleRowsNeverARealNotification" classname="com.bos.sphere.PreviewAllW57AppTest" time="0.177"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

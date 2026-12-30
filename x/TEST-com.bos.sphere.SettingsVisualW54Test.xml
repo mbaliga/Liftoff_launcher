@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.SettingsVisualW54Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:15" hostname="runnervmee2he" time="2.775">
+  <properties/>
+  <testcase name="CFG_23_theRowsKeepTheirTitlesHintsAndValueTextForSearchAndSummaries" classname="com.bos.sphere.SettingsVisualW54Test" time="0.056"/>
+  <testcase name="CFG_23_everySmallChoiceTheInventoryListsIsThere" classname="com.bos.sphere.SettingsVisualW54Test" time="0.092"/>
+  <testcase name="CFG_23_thePageLayoutAndTheRingTapsGoToTheirOwnSetters" classname="com.bos.sphere.SettingsVisualW54Test" time="0.069"/>
+  <testcase name="CFG_23_everyCardGroupShowsItsLabelsAtLeast48DpAndOnePickedAndATapSetsTheSetting" classname="com.bos.sphere.SettingsVisualW54Test" time="2.325"/>
+  <testcase name="CFG_23_clockColourOffersAutomaticAndAccentAsCards" classname="com.bos.sphere.SettingsVisualW54Test" time="0.059"/>
+  <testcase name="CFG_23_noChoiceOfTheSettingsIsLeftAsATextRadioPage" classname="com.bos.sphere.SettingsVisualW54Test" time="0.123"/>
+  <testcase name="CFG_23_languageStaysAListPageWithAGlyphAndItsOwnScriptPerRow" classname="com.bos.sphere.SettingsVisualW54Test" time="0.05"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

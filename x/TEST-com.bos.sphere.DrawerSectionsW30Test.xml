@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.DrawerSectionsW30Test" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:32:46" hostname="runnervmee2he" time="1.05">
+  <properties/>
+  <testcase name="CFG_15_w30_aRadarSectionOpensRadarAndClosesTheDisc" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.186"/>
+  <testcase name="CFG_15_w30_anAppSectionShowsTheAppAndLaunchesItClosingTheDisc" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.175"/>
+  <testcase name="CFG_15_w30_theCentreBackButtonClosesTheDiscLikeTheSystemBack" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.169"/>
+  <testcase name="CFG_15_w30_theSectionsFollowTheChosenSlots" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.118"/>
+  <testcase name="CFG_15_w30_theWave29RingSelectionIsMigratedOnTheFirstStart" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.09"/>
+  <testcase name="CFG_15_w30_anEmptySectionOpensTheDrawerShortcutsEditorOnLongPress" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.17"/>
+  <testcase name="CFG_15_w30_aFreshInstallShowsFlashlightAlarmBellAndDoNotDisturbOnTheRing" classname="com.bos.sphere.DrawerSectionsW30Test" time="0.14"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

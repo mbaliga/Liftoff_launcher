@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.HomeQuickSheetGlanceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:38:00" hostname="runnervmee2he" time="0.473">
+  <properties/>
+  <testcase name="GFX_38_theHotspotsTileStaysWithGlanceOffBecauseTheHotspotsAreOnEveryPage" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.112"/>
+  <testcase name="HOM_21_w37_theTitleUsesTheSharedPopupTitleTokenOf28spLightCentred" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.115"/>
+  <testcase name="HOM_22_w34_theSheetNoLongerHasTheGlanceTileBackgroundTimeWeatherBatteryAddPageFilesOrItemPicker" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.042"/>
+  <testcase name="HOM_22_w34_onAPageThePageToolsStayAndDeletePageWorksButThereIsNoAddPage" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.052"/>
+  <testcase name="HOM_01_w28_theQuickSheetHasThreePagesChipsOffPaginatedContinuousAndTheOrder" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.056"/>
+  <testcase name="HOM_23_theQuickSheetHasAHotspotsTileButNoGlanceContentChipsAndNoPresets" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.053"/>
+  <testcase name="HOM_16_w34_theTwoBottomRowsAreWallpaperAndGroundControl" classname="com.bos.sphere.ui.HomeQuickSheetGlanceTest" time="0.043"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

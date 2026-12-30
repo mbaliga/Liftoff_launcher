@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.UpgradeSmokeTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:49" hostname="runnervmee2he" time="3.457">
+  <properties/>
+  <testcase name="CFG_03_aVersion2ExportWithTheOldBackgroundSettingsImportsAndTheHomeStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.107"/>
+  <testcase name="CFG_09_aFreshStreakOfTwoPutsTheNextStartInSafeMode" classname="com.bos.sphere.UpgradeSmokeTest" time="0.068"/>
+  <testcase name="NFR_11_truncatedAndMalformedJsonInEveryPersistedStoreStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.113"/>
+  <testcase name="CFG_09_twoCountedCrashesInARowAreSafeMode" classname="com.bos.sphere.UpgradeSmokeTest" time="0.161"/>
+  <testcase name="HOM_23_build40_theLeftWidgetPageWithAnIdThatNoLongerExistsDoesNotCrash" classname="com.bos.sphere.UpgradeSmokeTest" time="0.092"/>
+  <testcase name="CFG_03_aVersion3ExportOfTheCurrentBuildRoundTripsAndTheHomeStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.126"/>
+  <testcase name="CFG_09_twoRapidStartsWithoutAnyCrashAreNotSafeMode" classname="com.bos.sphere.UpgradeSmokeTest" time="0.349"/>
+  <testcase name="CFG_03_exportsWithRemovedEnumNamesAndDamagedSectionsImportOrFailCleanlyAndNeverCrashTheStart" classname="com.bos.sphere.UpgradeSmokeTest" time="0.175"/>
+  <testcase name="CFG_03_build40_removedHomeStylesFallBackToTheirDefaults" classname="com.bos.sphere.UpgradeSmokeTest" time="0.054"/>
+  <testcase name="HOM_23_builds47to49_glanceKeysOfEveryShapeStartWithNoMediaOrWeather" classname="com.bos.sphere.UpgradeSmokeTest" time="0.128"/>
+  <testcase name="CFG_03_aVersion1ExportImportsAndTheHomeStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.112"/>
+  <testcase name="CFG_09_aCleanFinishClearsTheStartingMarker" classname="com.bos.sphere.UpgradeSmokeTest" time="0.085"/>
+  <testcase name="NFR_11_everyPreferenceFileHoldingTheWrongTypeForAKeyStartsWithTheDefaultForThatKey" classname="com.bos.sphere.UpgradeSmokeTest" time="0.096"/>
+  <testcase name="HOM_23_builds47to49_theLandingMarkerAbsentOrPresentAlwaysMigratesToGlanceOnAndKeepsThePages" classname="com.bos.sphere.UpgradeSmokeTest" time="0.118"/>
+  <testcase name="CFG_09_theOldRapidStartCounterOfEarlierBuildsIsIgnored" classname="com.bos.sphere.UpgradeSmokeTest" time="0.075"/>
+  <testcase name="CFG_09_aMarkerAnEarlierBuildLeftBehindAfterAnUpdateIsNotACrash" classname="com.bos.sphere.UpgradeSmokeTest" time="0.078"/>
+  <testcase name="HOM_22_builds47to49_theRecentsLandingWithNoRecentsFileAndNoUsageAccessStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.093"/>
+  <testcase name="CFG_09_aStreakOfTwoFromHoursAgoIsNotACrashLoopAnyMore" classname="com.bos.sphere.UpgradeSmokeTest" time="0.146"/>
+  <testcase name="CFG_03_build40_theFullPreferenceFileOfTheEraStartsAndTheOldBackgroundIsDropped" classname="com.bos.sphere.UpgradeSmokeTest" time="0.104"/>
+  <testcase name="HOM_16_builds47to49_theTwoSlotBackgroundWithKnownAndUnknownIdsStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.086"/>
+  <testcase name="HOM_22_build40_everyOldStoredLandingNameStartsWithGlanceOnAndTheHomeSettingsDefault" classname="com.bos.sphere.UpgradeSmokeTest" time="0.104"/>
+  <testcase name="CFG_09_noUpgradeShapeLeavesTheCrashLoopGuardInSafeMode" classname="com.bos.sphere.UpgradeSmokeTest" time="0.081"/>
+  <testcase name="CFG_09_theMarkerClearedByAStableRunMakesTheNextCrashTheFirstAgain" classname="com.bos.sphere.UpgradeSmokeTest" time="0.174"/>
+  <testcase name="HOM_16_builds43to46_groupsRulesAndTheWave14RadarOptionsStart" classname="com.bos.sphere.UpgradeSmokeTest" time="0.084"/>
+  <testcase name="CFG_03_build31_theRealOldPreferenceFilesAreBridgedAndTheHomeStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.123"/>
+  <testcase name="HOM_22_aRecentsStateFileOfTheRightShapeButHostileValuesStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.202"/>
+  <testcase name="HOM_16_builds43to46_everyRemovedEnumNameAndRadarValueInEveryEnumKeyStarts" classname="com.bos.sphere.UpgradeSmokeTest" time="0.318"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.bos.sphere.ui.DeviceChecksWiringTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T09:37:53" hostname="runnervmee2he" time="3.243">
+  <properties/>
+  <testcase name="NFR_05_aHandEditedProbeValueOfTheWrongTypeReadsAsNotRun" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="2.955"/>
+  <testcase name="NFR_05_theStoreKeepsTheLastRunPerSurfaceAndTheChecklistAcrossOpens" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="0.04"/>
+  <testcase name="NFR_12_theColdStartIsCapturedOncePerProcessFromTheProcessClockAndSaved" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="0.046"/>
+  <testcase name="SPK_01_theProbeIsRemovedWhenTheRunEndsAndWhenTheActivityStops" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="0.026"/>
+  <testcase name="NFR_13_everyCheckAndSurfaceHasAnEnglishNameAndInstructionThroughTheTranslator" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="0.154"/>
+  <testcase name="CFG_17_theDeviceChecksPaneIsAnItemOfTheLabCategoryBehindTheLabGate" classname="com.bos.sphere.ui.DeviceChecksWiringTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
